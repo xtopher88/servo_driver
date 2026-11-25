@@ -1,0 +1,180 @@
+# Servo driver, rev A. Reference: kicad_builder/docs/board-yaml.md
+# Coordinates are millimetres from the board centre: X right, Z up, seen from the front (F.Cu).
+# Product anchors (connectors, buttons, holes) are preliminary positions for the owner to confirm.
+project: servo_driver
+title: Servo driver
+revision: A
+date: "2026-11-24"
+
+# 54 x 60 mm (50 wide until 2026-11-24, widened by the owner's leave for labels: each servo column keeps its
+# position and gains a 2 mm strip on the edge side for its header labels), near the 52 x 58 mm of bob_servo_control. 1.6 mm for the XT60 and the servo headers: see
+# checks.thickness_accepted for the USB-C receptacle.
+outline: {w: 54.0, h: 60.0, r: 2.0, kicad_origin: [100.0, 100.0], thickness_mm: 1.6}
+
+nets:
+  ground: GND
+  rails: ["+3V3", "+1V1", "VBUS", "VSYS", "VSERVO"]
+  planes: [GND, VSERVO, "+3V3"]
+
+mcu: {tag: U_MCU}
+
+placement:
+  pack_gap_mm: 0.2
+  tht_keepout_margin_mm: 0.5
+  height_limits: {F: 12.0, B: 3.0}
+
+  anchors:
+    U_MCU:   {side: F, x: 0.0, z: 11.5, mode: origin}
+    # Core regulator: offsets from the VREG_LX pad, copied from the Raspberry Pi minimal board, as rc_usb.
+    L_VREG:  {side: F, x: 0.0, z: 3.75, rot: 0, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    C_VIN:   {side: F, x: 0.0, z: 1.16, rot: 0, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    C_VOUT:  {side: F, x: 0.0, z: 2.10, rot: 0, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    C_AVDD:  {side: F, x: 2.2, z: 1.60, rot: 270, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    R_AVDD:  {side: F, x: 2.2, z: 3.45, rot: 270, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    R_DP:     {side: F, x: -3.1, z: 3.95, rot: 270, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    R_DM:     {side: F, x: -2.1, z: 3.95, rot: 270, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    C_USBVDD: {side: F, x: -4.1, z: 3.95, rot: 90, mode: origin, rel_pad: [U_MCU, VREG_LX]}
+    # USB-C and its ESD array where rc_usb has them relative to the MCU (connector 15.12 mm above it, array 9.35 mm).
+    J_USB:   {side: F, x: -1.0, z: 26.62, rot: 180, mode: origin}
+    U_ESD:   {side: F, x: -2.95, z: 20.85, rot: 90, mode: center}
+
+    # Servo power: XT60 at the bottom edge, mating face flush with the edge, body centred on the board.
+    J_PWR:   {side: F, x: 3.6, z: -13.54, rot: 180, mode: origin}
+    # Bulk capacitors either side of the XT60 (not product anchors: the placer found no room for 10 mm cans).
+    # At +-18.8 they leave room for D_TVS on the top side beside the XT60's + pin, 0.67 mm inside the edge.
+    C_BULK1: {side: F, x: -18.8, z: -15.5, rot: 90, mode: center}
+    C_BULK2: {side: F, x: 18.8, z: -15.5, rot: 90, mode: center}
+    # TVS on the top in the 5 mm gap between the XT60 (x -8.28) and C_BULK1 (x -13.28), beside the + pin (pin 2,
+    # x -3.6): the legal
+    # centres span only 0.04 mm, finer than the placer's grid, so it is anchored.
+    D_TVS:   {side: F, x: -10.78, z: -16.6, rot: 90, mode: center}
+
+    # Servo headers, G-V-S from the edge inward. Pitch 2.54 mm. Left column CH1 at the top; right column numbered on
+    # round the board, CH11 at the bottom.
+    J_S1:  {side: F, x: -20.0, z: 20.43, rot: 90, mode: pads}
+    J_S2:  {side: F, x: -20.0, z: 17.89, rot: 90, mode: pads}
+    J_S3:  {side: F, x: -20.0, z: 15.35, rot: 90, mode: pads}
+    J_S4:  {side: F, x: -20.0, z: 12.81, rot: 90, mode: pads}
+    J_S5:  {side: F, x: -20.0, z: 10.27, rot: 90, mode: pads}
+    J_S6:  {side: F, x: -20.0, z: 7.73, rot: 90, mode: pads}
+    J_S7:  {side: F, x: -20.0, z: 5.19, rot: 90, mode: pads}
+    J_S8:  {side: F, x: -20.0, z: 2.65, rot: 90, mode: pads}
+    J_S9:  {side: F, x: -20.0, z: 0.11, rot: 90, mode: pads}
+    J_S10: {side: F, x: -20.0, z: -2.43, rot: 90, mode: pads}
+    J_S11: {side: F, x: 20.0, z: -2.43, rot: 270, mode: pads}
+    J_S12: {side: F, x: 20.0, z: 0.11, rot: 270, mode: pads}
+    J_S13: {side: F, x: 20.0, z: 2.65, rot: 270, mode: pads}
+    J_S14: {side: F, x: 20.0, z: 5.19, rot: 270, mode: pads}
+    J_S15: {side: F, x: 20.0, z: 7.73, rot: 270, mode: pads}
+    J_S16: {side: F, x: 20.0, z: 10.27, rot: 270, mode: pads}
+    J_S17: {side: F, x: 20.0, z: 12.81, rot: 270, mode: pads}
+    J_S18: {side: F, x: 20.0, z: 15.35, rot: 270, mode: pads}
+    J_S19: {side: F, x: 20.0, z: 17.89, rot: 270, mode: pads}
+    J_S20: {side: F, x: 20.0, z: 20.43, rot: 270, mode: pads}
+
+    # S.BUS header at the top edge, over the MCU's UART0 corner: ground at the edge, signal inward.
+    J_SBUS:  {side: F, x: -14.0, z: 25.26, rot: 0, mode: pads}
+    SW_BOOT: {side: F, x: 8.5, z: 27.0, rot: 0, mode: center}
+    SW_RST:  {side: F, x: 13.5, z: 27.0, rot: 0, mode: center}
+
+    H_NW: {side: F, x: -23.5, z: 26.5, mode: origin}
+    H_NE: {side: F, x: 23.5, z: 26.5, mode: origin}
+    H_SW: {side: F, x: -23.5, z: -26.5, mode: origin}
+    H_SE: {side: F, x: 23.5, z: -26.5, mode: origin}
+
+  regions:
+    usb:         [F, -7.0, 4.0, 17.3, 24.0]
+    mcu:         [F, -9.0, 9.0, 2.0, 19.0]
+    buttons:     [F, 4.5, 16.0, 22.0, 29.4]
+    led:         [F, -13.0, -7.5, 17.0, 23.0]
+    sbus:        [F, -16.0, -8.0, 19.0, 24.0]
+    imu:         [F, -13.5, -6.5, -10.0, 1.0]
+    sense:       [F, 7.5, 13.0, 13.0, 21.0]
+    debug:       [B, -6.0, 6.0, -8.0, 2.0]
+    servo_left:  [F, -25.0, -14.0, -6.0, 23.0]
+    servo_right: [F, 14.0, 25.0, -6.0, 23.0]
+    buck:        [F, -6.0, 9.5, -10.8, -1.0]       # between the MCU and the XT60
+    input:       [F, -13.2, -8.3, -23.0, -12.5]    # TVS on the top, between the XT60 and C_BULK1
+
+  blocks:                       # drawn in pcb_blocks.py
+    gap_mm: 0.05
+    nudge_mm: 1.0
+    buck: {x: 2.5, z: -8.0}     # LMR33620 origin: between the crystal and the XT60
+
+  auto:
+    grid_mm: 0.05
+    cell_grid_mm: 0.25
+    edge_margin_mm: 0.6
+    local_net_max_pads: 6
+    attach_reach_mm: [2.5, 5.0, 10.0, 30.0]
+    refine_sweeps: 4
+    critical_nets: ["XIN", "XOUT", "XTAL_OUT", "MCU_DP", "MCU_DM", "BUCK_SW", "BUCK_BOOT", "BUCK_FB", "BUCK_VCC"]
+    region_grow_mm: [1.0, 3.0, 6.0]
+    weights: {host: 3.0, decoupling_return: 0.5, signal: 1.0, bus: 0.4, plane: 0.15, gnd: 0.02,
+              align: 0.6, compact: 0.05, reading_order: 0.001}
+
+# Fab limits for DRC, and the default routing sizes. JLCPCB 4-layer FR-4, 1.6 mm, 1 oz outer / 0.5 oz inner, from
+# https://jlcpcb.com/capabilities/pcb-capabilities (read 2026-11-24). Limits are JLC's minimums at standard price;
+# the net class is what to route with. kicad_builder/docs/rules.md
+rules:
+  fab: "JLCPCB 4-layer 1.6 mm (capabilities page, 2026-11-24)"
+  copper_layers: 4
+  limits:
+    min_clearance: 0.1              # track to track 0.09, pad to track 0.1
+    min_track_width: 0.09
+    min_through_hole_diameter: 0.2  # 0.15 is possible but costs extra
+    min_via_diameter: 0.45          # a 0.2 or 0.25 mm hole costs extra below 0.45 mm diameter
+    min_via_annular_width: 0.1      # (0.45 - 0.2) / 2 = 0.125; JLC asks diameter >= hole + 0.1
+    min_hole_to_hole: 0.2           # via holes; pad holes 0.45 below
+    min_hole_clearance: 0.2         # via hole to copper; plated pad holes 0.28 below
+    min_copper_edge_clearance: 0.3  # JLC 0.2 from a routed edge, with 0.1 for the +-0.2 mm outline tolerance
+    min_text_height: 1.0            # JLC minimum 1.0 mm (40 mil)
+    min_text_thickness: 0.15        # JLC silkscreen line 0.15 mm
+  mask: {min_width: 0.1, expansion: 0.0}   # mask bridge 0.1 mm (green, 1 oz); openings 1:1 with the pads
+  net_classes:
+    Default: {clearance: 0.15, track_width: 0.2, via_diameter: 0.6, via_drill: 0.3}
+  custom: |
+    (rule "Pad to pad (JLC SMD pad spacing)"
+      (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+      (constraint clearance (min 0.15mm)))
+    (rule "Plated pad annular ring (JLC multilayer 0.15)"
+      (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+      (constraint annular_width (min 0.15mm)))
+    (rule "Pad hole to hole (JLC 0.45)"
+      (condition "A.Type == 'Pad' && B.Type == 'Pad'")
+      (constraint hole_to_hole (min 0.45mm)))
+    (rule "Plated pad hole to copper (JLC 0.28)"
+      (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
+      (constraint hole_clearance (min 0.28mm)))
+
+checks:
+  release: false
+  overhang_allowed: [J_USB, J_PWR]   # plug openings at the board edge
+  # The regulator block is a copy of the Raspberry Pi layout, whose capacitors sit closer than generic courtyards allow.
+  # The servo headers stand at 2.54 mm pitch, each column one 3 x 10 strip as on any servo board: a 1x03 courtyard is
+  # 3.54 mm wide, so neighbours overlap by design.
+  courtyard_overlap_allowed: [U_MCU, C_VIN, C_VOUT, C_AVDD, R_AVDD, L_VREG,
+                              J_S1, J_S2, J_S3, J_S4, J_S5, J_S6, J_S7, J_S8, J_S9, J_S10,
+                              J_S11, J_S12, J_S13, J_S14, J_S15, J_S16, J_S17, J_S18, J_S19, J_S20]
+  thickness_accepted:
+    J_USB: "PROVISIONAL, owner to decide (2026-11-24). Molex recommends 0.60 mm; the board is 1.6 mm for the XT60 and
+      twenty through-hole servo headers. The shell legs then reach about 38 % of the hole, as on rc_usb rev A."
+  labels:                       # 2026-11-24, 75 of 109 on silkscreen at JLC's 1.0 mm minimum text height
+    unplaced_max: 34            # 0402 decoupling round the MCU, USB, buck and IMU, packed 0.2 mm apart, and six
+                                # header labels (J9, J11, J16...) too long to stand across the 2.54 mm pitch: on
+                                # F.Fab. A 58 mm board fits the header labels flat (28 left).
+  schematic:
+    label_joins_max: 2          # USB_DP, USB_DM: the ESD array's two pins per line sit either side of its body
+  placement:                    # set 2026-11-24 just above the first placement
+    decoupling_max_mm: 1.6      # 1.53 (LIS3DH VDD_IO)
+    critical_net_span_mm: {default: 12.0}
+    support_far_mm: 7.0
+    support_far_max_count: 0
+    signal_ratsnest_max_mm: 530.0   # 524.7; VSYS (31.6 mm, USB diode to buck) and RUN (22.8 mm, to the top button)
+    signal_crossings_max: 40        # 39
+    mcu_escape_crossings_max: 16    # 16
+    mcu_wrong_side_pins_max: 1      # RUN (south side) to SW_RST at the top edge
+
+route:
+  copper_layers: 4
+  planes: {In1.Cu: GND, In2.Cu: VSERVO}

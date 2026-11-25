@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "servo_driver")(type "KiCad")(uri "${KIPRJMOD}/servo_driver.pretty")(options "")(descr "Servo driver project footprints"))
+)

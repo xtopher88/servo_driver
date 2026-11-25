@@ -1,0 +1,57 @@
+Item,Qty,References,Description,Value,Footprint,MPN,DNP,Function,Notes,Footprint source
+1,2,"C1, C2","Capacitor, polarised",1000uF 16V,CP_Elec_10x10.5,,,C_BULK1 C_BULK2,"C1: Low-ESR aluminium, 10 x 10 mm; part to choose (ripple current rating sets it); C2: Second bulk capacitor, other side of the XT60",KiCad stock
+2,1,C3,"Capacitor, ceramic",10uF 25V,C_1206_3216Metric,,,C_BUCK_IN,"CIN, Table 9-2",KiCad stock
+3,1,C4,"Capacitor, ceramic",220nF 25V,C_0603_1608Metric,,,C_BUCK_HF,"CHF, Table 9-2: at the VIN pin",KiCad stock
+4,1,C5,"Capacitor, ceramic",100nF 16V,C_0603_1608Metric,,,C_BOOT,"CBOOT, Table 9-2",KiCad stock
+5,1,C6,"Capacitor, ceramic",1uF 16V,C_0603_1608Metric,,,C_VCC,"CVCC, Table 9-2",KiCad stock
+6,2,"C7, C8","Capacitor, ceramic",22uF 10V,C_1206_3216Metric,,,C_BUCK_OUT1 C_BUCK_OUT2,"C7: COUT, Table 9-2: 2 x 22 uF rated; C8: COUT, Table 9-2",KiCad stock
+7,14,"C9-C21, C28","Capacitor, ceramic",100nF,C_0402_1005Metric,,,C_VS C_USBVDD,"C19: Shared by USB_OTP_VDD and QSPI_IOVDD, as Raspberry Pi does; C28: VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read",KiCad stock
+8,2,"C22, C27","Capacitor, ceramic",4.7uF,C_0402_1005Metric,,,C_DVDD2 C_AVDD,"C22: Second VOUT capacitor, datasheet 6.3.8.1",KiCad stock
+9,2,"C23, C24","Capacitor, ceramic",15pF,C_0402_1005Metric,,,,C0G,KiCad stock
+10,2,"C25, C26","Capacitor, ceramic",4.7uF,generic_capc1005x50_wide,,,C_VIN C_VOUT,,library parts: NOT CHECKED
+11,1,C29,"Capacitor, ceramic",10uF,C_0603_1608Metric,,,,,KiCad stock
+12,1,D1,Zener diode,SMBJ9.0A,D_SMB,,,D_TVS,"Unidirectional TVS, 9 V standoff above the 8.4 V maximum. Chosen without reading the datasheet",KiCad stock
+13,2,"D2, D3",Schottky diode,PMEG4010CEJ,D_SOD-323F,Nexperia PMEG4010CEJ,,D_USB D_SERVO,"D2: 1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. VSYS is about 4.6 V on USB alone; D3: Anode on the servo supply, cathode on VSYS",KiCad stock
+14,1,D4,LED,green,LED_0603_1608Metric,,,D_LED,,KiCad stock
+15,1,J1,Connector,XT60PW-M,AMASS_XT60PW-M,AMASS XT60PW-M,,J_PWR,"Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 1 is +. Pin numbering not yet checked against the AMASS drawing","checked 2026-11-24 against AMASS XT60PW-M specification V1.2 drawing (XT60PW-M.pdf): pin holes 2 x 2.7 mm at 7.2 mm, peg slots 0.6 x 1.7 mm at 13.5 mm and 6 mm behind the pins, body 15.5 x 18.2 mm with its front 1.85 mm from the pins. The STEP model has the same dimensions"
+16,1,J2,Connector,2171790001,2171790001_MOL,Molex 217179-0001,,J_USB,,checked 2026-11-23 against Molex drawing 2171790001 sheet 2 (2171790001_sd.pdf)
+17,1,J3,Connector,SBUS,PinHeader_1x03_P2.54mm_Vertical,,,J_SBUS,,KiCad stock
+18,1,J4,Connector,SERVO1,PinHeader_1x03_P2.54mm_Vertical,,,J_S1,,KiCad stock
+19,1,J5,Connector,SERVO2,PinHeader_1x03_P2.54mm_Vertical,,,J_S2,,KiCad stock
+20,1,J6,Connector,SERVO3,PinHeader_1x03_P2.54mm_Vertical,,,J_S3,,KiCad stock
+21,1,J7,Connector,SERVO4,PinHeader_1x03_P2.54mm_Vertical,,,J_S4,,KiCad stock
+22,1,J8,Connector,SERVO5,PinHeader_1x03_P2.54mm_Vertical,,,J_S5,,KiCad stock
+23,1,J9,Connector,SERVO6,PinHeader_1x03_P2.54mm_Vertical,,,J_S6,,KiCad stock
+24,1,J10,Connector,SERVO7,PinHeader_1x03_P2.54mm_Vertical,,,J_S7,,KiCad stock
+25,1,J11,Connector,SERVO8,PinHeader_1x03_P2.54mm_Vertical,,,J_S8,,KiCad stock
+26,1,J12,Connector,SERVO9,PinHeader_1x03_P2.54mm_Vertical,,,J_S9,,KiCad stock
+27,1,J13,Connector,SERVO10,PinHeader_1x03_P2.54mm_Vertical,,,J_S10,,KiCad stock
+28,1,J14,Connector,SERVO11,PinHeader_1x03_P2.54mm_Vertical,,,J_S11,,KiCad stock
+29,1,J15,Connector,SERVO12,PinHeader_1x03_P2.54mm_Vertical,,,J_S12,,KiCad stock
+30,1,J16,Connector,SERVO13,PinHeader_1x03_P2.54mm_Vertical,,,J_S13,,KiCad stock
+31,1,J17,Connector,SERVO14,PinHeader_1x03_P2.54mm_Vertical,,,J_S14,,KiCad stock
+32,1,J18,Connector,SERVO15,PinHeader_1x03_P2.54mm_Vertical,,,J_S15,,KiCad stock
+33,1,J19,Connector,SERVO16,PinHeader_1x03_P2.54mm_Vertical,,,J_S16,,KiCad stock
+34,1,J20,Connector,SERVO17,PinHeader_1x03_P2.54mm_Vertical,,,J_S17,,KiCad stock
+35,1,J21,Connector,SERVO18,PinHeader_1x03_P2.54mm_Vertical,,,J_S18,,KiCad stock
+36,1,J22,Connector,SERVO19,PinHeader_1x03_P2.54mm_Vertical,,,J_S19,,KiCad stock
+37,1,J23,Connector,SERVO20,PinHeader_1x03_P2.54mm_Vertical,,,J_S20,,KiCad stock
+38,1,L1,Inductor,1.2uH,L_Coilcraft_XxL4020,Coilcraft XGL4020-122ME,,L_BUCK,"Table 9-2, 2100 kHz / 3.3 V. Isat must exceed the 4 A high-side current limit (datasheet 9.2.2.4): Coilcraft figures not yet read",KiCad stock
+39,1,L2,Inductor,3.3uH,abracon_aota-b201610s3r3-101-t,Abracon AOTA-B201610S3R3-101-T,,L_VREG,Polarity-marked: orientation is part of the design,library parts: NOT CHECKED
+40,2,"R1, R2",Resistor,5.1k,R_0402_1005Metric,,,,,KiCad stock
+41,2,"R3, R4",Resistor,27,R_0402_1005Metric,,,R_DP R_DM,Place at the MCU,KiCad stock
+42,2,"R5, R10",Resistor,10k,R_0402_1005Metric,,,R_VBUS_TOP R_VS_BOT,R5: USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present,KiCad stock
+43,1,R6,Resistor,15k,R_0402_1005Metric,,,R_VBUS_BOT,,KiCad stock
+44,1,R7,Resistor,100k,R_0402_1005Metric,,,R_FBT,"RFBT, Table 9-2",KiCad stock
+45,1,R8,Resistor,43.2k,R_0402_1005Metric,,,R_FBB,"RFBB, Table 9-2: 1 V x (1 + 100/43.2) = 3.31 V",KiCad stock
+46,1,R9,Resistor,47k,R_0402_1005Metric,,,R_VS_TOP,,KiCad stock
+47,5,"R11, R13-R16",Resistor,1k,R_0402_1005Metric,,,R_XOUT R_BOOT R_RST R_LED R_SBUS,,KiCad stock
+48,1,R12,Resistor,33,R_0402_1005Metric,,,R_AVDD,,KiCad stock
+49,20,R17-R36,Resistor,330,R_0402_1005Metric,,,R_S1 R_S2 R_S3 R_S4 R_S5 R_S6 R_S7 R_S8 R_S9 R_S10 R_S11 R_S12 R_S13 R_S14 R_S15 R_S16 R_S17 R_S18 R_S19 R_S20,,KiCad stock
+50,1,SW1,Switch,BOOT,SW_SPST_B3U-1000P,Omron B3U-1000P,,SW_BOOT,,KiCad stock
+51,1,SW2,Switch,RESET,SW_SPST_B3U-1000P,Omron B3U-1000P,,SW_RST,,KiCad stock
+52,1,U1,IC,USBLC6-2P6,SOT-666,ST USBLC6-2P6,,U_ESD,"Place at the connector, before the series resistors",KiCad stock
+53,1,U2,IC,LMR33620CDDAR,Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias,TI LMR33620CDDAR,,U_BUCK,,KiCad stock
+54,1,U3,IC,RP2354B,QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias,,,U_MCU,,KiCad stock
+55,1,U4,IC,LIS3DH,LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y,ST LIS3DHTR,,U_IMU,,KiCad stock
+56,1,Y1,Crystal,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon ABM8-272-T3,,Y_XTAL,,KiCad stock
