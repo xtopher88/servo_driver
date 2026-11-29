@@ -72,10 +72,9 @@ def buck(L):
     p7, p8 = L.pad(u, "7"), L.pad(u, "8")
     boot = L.put("C_BOOT", face={"BUCK_SW": "N", "BUCK_BOOT": "S"}, right_of=u, z=(p7[1] + p8[1]) / 2)
     vcc = L.put("C_VCC", face={"BUCK_VCC": "W", "GND": "E"}, right_of=u, below=boot)
-    # Feedback divider beside pin 5 rather than under the IC (the XT60 is there): RFBB level with FB, RFBT under it.
+    # RFBB beside pin 5, level with FB, rather than under the IC (the XT60 is there). RFBT is the owner's anchor.
     fb = L.pad(u, "5")
-    rbb = L.put("R_FBB", face={"BUCK_FB": "W", "GND": "E"}, pad="BUCK_FB", right_of=vcc, z=fb[1])
-    L.put("R_FBT", face={"BUCK_FB": "N", "+3V3": "S"}, pad="BUCK_FB", x=L.pad(rbb, net="BUCK_FB")[0], below=rbb)
+    L.put("R_FBB", face={"BUCK_FB": "W", "GND": "E"}, pad="BUCK_FB", right_of=vcc, z=fb[1])
     # COUT lies flat under the crystal (no room to stand it up): +3V3 toward the inductor's output pad, 0 V over CIN's
     # 0 V. The second is turned the same way, beside the first.
     f = {"GND": "W", "+3V3": "E"}

@@ -4016,6 +4016,24 @@
 				)
 			)
 		)
+		(property "MPN" "Raspberry Pi RP2354B"
+			(at 104.14 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C39843328"
+			(at 104.14 106.68 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "U_MCU"
 			(at 104.14 106.68 0)
 			(hide yes)
@@ -4446,7 +4464,25 @@
 				)
 			)
 		)
+		(property "LCSC" "C20625731"
+			(at 43.18 115.57 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "Y_XTAL"
+			(at 43.18 115.57 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "10 pF load, 50 ohm ESR: Raspberry Pi's reference crystal, now at JLC. rc_usb's 20 pF basic part (C9002) has less start-up margin"
 			(at 43.18 115.57 0)
 			(hide yes)
 			(effects
@@ -4520,6 +4556,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 43.18 128.27 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "FH 0402CG150J500NT"
+			(at 43.18 128.27 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1548"
 			(at 43.18 128.27 0)
 			(hide yes)
 			(effects
@@ -4691,6 +4745,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1001TCE"
+			(at 62.23 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 62.23 121.92 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "R_XOUT"
 			(at 62.23 121.92 0)
 			(hide yes)
@@ -4780,6 +4852,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 22.86 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "FH 0402CG150J500NT"
+			(at 22.86 118.11 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1548"
 			(at 22.86 118.11 0)
 			(hide yes)
 			(effects
@@ -6061,6 +6151,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 162.56 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 162.56 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3113cd50-b0ab-5c74-b2cd-294396146e91")
 		)
@@ -6120,6 +6228,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 175.26 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 175.26 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 175.26 54.61 0)
 			(hide yes)
 			(effects
@@ -6195,6 +6321,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 187.96 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 187.96 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a352fcee-87df-503c-8395-0cd2acdc609f")
 		)
@@ -6262,6 +6406,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 200.66 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 200.66 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c8534f02-0e10-5b98-8a42-bf1705848120")
 		)
@@ -6321,6 +6483,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 213.36 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 213.36 54.61 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 213.36 54.61 0)
 			(hide yes)
 			(effects
@@ -6527,6 +6707,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 162.56 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 162.56 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "51539cbe-5f5b-5837-b8e5-a8ac19ced231")
 		)
@@ -6586,6 +6784,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 175.26 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 175.26 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 175.26 97.79 0)
 			(hide yes)
 			(effects
@@ -6661,6 +6877,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 187.96 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 187.96 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7d1688ad-7e15-53c9-911f-3d6405a381b2")
 		)
@@ -6728,6 +6962,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 200.66 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 200.66 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2f6ff100-5a17-5d07-a69c-1b354139c2f5")
 		)
@@ -6787,6 +7039,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 213.36 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 213.36 97.79 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 213.36 97.79 0)
 			(hide yes)
 			(effects
@@ -7011,6 +7281,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 162.56 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 162.56 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67ac047e-7c24-52bf-b224-b56eb245fb26")
 		)
@@ -7078,6 +7366,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 175.26 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 175.26 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6e5e52ca-88df-51a7-ae84-a55dfdc8ccb7")
 		)
@@ -7137,6 +7443,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 187.96 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05A475MP5NRNC"
+			(at 187.96 140.97 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
 			(at 187.96 140.97 0)
 			(hide yes)
 			(effects
@@ -8940,6 +9264,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05A475MP5NRNC"
+			(at 241.3 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
+			(at 241.3 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "C_VIN"
 			(at 241.3 52.07 0)
 			(hide yes)
@@ -9112,6 +9454,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C42411119"
+			(at 278.13 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "L_VREG"
 			(at 278.13 45.72 0)
 			(hide yes)
@@ -9121,7 +9472,7 @@
 				)
 			)
 		)
-		(property "Note" "Polarity-marked: orientation is part of the design"
+		(property "Note" "Polarity-marked: orientation is part of the design, so check the mark in JLC's preview. Raspberry Pi's reference part, now at JLC (rc_usb has an unmarked substitute)"
 			(at 278.13 45.72 0)
 			(hide yes)
 			(effects
@@ -9189,6 +9540,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 284.48 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05A475MP5NRNC"
+			(at 284.48 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
 			(at 284.48 52.07 0)
 			(hide yes)
 			(effects
@@ -9469,6 +9838,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF330JTCE"
+			(at 318.77 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25105"
+			(at 318.77 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "R_AVDD"
 			(at 318.77 45.72 0)
 			(hide yes)
@@ -9537,6 +9924,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 325.12 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05A475MP5NRNC"
+			(at 325.12 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C23733"
 			(at 325.12 52.07 0)
 			(hide yes)
 			(effects
@@ -9963,6 +10368,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1001TCE"
+			(at 382.27 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 382.27 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "R_BOOT"
 			(at 382.27 48.26 0)
 			(hide yes)
@@ -10061,6 +10484,15 @@
 			)
 		)
 		(property "MPN" "Omron B3U-1000P"
+			(at 403.86 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C231329"
 			(at 403.86 48.26 0)
 			(hide yes)
 			(effects
@@ -10241,6 +10673,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C231329"
+			(at 381 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "SW_RST"
 			(at 381 76.2 0)
 			(hide yes)
@@ -10330,6 +10771,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 402.59 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1001TCE"
+			(at 402.59 76.2 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
 			(at 402.59 76.2 0)
 			(hide yes)
 			(effects
@@ -10667,7 +11126,7 @@
 				)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "330"
 			(at 453.39 48.336 90)
 			(effects
 				(font
@@ -10694,6 +11153,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 453.39 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF3300TCE"
+			(at 453.39 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25104"
 			(at 453.39 45.72 0)
 			(hide yes)
 			(effects
@@ -10773,7 +11250,7 @@
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:LED_0603_1608Metric"
+		(property "Footprint" "servo_driver:LED_0805_2012Metric"
 			(at 466.09 45.72 0)
 			(hide yes)
 			(effects
@@ -10800,7 +11277,34 @@
 				)
 			)
 		)
+		(property "MPN" "KENTO KT-0805G"
+			(at 466.09 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2297"
+			(at 466.09 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "D_LED"
+			(at 466.09 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "JLC basic. Cathode is the end with the green mark: KENTO's pin 2, KiCad's pad 1"
 			(at 466.09 45.72 0)
 			(hide yes)
 			(effects
@@ -11072,6 +11576,15 @@
 			)
 		)
 		(property "MPN" "ST LIS3DHTR"
+			(at 518.16 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15134"
 			(at 518.16 66.04 0)
 			(hide yes)
 			(effects
@@ -11540,6 +12053,24 @@
 				)
 			)
 		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 548.64 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
+			(at 548.64 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Note" "VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read"
 			(at 548.64 57.15 0)
 			(hide yes)
@@ -11608,6 +12139,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 561.34 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL10A106KP8NNNC"
+			(at 561.34 57.15 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19702"
 			(at 561.34 57.15 0)
 			(hide yes)
 			(effects

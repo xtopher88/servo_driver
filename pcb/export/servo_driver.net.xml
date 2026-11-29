@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\Projects\AI_Design\servo_driver\pcb\servo_driver.kicad_sch</source>
-    <date>2026-11-25T22:11:30</date>
+    <date>2026-11-29T13:11:40</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -82,17 +82,19 @@
       <value>1000uF 16V</value>
       <footprint>servo_driver:KEMET_A768_MS</footprint>
       <fields>
-        <field name="MPN">KEMET A768MS108M1CLAE015</field>
+        <field name="MPN">Panasonic 16SVF1000MX</field>
+        <field name="LCSC">C3274494</field>
         <field name="Function">C_BULK1</field>
-        <field name="Note">Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base</field>
+        <field name="Note">OS-CON polymer, size F10, 10.5 mm tall at most. Panasonic SVF: 16 V, ESR 16 mOhm, ripple 4.3 A rms at 100 kHz. Same base and terminals as the KEMET A768MS108M1CLAE015 it replaces (JLC had 3), which also fits these pads. Pad 1 (+) is the end with the chamfered base</field>
         <field name="Footprint">servo_driver:KEMET_A768_MS</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C_Polarized" description="Polarized capacitor"/>
-      <property name="MPN" value="KEMET A768MS108M1CLAE015"/>
+      <property name="MPN" value="Panasonic 16SVF1000MX"/>
+      <property name="LCSC" value="C3274494"/>
       <property name="Function" value="C_BULK1"/>
-      <property name="Note" value="Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base"/>
+      <property name="Note" value="OS-CON polymer, size F10, 10.5 mm tall at most. Panasonic SVF: 16 V, ESR 16 mOhm, ripple 4.3 A rms at 100 kHz. Same base and terminals as the KEMET A768MS108M1CLAE015 it replaces (JLC had 3), which also fits these pads. Pad 1 (+) is the end with the chamfered base"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -112,7 +114,8 @@
       <value>1000uF 16V</value>
       <footprint>servo_driver:KEMET_A768_MS</footprint>
       <fields>
-        <field name="MPN">KEMET A768MS108M1CLAE015</field>
+        <field name="MPN">Panasonic 16SVF1000MX</field>
+        <field name="LCSC">C3274494</field>
         <field name="Function">C_BULK2</field>
         <field name="Note">Second bulk capacitor, other side of the XT60</field>
         <field name="Footprint">servo_driver:KEMET_A768_MS</field>
@@ -120,7 +123,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C_Polarized" description="Polarized capacitor"/>
-      <property name="MPN" value="KEMET A768MS108M1CLAE015"/>
+      <property name="MPN" value="Panasonic 16SVF1000MX"/>
+      <property name="LCSC" value="C3274494"/>
       <property name="Function" value="C_BULK2"/>
       <property name="Note" value="Second bulk capacitor, other side of the XT60"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -139,9 +143,11 @@
       </units>
     </comp>
     <comp ref="C3">
-      <value>10uF 25V</value>
+      <value>10uF 50V</value>
       <footprint>servo_driver:C_1206_3216Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL31A106KBHNNNE</field>
+        <field name="LCSC">C13585</field>
         <field name="Function">C_BUCK_IN</field>
         <field name="Note">CIN, Table 9-2</field>
         <field name="Footprint">servo_driver:C_1206_3216Metric</field>
@@ -149,6 +155,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL31A106KBHNNNE"/>
+      <property name="LCSC" value="C13585"/>
       <property name="Function" value="C_BUCK_IN"/>
       <property name="Note" value="CIN, Table 9-2"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -170,6 +178,8 @@
       <value>220nF 25V</value>
       <footprint>servo_driver:C_0603_1608Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL10B224KA8NNNC</field>
+        <field name="LCSC">C21120</field>
         <field name="Function">C_BUCK_HF</field>
         <field name="Note">CHF, Table 9-2: at the VIN pin</field>
         <field name="Footprint">servo_driver:C_0603_1608Metric</field>
@@ -177,6 +187,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL10B224KA8NNNC"/>
+      <property name="LCSC" value="C21120"/>
       <property name="Function" value="C_BUCK_HF"/>
       <property name="Note" value="CHF, Table 9-2: at the VIN pin"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -195,9 +207,11 @@
       </units>
     </comp>
     <comp ref="C5">
-      <value>100nF 16V</value>
+      <value>100nF 50V</value>
       <footprint>servo_driver:C_0603_1608Metric</footprint>
       <fields>
+        <field name="MPN">YAGEO CC0603KRX7R9BB104</field>
+        <field name="LCSC">C14663</field>
         <field name="Function">C_BOOT</field>
         <field name="Note">CBOOT, Table 9-2</field>
         <field name="Footprint">servo_driver:C_0603_1608Metric</field>
@@ -205,6 +219,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="YAGEO CC0603KRX7R9BB104"/>
+      <property name="LCSC" value="C14663"/>
       <property name="Function" value="C_BOOT"/>
       <property name="Note" value="CBOOT, Table 9-2"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -223,9 +239,11 @@
       </units>
     </comp>
     <comp ref="C6">
-      <value>1uF 16V</value>
+      <value>1uF 50V</value>
       <footprint>servo_driver:C_0603_1608Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL10A105KB8NNNC</field>
+        <field name="LCSC">C15849</field>
         <field name="Function">C_VCC</field>
         <field name="Note">CVCC, Table 9-2</field>
         <field name="Footprint">servo_driver:C_0603_1608Metric</field>
@@ -233,6 +251,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL10A105KB8NNNC"/>
+      <property name="LCSC" value="C15849"/>
       <property name="Function" value="C_VCC"/>
       <property name="Note" value="CVCC, Table 9-2"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -251,9 +271,11 @@
       </units>
     </comp>
     <comp ref="C7">
-      <value>22uF 10V</value>
+      <value>22uF 25V</value>
       <footprint>servo_driver:C_1206_3216Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL31A226KAHNNNE</field>
+        <field name="LCSC">C12891</field>
         <field name="Function">C_BUCK_OUT1</field>
         <field name="Note">COUT, Table 9-2: 2 x 22 uF rated</field>
         <field name="Footprint">servo_driver:C_1206_3216Metric</field>
@@ -261,6 +283,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL31A226KAHNNNE"/>
+      <property name="LCSC" value="C12891"/>
       <property name="Function" value="C_BUCK_OUT1"/>
       <property name="Note" value="COUT, Table 9-2: 2 x 22 uF rated"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -279,9 +303,11 @@
       </units>
     </comp>
     <comp ref="C8">
-      <value>22uF 10V</value>
+      <value>22uF 25V</value>
       <footprint>servo_driver:C_1206_3216Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL31A226KAHNNNE</field>
+        <field name="LCSC">C12891</field>
         <field name="Function">C_BUCK_OUT2</field>
         <field name="Note">COUT, Table 9-2</field>
         <field name="Footprint">servo_driver:C_1206_3216Metric</field>
@@ -289,6 +315,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL31A226KAHNNNE"/>
+      <property name="LCSC" value="C12891"/>
       <property name="Function" value="C_BUCK_OUT2"/>
       <property name="Note" value="COUT, Table 9-2"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -310,12 +338,16 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Function">C_VS</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Function" value="C_VS"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
@@ -336,15 +368,19 @@
       <value>SMBJ9.0A</value>
       <footprint>servo_driver:D_SMB</footprint>
       <fields>
+        <field name="MPN">MCC SMBJ9.0A-TP</field>
+        <field name="LCSC">C914407</field>
         <field name="Function">D_TVS</field>
-        <field name="Note">Unidirectional TVS, 9 V standoff above the 8.4 V maximum. Chosen without reading the datasheet</field>
+        <field name="Note">Unidirectional TVS, 600 W. MCC datasheet: 9.0 V standoff (above the 8.4 V maximum), 15.4 V clamp at 39 A. Cathode band on VSERVO</field>
         <field name="Footprint">servo_driver:D_SMB</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="D_Zener" description="Zener diode"/>
+      <property name="MPN" value="MCC SMBJ9.0A-TP"/>
+      <property name="LCSC" value="C914407"/>
       <property name="Function" value="D_TVS"/>
-      <property name="Note" value="Unidirectional TVS, 9 V standoff above the 8.4 V maximum. Chosen without reading the datasheet"/>
+      <property name="Note" value="Unidirectional TVS, 600 W. MCC datasheet: 9.0 V standoff (above the 8.4 V maximum), 15.4 V clamp at 39 A. Cathode band on VSERVO"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="diode"/>
@@ -365,6 +401,7 @@
       <footprint>servo_driver:D_SOD-323F</footprint>
       <fields>
         <field name="MPN">Nexperia PMEG4010CEJ</field>
+        <field name="LCSC">C50704</field>
         <field name="Function">D_USB</field>
         <field name="Note">1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. VSYS is about 4.6 V on USB alone</field>
         <field name="Footprint">servo_driver:D_SOD-323F</field>
@@ -373,6 +410,7 @@
       </fields>
       <libsource lib="servo_driver" part="D_Schottky" description="Schottky diode"/>
       <property name="MPN" value="Nexperia PMEG4010CEJ"/>
+      <property name="LCSC" value="C50704"/>
       <property name="Function" value="D_USB"/>
       <property name="Note" value="1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. VSYS is about 4.6 V on USB alone"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -395,6 +433,7 @@
       <footprint>servo_driver:D_SOD-323F</footprint>
       <fields>
         <field name="MPN">Nexperia PMEG4010CEJ</field>
+        <field name="LCSC">C50704</field>
         <field name="Function">D_SERVO</field>
         <field name="Note">Anode on the servo supply, cathode on VSYS</field>
         <field name="Footprint">servo_driver:D_SOD-323F</field>
@@ -403,6 +442,7 @@
       </fields>
       <libsource lib="servo_driver" part="D_Schottky" description="Schottky diode"/>
       <property name="MPN" value="Nexperia PMEG4010CEJ"/>
+      <property name="LCSC" value="C50704"/>
       <property name="Function" value="D_SERVO"/>
       <property name="Note" value="Anode on the servo supply, cathode on VSYS"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -425,18 +465,21 @@
       <footprint>servo_driver:AMASS_XT60PW-M</footprint>
       <fields>
         <field name="MPN">AMASS XT60PW-M</field>
+        <field name="LCSC">C98732</field>
         <field name="Function">J_PWR</field>
-        <field name="Note">Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand. Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1</field>
         <field name="Footprint">servo_driver:AMASS_XT60PW-M</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="MPN" value="AMASS XT60PW-M"/>
+      <property name="LCSC" value="C98732"/>
       <property name="Function" value="J_PWR"/>
-      <property name="Note" value="Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand. Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Servo power, USB and the 3.3 V buck/" tstamps="/9869103a-0292-5621-8535-f6ec2e25bd49/"/>
@@ -455,6 +498,7 @@
       <footprint>servo_driver:2171790001_MOL</footprint>
       <fields>
         <field name="MPN">Molex 217179-0001</field>
+        <field name="LCSC">C3197684</field>
         <field name="Function">J_USB</field>
         <field name="Footprint">servo_driver:2171790001_MOL</field>
         <field name="Datasheet"/>
@@ -462,6 +506,7 @@
       </fields>
       <libsource lib="servo_driver" part="USB_C_2171790001" description="USB Type-C receptacle, USB 2.0, Molex 217179-0001. Pin S is the four plated shell slots"/>
       <property name="MPN" value="Molex 217179-0001"/>
+      <property name="LCSC" value="C3197684"/>
       <property name="Function" value="J_USB"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
@@ -489,19 +534,21 @@
     </comp>
     <comp ref="L1">
       <value>1.2uH</value>
-      <footprint>servo_driver:L_Bourns_SRN4018BTA</footprint>
+      <footprint>servo_driver:L_Changjiang_FNR4020S</footprint>
       <fields>
-        <field name="MPN">Bourns SRN4018BTA-1R2Y</field>
+        <field name="MPN">Changjiang FNR4020S1R2NT</field>
+        <field name="LCSC">C167823</field>
         <field name="Function">L_BUCK</field>
-        <field name="Note">Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short</field>
-        <field name="Footprint">servo_driver:L_Bourns_SRN4018BTA</field>
+        <field name="Note">Table 9-2, 2100 kHz / 3.3 V. 1.2 uH +-30 %, DCR 38 mOhm max, Isat 5.1 A and Irms 2.15 A (the datasheet's limits, not its typical figures). Isat is above the LMR33620's 4 A maximum high-side limit (TI 7.5, 9.2.2.4). The Bourns SRN4018BTA-1R2Y it replaces was not (3.7 A typ), and JLC does not stock it</field>
+        <field name="Footprint">servo_driver:L_Changjiang_FNR4020S</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="L" description="Inductor"/>
-      <property name="MPN" value="Bourns SRN4018BTA-1R2Y"/>
+      <property name="MPN" value="Changjiang FNR4020S1R2NT"/>
+      <property name="LCSC" value="C167823"/>
       <property name="Function" value="L_BUCK"/>
-      <property name="Note" value="Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short"/>
+      <property name="Note" value="Table 9-2, 2100 kHz / 3.3 V. 1.2 uH +-30 %, DCR 38 mOhm max, Isat 5.1 A and Irms 2.15 A (the datasheet's limits, not its typical figures). Isat is above the LMR33620's 4 A maximum high-side limit (TI 7.5, 9.2.2.4). The Bourns SRN4018BTA-1R2Y it replaces was not (3.7 A typ), and JLC does not stock it"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
@@ -521,11 +568,15 @@
       <value>5.1k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF5101TCE</field>
+        <field name="LCSC">C25905</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF5101TCE"/>
+      <property name="LCSC" value="C25905"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -545,11 +596,15 @@
       <value>5.1k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF5101TCE</field>
+        <field name="LCSC">C25905</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF5101TCE"/>
+      <property name="LCSC" value="C25905"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -569,6 +624,8 @@
       <value>27</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF270JTCE</field>
+        <field name="LCSC">C25100</field>
         <field name="Function">R_DP</field>
         <field name="Note">Place at the MCU</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
@@ -576,6 +633,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF270JTCE"/>
+      <property name="LCSC" value="C25100"/>
       <property name="Function" value="R_DP"/>
       <property name="Note" value="Place at the MCU"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -597,6 +656,8 @@
       <value>27</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF270JTCE</field>
+        <field name="LCSC">C25100</field>
         <field name="Function">R_DM</field>
         <field name="Note">Place at the MCU</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
@@ -604,6 +665,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF270JTCE"/>
+      <property name="LCSC" value="C25100"/>
       <property name="Function" value="R_DM"/>
       <property name="Note" value="Place at the MCU"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -625,6 +688,8 @@
       <value>10k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1002TCE</field>
+        <field name="LCSC">C25744</field>
         <field name="Function">R_VBUS_TOP</field>
         <field name="Note">USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
@@ -632,6 +697,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1002TCE"/>
+      <property name="LCSC" value="C25744"/>
       <property name="Function" value="R_VBUS_TOP"/>
       <property name="Note" value="USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -653,12 +720,16 @@
       <value>15k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1502TCE</field>
+        <field name="LCSC">C25756</field>
         <field name="Function">R_VBUS_BOT</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1502TCE"/>
+      <property name="LCSC" value="C25756"/>
       <property name="Function" value="R_VBUS_BOT"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
@@ -679,6 +750,8 @@
       <value>100k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1003TCE</field>
+        <field name="LCSC">C25741</field>
         <field name="Function">R_FBT</field>
         <field name="Note">RFBT, Table 9-2</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
@@ -686,6 +759,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1003TCE"/>
+      <property name="LCSC" value="C25741"/>
       <property name="Function" value="R_FBT"/>
       <property name="Note" value="RFBT, Table 9-2"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -707,6 +782,8 @@
       <value>43.2k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF4322TCE</field>
+        <field name="LCSC">C25894</field>
         <field name="Function">R_FBB</field>
         <field name="Note">RFBB, Table 9-2: 1 V x (1 + 100/43.2) = 3.31 V</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
@@ -714,6 +791,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF4322TCE"/>
+      <property name="LCSC" value="C25894"/>
       <property name="Function" value="R_FBB"/>
       <property name="Note" value="RFBB, Table 9-2: 1 V x (1 + 100/43.2) = 3.31 V"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -735,12 +814,16 @@
       <value>47k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF4702TCE</field>
+        <field name="LCSC">C25792</field>
         <field name="Function">R_VS_TOP</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF4702TCE"/>
+      <property name="LCSC" value="C25792"/>
       <property name="Function" value="R_VS_TOP"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
@@ -761,12 +844,16 @@
       <value>10k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1002TCE</field>
+        <field name="LCSC">C25744</field>
         <field name="Function">R_VS_BOT</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1002TCE"/>
+      <property name="LCSC" value="C25744"/>
       <property name="Function" value="R_VS_BOT"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
@@ -788,6 +875,7 @@
       <footprint>servo_driver:SOT-666</footprint>
       <fields>
         <field name="MPN">ST USBLC6-2P6</field>
+        <field name="LCSC">C15999</field>
         <field name="Function">U_ESD</field>
         <field name="Note">Place at the connector, before the series resistors</field>
         <field name="Footprint">servo_driver:SOT-666</field>
@@ -796,6 +884,7 @@
       </fields>
       <libsource lib="servo_driver" part="USBLC6-2P6" description="Very low capacitance ESD protection diode, 2 data-line, SOT-666"/>
       <property name="MPN" value="ST USBLC6-2P6"/>
+      <property name="LCSC" value="C15999"/>
       <property name="Function" value="U_ESD"/>
       <property name="Note" value="Place at the connector, before the series resistors"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -822,14 +911,18 @@
       <footprint>servo_driver:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias</footprint>
       <fields>
         <field name="MPN">TI LMR33620CDDAR</field>
+        <field name="LCSC">C2070921</field>
         <field name="Function">U_BUCK</field>
+        <field name="Note">JLC had only 64 on 2026-11-29: check its stock before ordering</field>
         <field name="Footprint">servo_driver:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="LMR33620CDDA" description="Simple Switcher Synchronous Buck Regulator, Vin=3.8-36V, Iout=2A, F=2100kHz, Adjustable output voltage, HSOP-8"/>
       <property name="MPN" value="TI LMR33620CDDAR"/>
+      <property name="LCSC" value="C2070921"/>
       <property name="Function" value="U_BUCK"/>
+      <property name="Note" value="JLC had only 64 on 2026-11-29: check its stock before ordering"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="simple-switcher synchronous buck step-down voltage-regulator"/>
@@ -856,11 +949,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -880,11 +977,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -904,11 +1005,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -928,11 +1033,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -952,11 +1061,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -976,11 +1089,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1000,11 +1117,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1024,11 +1145,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1048,11 +1173,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1072,6 +1201,8 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Function">C_USBVDD</field>
         <field name="Note">Shared by USB_OTP_VDD and QSPI_IOVDD, as Raspberry Pi does</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
@@ -1079,6 +1210,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Function" value="C_USBVDD"/>
       <property name="Note" value="Shared by USB_OTP_VDD and QSPI_IOVDD, as Raspberry Pi does"/>
       <property name="Sheetname" value="RP2354B"/>
@@ -1100,11 +1233,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1124,11 +1261,15 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1148,6 +1289,8 @@
       <value>4.7uF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05A475MP5NRNC</field>
+        <field name="LCSC">C23733</field>
         <field name="Function">C_DVDD2</field>
         <field name="Note">Second VOUT capacitor, datasheet 6.3.8.1</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
@@ -1155,6 +1298,8 @@
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05A475MP5NRNC"/>
+      <property name="LCSC" value="C23733"/>
       <property name="Function" value="C_DVDD2"/>
       <property name="Note" value="Second VOUT capacitor, datasheet 6.3.8.1"/>
       <property name="Sheetname" value="RP2354B"/>
@@ -1176,12 +1321,16 @@
       <value>15pF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">FH 0402CG150J500NT</field>
+        <field name="LCSC">C1548</field>
         <field name="Note">C0G</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="FH 0402CG150J500NT"/>
+      <property name="LCSC" value="C1548"/>
       <property name="Note" value="C0G"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1202,12 +1351,16 @@
       <value>15pF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">FH 0402CG150J500NT</field>
+        <field name="LCSC">C1548</field>
         <field name="Note">C0G</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="FH 0402CG150J500NT"/>
+      <property name="LCSC" value="C1548"/>
       <property name="Note" value="C0G"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1228,12 +1381,16 @@
       <value>4.7uF</value>
       <footprint>servo_driver:generic_capc1005x50_wide</footprint>
       <fields>
+        <field name="MPN">Samsung CL05A475MP5NRNC</field>
+        <field name="LCSC">C23733</field>
         <field name="Function">C_VIN</field>
         <field name="Footprint">servo_driver:generic_capc1005x50_wide</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05A475MP5NRNC"/>
+      <property name="LCSC" value="C23733"/>
       <property name="Function" value="C_VIN"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1254,12 +1411,16 @@
       <value>4.7uF</value>
       <footprint>servo_driver:generic_capc1005x50_wide</footprint>
       <fields>
+        <field name="MPN">Samsung CL05A475MP5NRNC</field>
+        <field name="LCSC">C23733</field>
         <field name="Function">C_VOUT</field>
         <field name="Footprint">servo_driver:generic_capc1005x50_wide</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05A475MP5NRNC"/>
+      <property name="LCSC" value="C23733"/>
       <property name="Function" value="C_VOUT"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1280,12 +1441,16 @@
       <value>4.7uF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05A475MP5NRNC</field>
+        <field name="LCSC">C23733</field>
         <field name="Function">C_AVDD</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05A475MP5NRNC"/>
+      <property name="LCSC" value="C23733"/>
       <property name="Function" value="C_AVDD"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1306,12 +1471,16 @@
       <value>100nF</value>
       <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
         <field name="Note">VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
       <property name="Note" value="VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1332,11 +1501,15 @@
       <value>10uF</value>
       <footprint>servo_driver:C_0603_1608Metric</footprint>
       <fields>
+        <field name="MPN">Samsung CL10A106KP8NNNC</field>
+        <field name="LCSC">C19702</field>
         <field name="Footprint">servo_driver:C_0603_1608Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="Samsung CL10A106KP8NNNC"/>
+      <property name="LCSC" value="C19702"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1354,15 +1527,21 @@
     </comp>
     <comp ref="D4">
       <value>green</value>
-      <footprint>servo_driver:LED_0603_1608Metric</footprint>
+      <footprint>servo_driver:LED_0805_2012Metric</footprint>
       <fields>
+        <field name="MPN">KENTO KT-0805G</field>
+        <field name="LCSC">C2297</field>
         <field name="Function">D_LED</field>
-        <field name="Footprint">servo_driver:LED_0603_1608Metric</field>
+        <field name="Note">JLC basic. Cathode is the end with the green mark: KENTO's pin 2, KiCad's pad 1</field>
+        <field name="Footprint">servo_driver:LED_0805_2012Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="LED" description="Light emitting diode"/>
+      <property name="MPN" value="KENTO KT-0805G"/>
+      <property name="LCSC" value="C2297"/>
       <property name="Function" value="D_LED"/>
+      <property name="Note" value="JLC basic. Cathode is the end with the green mark: KENTO's pin 2, KiCad's pad 1"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -1487,16 +1666,18 @@
       <footprint>servo_driver:abracon_aota-b201610s3r3-101-t</footprint>
       <fields>
         <field name="MPN">Abracon AOTA-B201610S3R3-101-T</field>
+        <field name="LCSC">C42411119</field>
         <field name="Function">L_VREG</field>
-        <field name="Note">Polarity-marked: orientation is part of the design</field>
+        <field name="Note">Polarity-marked: orientation is part of the design, so check the mark in JLC's preview. Raspberry Pi's reference part, now at JLC (rc_usb has an unmarked substitute)</field>
         <field name="Footprint">servo_driver:abracon_aota-b201610s3r3-101-t</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="L" description="Inductor"/>
       <property name="MPN" value="Abracon AOTA-B201610S3R3-101-T"/>
+      <property name="LCSC" value="C42411119"/>
       <property name="Function" value="L_VREG"/>
-      <property name="Note" value="Polarity-marked: orientation is part of the design"/>
+      <property name="Note" value="Polarity-marked: orientation is part of the design, so check the mark in JLC's preview. Raspberry Pi's reference part, now at JLC (rc_usb has an unmarked substitute)"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
@@ -1516,12 +1697,16 @@
       <value>1k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1001TCE</field>
+        <field name="LCSC">C11702</field>
         <field name="Function">R_XOUT</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1001TCE"/>
+      <property name="LCSC" value="C11702"/>
       <property name="Function" value="R_XOUT"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1542,12 +1727,16 @@
       <value>33</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF330JTCE</field>
+        <field name="LCSC">C25105</field>
         <field name="Function">R_AVDD</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF330JTCE"/>
+      <property name="LCSC" value="C25105"/>
       <property name="Function" value="R_AVDD"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1568,12 +1757,16 @@
       <value>1k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1001TCE</field>
+        <field name="LCSC">C11702</field>
         <field name="Function">R_BOOT</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1001TCE"/>
+      <property name="LCSC" value="C11702"/>
       <property name="Function" value="R_BOOT"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1594,12 +1787,16 @@
       <value>1k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1001TCE</field>
+        <field name="LCSC">C11702</field>
         <field name="Function">R_RST</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1001TCE"/>
+      <property name="LCSC" value="C11702"/>
       <property name="Function" value="R_RST"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1617,15 +1814,19 @@
       </units>
     </comp>
     <comp ref="R15">
-      <value>1k</value>
+      <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_LED</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_LED"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1647,6 +1848,7 @@
       <footprint>servo_driver:SW_SPST_B3U-1000P</footprint>
       <fields>
         <field name="MPN">Omron B3U-1000P</field>
+        <field name="LCSC">C231329</field>
         <field name="Function">SW_BOOT</field>
         <field name="Footprint">servo_driver:SW_SPST_B3U-1000P</field>
         <field name="Datasheet"/>
@@ -1654,6 +1856,7 @@
       </fields>
       <libsource lib="servo_driver" part="SW_Push" description="Push button switch, generic, two pins"/>
       <property name="MPN" value="Omron B3U-1000P"/>
+      <property name="LCSC" value="C231329"/>
       <property name="Function" value="SW_BOOT"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1674,6 +1877,7 @@
       <footprint>servo_driver:SW_SPST_B3U-1000P</footprint>
       <fields>
         <field name="MPN">Omron B3U-1000P</field>
+        <field name="LCSC">C231329</field>
         <field name="Function">SW_RST</field>
         <field name="Footprint">servo_driver:SW_SPST_B3U-1000P</field>
         <field name="Datasheet"/>
@@ -1681,6 +1885,7 @@
       </fields>
       <libsource lib="servo_driver" part="SW_Push" description="Push button switch, generic, two pins"/>
       <property name="MPN" value="Omron B3U-1000P"/>
+      <property name="LCSC" value="C231329"/>
       <property name="Function" value="SW_RST"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1804,12 +2009,16 @@
       <value>RP2354B</value>
       <footprint>servo_driver:QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias</footprint>
       <fields>
+        <field name="MPN">Raspberry Pi RP2354B</field>
+        <field name="LCSC">C39843328</field>
         <field name="Function">U_MCU</field>
         <field name="Footprint">servo_driver:QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="RP2354B" description="A microcontroller by Raspberry Pi, dual CPU architecture (ARM Cortex-M33 / RISC-V Hazard3), 150MHz, 2MB flash, 520KB SRAM, 12 PIO state machines, VQFN-80"/>
+      <property name="MPN" value="Raspberry Pi RP2354B"/>
+      <property name="LCSC" value="C39843328"/>
       <property name="Function" value="U_MCU"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1910,6 +2119,7 @@
       <footprint>servo_driver:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y</footprint>
       <fields>
         <field name="MPN">ST LIS3DHTR</field>
+        <field name="LCSC">C15134</field>
         <field name="Function">U_IMU</field>
         <field name="Footprint">servo_driver:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y</field>
         <field name="Datasheet"/>
@@ -1917,6 +2127,7 @@
       </fields>
       <libsource lib="servo_driver" part="LIS3DH" description="3-Axis Accelerometer, 2/4/8/16g range, I2C/SPI interface, LGA-16"/>
       <property name="MPN" value="ST LIS3DHTR"/>
+      <property name="LCSC" value="C15134"/>
       <property name="Function" value="U_IMU"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
@@ -1952,14 +2163,18 @@
       <footprint>servo_driver:Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
       <fields>
         <field name="MPN">Abracon ABM8-272-T3</field>
+        <field name="LCSC">C20625731</field>
         <field name="Function">Y_XTAL</field>
+        <field name="Note">10 pF load, 50 ohm ESR: Raspberry Pi's reference crystal, now at JLC. rc_usb's 20 pF basic part (C9002) has less start-up margin</field>
         <field name="Footprint">servo_driver:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Crystal_GND24" description="Four pin crystal, GND on pins 2 and 4"/>
       <property name="MPN" value="Abracon ABM8-272-T3"/>
+      <property name="LCSC" value="C20625731"/>
       <property name="Function" value="Y_XTAL"/>
+      <property name="Note" value="10 pF load, 50 ohm ESR: Raspberry Pi's reference crystal, now at JLC. rc_usb's 20 pF basic part (C9002) has less start-up margin"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
@@ -1981,15 +2196,22 @@
       <value>SBUS</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_SBUS</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_SBUS"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2008,15 +2230,22 @@
       <value>SERVO1</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S1</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S1"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2035,15 +2264,22 @@
       <value>SERVO2</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S2</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S2"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2062,15 +2298,22 @@
       <value>SERVO3</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S3</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S3"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2089,15 +2332,22 @@
       <value>SERVO4</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S4</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S4"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2116,15 +2366,22 @@
       <value>SERVO5</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S5</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S5"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2143,15 +2400,22 @@
       <value>SERVO6</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S6</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S6"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2170,15 +2434,22 @@
       <value>SERVO7</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S7</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S7"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2197,15 +2468,22 @@
       <value>SERVO8</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S8</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S8"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2224,15 +2502,22 @@
       <value>SERVO9</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S9</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S9"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2251,15 +2536,22 @@
       <value>SERVO10</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S10</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S10"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2278,15 +2570,22 @@
       <value>SERVO11</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S11</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S11"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2305,15 +2604,22 @@
       <value>SERVO12</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S12</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S12"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2332,15 +2638,22 @@
       <value>SERVO13</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S13</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S13"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2359,15 +2672,22 @@
       <value>SERVO14</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S14</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S14"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2386,15 +2706,22 @@
       <value>SERVO15</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S15</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S15"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2413,15 +2740,22 @@
       <value>SERVO16</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S16</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S16"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2440,15 +2774,22 @@
       <value>SERVO17</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S17</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S17"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2467,15 +2808,22 @@
       <value>SERVO18</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S18</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S18"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2494,15 +2842,22 @@
       <value>SERVO19</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S19</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S19"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2521,15 +2876,22 @@
       <value>SERVO20</value>
       <footprint>servo_driver:PinHeader_1x03_P2.54mm_Vertical</footprint>
       <fields>
+        <field name="MPN">BOOMELE 2.54-1*3P</field>
+        <field name="LCSC">C49257</field>
         <field name="Function">J_S20</field>
+        <field name="Note">Through-hole, DNP: not fitted by JLC, soldered by hand</field>
         <field name="Footprint">servo_driver:PinHeader_1x03_P2.54mm_Vertical</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="Conn_01x03" description="Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
+      <property name="MPN" value="BOOMELE 2.54-1*3P"/>
+      <property name="LCSC" value="C49257"/>
       <property name="Function" value="J_S20"/>
+      <property name="Note" value="Through-hole, DNP: not fitted by JLC, soldered by hand"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
+      <property name="dnp"/>
       <property name="ki_keywords" value="connector"/>
       <property name="ki_fp_filters" value="Connector*:*_1x??_*"/>
       <sheetpath names="/Receiver and servo outputs/" tstamps="/8ab84198-b24b-56e9-a2d8-7aa2733f04a2/"/>
@@ -2548,12 +2910,16 @@
       <value>1k</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF1001TCE</field>
+        <field name="LCSC">C11702</field>
         <field name="Function">R_SBUS</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF1001TCE"/>
+      <property name="LCSC" value="C11702"/>
       <property name="Function" value="R_SBUS"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2574,12 +2940,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S1</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S1"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2600,12 +2970,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S2</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S2"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2626,12 +3000,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S3</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S3"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2652,12 +3030,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S4</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S4"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2678,12 +3060,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S5</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S5"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2704,12 +3090,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S6</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S6"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2730,12 +3120,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S7</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S7"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2756,12 +3150,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S8</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S8"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2782,12 +3180,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S9</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S9"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2808,12 +3210,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S10</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S10"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2834,12 +3240,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S11</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S11"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2860,12 +3270,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S12</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S12"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2886,12 +3300,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S13</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S13"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2912,12 +3330,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S14</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S14"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2938,12 +3360,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S15</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S15"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2964,12 +3390,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S16</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S16"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -2990,12 +3420,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S17</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S17"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -3016,12 +3450,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S18</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S18"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -3042,12 +3480,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S19</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S19"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>
@@ -3068,12 +3510,16 @@
       <value>330</value>
       <footprint>servo_driver:R_0402_1005Metric</footprint>
       <fields>
+        <field name="MPN">UNI-ROYAL 0402WGF3300TCE</field>
+        <field name="LCSC">C25104</field>
         <field name="Function">R_S20</field>
         <field name="Footprint">servo_driver:R_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="R" description="Resistor"/>
+      <property name="MPN" value="UNI-ROYAL 0402WGF3300TCE"/>
+      <property name="LCSC" value="C25104"/>
       <property name="Function" value="R_S20"/>
       <property name="Sheetname" value="Receiver and servo outputs"/>
       <property name="Sheetfile" value="io.kicad_sch"/>

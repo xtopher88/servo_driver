@@ -3149,7 +3149,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4cdb08fe-8e1e-5541-9acf-bbfd3bb1479d")
 		(property "Reference" "J1"
 			(at 22.64 50.71 0)
@@ -3203,6 +3203,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C98732"
+			(at 22.86 58.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "J_PWR"
 			(at 22.86 58.42 0)
 			(hide yes)
@@ -3212,7 +3221,7 @@
 				)
 			)
 		)
-		(property "Note" "Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1"
+		(property "Note" "Through-hole, DNP: not fitted by JLC, soldered by hand. Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1"
 			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
@@ -3354,6 +3363,24 @@
 				)
 			)
 		)
+		(property "MPN" "MCC SMBJ9.0A-TP"
+			(at 38.1 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C914407"
+			(at 38.1 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "D_TVS"
 			(at 38.1 62.23 0)
 			(hide yes)
@@ -3363,7 +3390,7 @@
 				)
 			)
 		)
-		(property "Note" "Unidirectional TVS, 9 V standoff above the 8.4 V maximum. Chosen without reading the datasheet"
+		(property "Note" "Unidirectional TVS, 600 W. MCC datasheet: 9.0 V standoff (above the 8.4 V maximum), 15.4 V clamp at 39 A. Cathode band on VSERVO"
 			(at 38.1 62.23 0)
 			(hide yes)
 			(effects
@@ -3505,7 +3532,16 @@
 				)
 			)
 		)
-		(property "MPN" "KEMET A768MS108M1CLAE015"
+		(property "MPN" "Panasonic 16SVF1000MX"
+			(at 53.34 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3274494"
 			(at 53.34 62.23 0)
 			(hide yes)
 			(effects
@@ -3523,7 +3559,7 @@
 				)
 			)
 		)
-		(property "Note" "Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base"
+		(property "Note" "OS-CON polymer, size F10, 10.5 mm tall at most. Panasonic SVF: 16 V, ESR 16 mOhm, ripple 4.3 A rms at 100 kHz. Same base and terminals as the KEMET A768MS108M1CLAE015 it replaces (JLC had 3), which also fits these pads. Pad 1 (+) is the end with the chamfered base"
 			(at 53.34 62.23 0)
 			(hide yes)
 			(effects
@@ -3665,7 +3701,16 @@
 				)
 			)
 		)
-		(property "MPN" "KEMET A768MS108M1CLAE015"
+		(property "MPN" "Panasonic 16SVF1000MX"
+			(at 73.66 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C3274494"
 			(at 73.66 62.23 0)
 			(hide yes)
 			(effects
@@ -4095,6 +4140,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C3197684"
+			(at 160.02 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "J_USB"
 			(at 160.02 60.96 0)
 			(hide yes)
@@ -4335,6 +4389,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF5101TCE"
+			(at 139.7 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
+			(at 139.7 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d653f3b8-f13e-5304-8e1e-2a122fd070a5")
 		)
@@ -4460,6 +4532,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 127 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF5101TCE"
+			(at 127 67.31 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25905"
 			(at 127 67.31 0)
 			(hide yes)
 			(effects
@@ -4652,6 +4742,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C15999"
+			(at 195.58 55.88 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "U_ESD"
 			(at 195.58 55.88 0)
 			(hide yes)
@@ -4812,6 +4911,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF270JTCE"
+			(at 219.71 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25100"
+			(at 219.71 48.26 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "R_DP"
 			(at 219.71 48.26 0)
 			(hide yes)
@@ -4931,6 +5048,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 219.71 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF270JTCE"
+			(at 219.71 66.04 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25100"
 			(at 219.71 66.04 0)
 			(hide yes)
 			(effects
@@ -5249,6 +5384,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 261.62 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 261.62 52.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "R_VBUS_TOP"
 			(at 261.62 52.07 0)
 			(hide yes)
@@ -5326,6 +5479,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 261.62 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1502TCE"
+			(at 261.62 64.77 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25756"
 			(at 261.62 64.77 0)
 			(hide yes)
 			(effects
@@ -5499,6 +5670,15 @@
 			)
 		)
 		(property "MPN" "Nexperia PMEG4010CEJ"
+			(at 298.45 45.72 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C50704"
 			(at 298.45 45.72 0)
 			(hide yes)
 			(effects
@@ -6439,6 +6619,15 @@
 				)
 			)
 		)
+		(property "LCSC" "C50704"
+			(at 34.29 129.54 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "D_SERVO"
 			(at 34.29 129.54 0)
 			(hide yes)
@@ -6554,7 +6743,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF 25V"
+		(property "Value" "10uF 50V"
 			(at 60.572 137.09 0)
 			(effects
 				(font
@@ -6581,6 +6770,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 53.34 135.89 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL31A106KBHNNNE"
+			(at 53.34 135.89 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 53.34 135.89 0)
 			(hide yes)
 			(effects
@@ -6732,6 +6939,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 71.12 135.89 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL10B224KA8NNNC"
+			(at 71.12 135.89 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C21120"
 			(at 71.12 135.89 0)
 			(hide yes)
 			(effects
@@ -6900,7 +7125,25 @@
 				)
 			)
 		)
+		(property "LCSC" "C2070921"
+			(at 109.22 134.62 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "U_BUCK"
+			(at 109.22 134.62 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "JLC had only 64 on 2026-11-29: check its stock before ordering"
 			(at 109.22 134.62 0)
 			(hide yes)
 			(effects
@@ -6962,7 +7205,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF 16V"
+		(property "Value" "1uF 50V"
 			(at 95.607 147.25 0)
 			(effects
 				(font
@@ -6989,6 +7232,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 88.9 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL10A105KB8NNNC"
+			(at 88.9 146.05 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15849"
 			(at 88.9 146.05 0)
 			(hide yes)
 			(effects
@@ -7134,7 +7395,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF 16V"
+		(property "Value" "100nF 50V"
 			(at 129.439 120.928 90)
 			(effects
 				(font
@@ -7161,6 +7422,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 125.73 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "YAGEO CC0603KRX7R9BB104"
+			(at 125.73 124.46 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
 			(at 125.73 124.46 0)
 			(hide yes)
 			(effects
@@ -7269,7 +7548,7 @@
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:L_Bourns_SRN4018BTA"
+		(property "Footprint" "servo_driver:L_Changjiang_FNR4020S"
 			(at 143.51 132.08 0)
 			(hide yes)
 			(effects
@@ -7296,7 +7575,16 @@
 				)
 			)
 		)
-		(property "MPN" "Bourns SRN4018BTA-1R2Y"
+		(property "MPN" "Changjiang FNR4020S1R2NT"
+			(at 143.51 132.08 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C167823"
 			(at 143.51 132.08 0)
 			(hide yes)
 			(effects
@@ -7314,7 +7602,7 @@
 				)
 			)
 		)
-		(property "Note" "Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short"
+		(property "Note" "Table 9-2, 2100 kHz / 3.3 V. 1.2 uH +-30 %, DCR 38 mOhm max, Isat 5.1 A and Irms 2.15 A (the datasheet's limits, not its typical figures). Isat is above the LMR33620's 4 A maximum high-side limit (TI 7.5, 9.2.2.4). The Bourns SRN4018BTA-1R2Y it replaces was not (3.7 A typ), and JLC does not stock it"
 			(at 143.51 132.08 0)
 			(hide yes)
 			(effects
@@ -7382,6 +7670,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 154.94 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1003TCE"
+			(at 154.94 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25741"
 			(at 154.94 138.43 0)
 			(hide yes)
 			(effects
@@ -7467,6 +7773,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 154.94 148.59 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF4322TCE"
+			(at 154.94 148.59 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25894"
 			(at 154.94 148.59 0)
 			(hide yes)
 			(effects
@@ -7612,7 +7936,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF 10V"
+		(property "Value" "22uF 25V"
 			(at 177.412 139.63 0)
 			(effects
 				(font
@@ -7639,6 +7963,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 170.18 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL31A226KAHNNNE"
+			(at 170.18 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C12891"
 			(at 170.18 138.43 0)
 			(hide yes)
 			(effects
@@ -7763,7 +8105,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF 10V"
+		(property "Value" "22uF 25V"
 			(at 195.192 139.63 0)
 			(effects
 				(font
@@ -7790,6 +8132,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 187.96 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL31A226KAHNNNE"
+			(at 187.96 138.43 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C12891"
 			(at 187.96 138.43 0)
 			(hide yes)
 			(effects
@@ -8751,6 +9111,24 @@
 				)
 			)
 		)
+		(property "MPN" "UNI-ROYAL 0402WGF4702TCE"
+			(at 231.14 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25792"
+			(at 231.14 120.65 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "R_VS_TOP"
 			(at 231.14 120.65 0)
 			(hide yes)
@@ -8819,6 +9197,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 231.14 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "UNI-ROYAL 0402WGF1002TCE"
+			(at 231.14 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
 			(at 231.14 133.35 0)
 			(hide yes)
 			(effects
@@ -8961,6 +9357,24 @@
 			)
 		)
 		(property "Description" ""
+			(at 241.3 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 241.3 133.35 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1525"
 			(at 241.3 133.35 0)
 			(hide yes)
 			(effects

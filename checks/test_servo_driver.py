@@ -1,15 +1,22 @@
-"""What this board must do, measured on the generated design and placement (build/placement_report.json)."""
+"""What this board must do, measured on the generated design, the placement (build/placement_report.json) and the routed
+board (pcb/servo_driver.kicad_pcb)."""
 import re
+import sys
+from pathlib import Path
 
 import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import regulator  # noqa: E402  the core regulator's copper, in mm from the VREG_LX pad
 
 # Servo supply this rev is designed for; design.py SERVO_V_MAX must agree.
 SERVO_V_MAX = 8.4
 VBUS_MIN = 4.75                 # USB 2.0 minimum at the device
-SCHOTTKY_VF_MAX = 0.55          # PMEG4010CEJ at the logic load; assumed, Nexperia curve not yet read
+SCHOTTKY_VF_MAX = 0.57          # PMEG4010CEJ at 1 A, more than the logic draws (JLC data for C50704)
 BUCK_VIN_MIN = 3.8              # LMR33620 section 7.6, VOUT = 3.3 V regulation
 ADC_FULL_SCALE = 3.3
-TVS_CLAMP_V = 15.4              # SMBJ9.0A at its peak pulse current; from memory, datasheet not read
+TVS_CLAMP_V = 15.4              # SMBJ9.0A-TP at 39 A (MCC datasheet)
+BUCK_ILIM_MAX = 4.0             # LMR33620 high-side current limit, maximum (TI 7.5)
 
 LEFT = [f"SERVO{c}" for c in range(1, 11)]
 RIGHT = [f"SERVO{c}" for c in range(11, 21)]
@@ -271,3 +278,150 @@ def test_four_mounting_holes_in_the_corners(board, placed):
     for tag in ("H_NW", "H_NE", "H_SW", "H_SE"):
         p = placed[tag]
         assert hw - abs(p["x"]) < 4.0 and hh - abs(p["z"]) < 4.0, tag
+
+
+# ---- parts (2026-11-29) -----------------------------------------------------------------------------------------
+
+def test_every_part_has_a_jlc_number_and_through_hole_parts_are_dnp(design):
+    missing = [p.tag for p in design.parts if p.in_bom and not (p.lcsc and p.mpn)]
+    assert not missing, missing
+    want = {"J_PWR", "J_SBUS"} | {f"J_S{c}" for c in range(1, 21)}
+    assert {p.tag for p in design.parts if p.dnp} == want       # as rc_usb: JLC fits SMD, the rest is soldered by hand
+
+
+def test_buck_inductor_does_not_saturate_at_the_current_limit(by_tag):
+    """TI 9.2.2.4. The Isat in the note is the datasheet's limit, not its typical figure (5.6 A)."""
+    ind = by_tag["L_BUCK"]
+    isat = float(re.search(r"Isat ([\d.]+) A", ind.note).group(1))
+    assert ind.lcsc == "C167823" and isat >= BUCK_ILIM_MAX, (ind.mpn, isat)
+
+
+def test_status_led_current(by_tag):
+    """KENTO KT-0805G, 2.6 to 3.1 V forward, from 3.3 V."""
+    r = ohms(by_tag["R_LED"].value)
+    lo, hi = (3.3 - 3.1) / r * 1e3, (3.3 - 2.6) / r * 1e3
+    assert by_tag["D_LED"].lcsc == "C2297" and lo >= 0.5 and hi <= 4.0, (lo, hi)
+
+
+def test_polarity_marks_line_up_with_the_pads(board, report, placed):
+    """Each G, + and S, and the XT60's + and -, is beside pads of the right net."""
+    net = {"G": "GND", "+": "VSERVO", "-": "GND"}
+    marks = [t for t in board.placement["texts"] if t["text"] in ("G", "+", "S", "-")]
+    assert len(marks) == 11
+    for t in marks:
+        near = min((q for p in placed.values() if p["tag"].startswith("J_") and p["tag"] != "J_USB" for q in p["pads"]
+                    if q[1]), key=lambda q: (q[2] - t["x"]) ** 2 + (q[3] - t["z"]) ** 2)
+        ok = near[1] == net[t["text"]] if t["text"] in net else near[1].endswith(("_OUT", "SBUS_IN"))
+        assert ok, (t, near[1])
+
+
+# ---- the routed board -------------------------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def pcb(board):
+    return board.pcb.read_text(encoding="utf-8")
+
+
+def _blocks(pcb, kind):
+    """Top-level items of one kind, each cut off at its own closing bracket."""
+    return [b.split("\n\t)", 1)[0] for b in pcb.split(f"\n\t({kind}\n")[1:]]
+
+
+@pytest.fixture(scope="module")
+def zones(pcb):
+    """(net, layer, name, filled polygons) of each copper zone and rule area."""
+    out = []
+    for b in _blocks(pcb, "zone"):
+        head = b.split("(polygon", 1)[0]
+        get = lambda k: (re.search(rf'\({k} "([^"]*)"\)', head) or [None, ""])[1]   # noqa: E731
+        fills = [[(float(x), float(y)) for x, y in re.findall(r"\(xy ([-\d.]+) ([-\d.]+)\)", part)]
+                 for part in b.split("(filled_polygon")[1:]]
+        out.append((get("net"), get("layer"), get("name"), fills))
+    return out
+
+
+def filled(zones, net, layer, x, y):
+    def inside(pts):
+        hit = False
+        for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+            if (ay > y) != (by > y) and x < ax + (y - ay) * (bx - ax) / (by - ay):
+                hit = not hit
+        return hit
+    return any(inside(f) for n, la, _, fills in zones if n == net and la == layer for f in fills)
+
+
+@pytest.fixture(scope="module")
+def lx(board, placed):
+    """(u, v) from the VREG_LX pad -> KiCad (x, y)."""
+    q = next(q for q in placed["U_MCU"]["pads"] if q[1] == "VREG_LX")
+    ox, oy = board.outline["kicad_origin"]
+    return lambda u, v: (ox + q[2] + u, oy - q[3] - v)
+
+
+def test_routed_board_has_no_opens_and_only_the_accepted_findings(board):
+    """Accepted: the header columns' overlapping courtyards and outlines, and the XT60's and USB-C's silkscreen at the
+    edge. Everything else fails."""
+    text = (board.export_dir / "drc.rpt").read_text(encoding="utf-8", errors="replace")
+    assert "** Found 0 unconnected pads **" in text
+    assert "** Found 0 Footprint errors **" in text
+    bad = []
+    for block in re.split(r"\n(?=\[[a-z_]+\]: )", text)[1:]:
+        block = block.split("\n\n")[0]
+        kind = re.match(r"\[([a-z_]+)\]", block)[1]
+        refs = set(re.findall(r"(?:Footprint|Segment of) (\w+)", block)) - {"on"}
+        headers = {f"J{n}" for n in range(3, 24)}
+        if kind in ("courtyards_overlap", "silk_overlap") and refs and refs <= headers:
+            continue
+        if kind == "silk_edge_clearance" and refs and refs <= {"J1", "J2"}:
+            continue
+        bad.append((kind, sorted(refs)))
+    assert not bad, bad
+
+
+def test_core_regulator_parts_are_at_the_reference_offsets(placed):
+    q = next(q for q in placed["U_MCU"]["pads"] if q[1] == "VREG_LX")
+    for tag, (du, dv, rot) in regulator.PARTS.items():
+        p = placed[tag]
+        assert abs(p["x"] - q[2] - du) < 0.011 and abs(p["z"] - q[3] - dv) < 0.011 and (p["rot"] - rot) % 360 < 0.01, tag
+
+
+def test_core_regulator_copper(pcb, zones, lx):
+    """RP2350 datasheet 6.3.8.1. On the trial route, a 0.2 mm B.Cu track carried VREG_FB and the whole core supply, and
+    DRC was clean."""
+    back = [b for b in _blocks(pcb, "segment") if '(layer "B.Cu")' in b]
+    on_back = {m for b in back for m in re.findall(r'\(net "([^"]*)"\)', b)}
+    assert not on_back & {"+1V1", "VREG_LX", "VREG_AVDD", "MCU_DP", "MCU_DM"}, on_back
+    assert any(n == "VREG_LX" and la == "F.Cu" and f for n, la, _, f in zones), "VREG_LX has no copper area"
+    assert any(name == "regulator_lx_cutout" and la == "In1.Cu" for _, la, name, _ in zones)
+    for u, v in ((0.0, 0.0), (0.0, 1.6), (0.65, 3.75), (-0.65, 3.75), (-1.5, 2.06)):
+        assert not filled(zones, "GND", "In1.Cu", *lx(u, v)), ("In1 copper under the regulator", u, v)
+    for net, u, v in regulator.VIAS:
+        if net == "+1V1":
+            assert filled(zones, "+1V1", "In2.Cu", *lx(u, v)), ("+1V1 via off the In2 island", u, v)
+    for u in (0.0, 0.7):                          # pin 64 and CIN are fed through these two vias
+        assert filled(zones, "+3V3", "In2.Cu", *lx(u, -1.1)), ("+3V3 feed via off the In2 plane", u)
+
+
+def test_servo_current_has_copper_on_every_layer_it_needs(board, pcb, zones, placed):
+    """Until 2026-11-29 all the servo return current left the XT60 through four 0.4 mm spokes on In1, and DRC was clean.
+    The XT60's pads are now joined solidly to copper on these layers, close to the pad on all four sides."""
+    j1 = next(b for b in pcb.split("\n\t(footprint ")[1:] if '(property "Reference" "J1"' in b)
+    pads = {m[1]: p for p in j1.split("\n\t\t(pad ")[1:] for m in [re.match(r'()"(\d*)"', p)] if m and m[2]
+            for m in [(None, m[2])]}
+    assert set(pads) >= {"1", "2"}, sorted(pads)
+    for n in ("1", "2"):
+        assert "(zone_connect 2)" in pads[n].split("\n\t\t)", 1)[0], f"XT60 pad {n} is not solid"
+    ox, oy = board.outline["kicad_origin"]
+    for net, layers in (("GND", ("F.Cu", "In1.Cu", "B.Cu")), ("VSERVO", ("F.Cu", "In2.Cu"))):
+        q = next(q for q in placed["J_PWR"]["pads"] if q[1] == net)
+        x, y = ox + q[2], oy - q[3]
+        for la in layers:
+            near = [filled(zones, net, la, x + dx, y + dy) for dx, dy in ((2.3, 0), (-2.3, 0), (0, 2.3), (0, -2.3))]
+            assert sum(near) >= 3, (net, la, near)
+        for p in placed.values():                 # and the column copper reaches each header
+            if re.fullmatch(r"J_S\d+", p["tag"]):
+                h = next(q for q in p["pads"] if q[1] == net)
+                hx, hy = ox + h[2], oy - h[3]
+                la = "B.Cu" if net == "GND" else "F.Cu"
+                assert any(filled(zones, net, la, hx + dx, hy + dy) for dx in (-1.25, 1.25) for dy in (-0.9, 0.9)), \
+                    (p["tag"], net, la)
