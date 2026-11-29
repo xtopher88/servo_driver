@@ -54,7 +54,7 @@ FRONT = [
     (14, "STATUS LED", "D4: green", ["D4"], "green", "left"),
     (10, "MCU", "U3: RP2354B", ["U3"], "RP2354B", "left"),
     (4, "SERVOS 1 TO 10", "J4 to J13: CH1 at the top", LEFT_COLUMN, "SERVO", "left"),
-    (15, "ACCELEROMETER", "U4: LIS3DH", ["U4"], "LIS3DH", "left"),
+    (15, "MOTION SENSOR", "U4: BMI270", ["U4"], "BMI270", "left"),
     (7, "POWER DIODE", "D3: from the servo supply", ["D3"], "PMEG4010CEJ", "left"),
     (2, "CAPACITOR", "C1: 1000 uF", ["C1"], "1000uF 16V", "left"),
     (11, "CORE INDUCTOR", "L2: 1.1 V supply", ["L2"], "3.3uH", "right"),

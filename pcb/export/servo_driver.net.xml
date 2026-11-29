@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\Projects\AI_Design\servo_driver\pcb\servo_driver.kicad_sch</source>
-    <date>2026-11-29T13:11:40</date>
+    <date>2026-11-29T15:43:01</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -1473,7 +1473,8 @@
       <fields>
         <field name="MPN">Samsung CL05B104KO5NNNC</field>
         <field name="LCSC">C1525</field>
-        <field name="Note">VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read</field>
+        <field name="Function">C_IMU_VDDIO</field>
+        <field name="Note">VDDIO (pin 5), section 7.2</field>
         <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -1481,7 +1482,8 @@
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
       <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
       <property name="LCSC" value="C1525"/>
-      <property name="Note" value="VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read"/>
+      <property name="Function" value="C_IMU_VDDIO"/>
+      <property name="Note" value="VDDIO (pin 5), section 7.2"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -1498,18 +1500,22 @@
       </units>
     </comp>
     <comp ref="C29">
-      <value>10uF</value>
-      <footprint>servo_driver:C_0603_1608Metric</footprint>
+      <value>100nF</value>
+      <footprint>servo_driver:C_0402_1005Metric</footprint>
       <fields>
-        <field name="MPN">Samsung CL10A106KP8NNNC</field>
-        <field name="LCSC">C19702</field>
-        <field name="Footprint">servo_driver:C_0603_1608Metric</field>
+        <field name="MPN">Samsung CL05B104KO5NNNC</field>
+        <field name="LCSC">C1525</field>
+        <field name="Function">C_IMU_VDD</field>
+        <field name="Note">VDD (pin 8), section 7.2</field>
+        <field name="Footprint">servo_driver:C_0402_1005Metric</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C" description="Unpolarized capacitor"/>
-      <property name="MPN" value="Samsung CL10A106KP8NNNC"/>
-      <property name="LCSC" value="C19702"/>
+      <property name="MPN" value="Samsung CL05B104KO5NNNC"/>
+      <property name="LCSC" value="C1525"/>
+      <property name="Function" value="C_IMU_VDD"/>
+      <property name="Note" value="VDD (pin 8), section 7.2"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -2115,45 +2121,43 @@
       </units>
     </comp>
     <comp ref="U4">
-      <value>LIS3DH</value>
-      <footprint>servo_driver:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y</footprint>
+      <value>BMI270</value>
+      <footprint>servo_driver:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm</footprint>
       <fields>
-        <field name="MPN">ST LIS3DHTR</field>
-        <field name="LCSC">C15134</field>
+        <field name="MPN">Bosch BMI270</field>
+        <field name="LCSC">C2836813</field>
         <field name="Function">U_IMU</field>
-        <field name="Footprint">servo_driver:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y</field>
+        <field name="Footprint">servo_driver:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
-      <libsource lib="servo_driver" part="LIS3DH" description="3-Axis Accelerometer, 2/4/8/16g range, I2C/SPI interface, LGA-16"/>
-      <property name="MPN" value="ST LIS3DHTR"/>
-      <property name="LCSC" value="C15134"/>
+      <libsource lib="servo_driver" part="BMI270_SPI" description="6-axis IMU, accelerometer and gyroscope, SPI 4-wire use, LGA-14"/>
+      <property name="MPN" value="Bosch BMI270"/>
+      <property name="LCSC" value="C2836813"/>
       <property name="Function" value="U_IMU"/>
       <property name="Sheetname" value="RP2354B"/>
       <property name="Sheetfile" value="mcu.kicad_sch"/>
-      <property name="ki_keywords" value="3-axis accelerometer i2c spi mems"/>
-      <property name="ki_fp_filters" value="LGA*3x3mm*P0.5mm*LayoutBorder3x5y*"/>
+      <property name="ki_keywords" value="Bosh IMU small low power inertial measurement unit"/>
+      <property name="ki_fp_filters" value="Bosch*BMI270*LGA*"/>
       <sheetpath names="/RP2354B/" tstamps="/543fbcd3-ba9d-5047-a004-1297c16079c7/"/>
       <tstamps>065e5ef3-543d-5372-838d-1937d17623d6</tstamps>
       <units>
         <unit name="A">
           <pins>
-            <pin num="11"/>
-            <pin num="9"/>
-            <pin num="7"/>
-            <pin num="6"/>
-            <pin num="4"/>
-            <pin num="8"/>
             <pin num="1"/>
-            <pin num="5"/>
-            <pin num="10"/>
-            <pin num="12"/>
             <pin num="14"/>
-            <pin num="3"/>
-            <pin num="2"/>
-            <pin num="16"/>
-            <pin num="15"/>
             <pin num="13"/>
+            <pin num="12"/>
+            <pin num="4"/>
+            <pin num="9"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="10"/>
+            <pin num="11"/>
           </pins>
         </unit>
       </units>
@@ -3538,6 +3542,36 @@
     </comp>
   </components>
   <libparts>
+    <libpart lib="servo_driver" part="BMI270_SPI">
+      <description>6-axis IMU, accelerometer and gyroscope, SPI 4-wire use, LGA-14</description>
+      <docs>bst-bmi270-ds000.pdf</docs>
+      <footprints>
+        <fp>Bosch*BMI270*LGA*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">BMI270</field>
+        <field name="Footprint">parts:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm</field>
+        <field name="Datasheet">bst-bmi270-ds000.pdf</field>
+        <field name="Description">6-axis IMU, accelerometer and gyroscope, SPI 4-wire use, LGA-14</field>
+      </fields>
+      <pins>
+        <pin num="1" name="SDO" type="bidirectional"/>
+        <pin num="2" name="ASDx" type="bidirectional"/>
+        <pin num="3" name="ASCx" type="bidirectional"/>
+        <pin num="4" name="INT1" type="bidirectional"/>
+        <pin num="5" name="VDDIO" type="power_in"/>
+        <pin num="6" name="GNDIO" type="power_in"/>
+        <pin num="7" name="GND" type="power_in"/>
+        <pin num="8" name="VDD" type="power_in"/>
+        <pin num="9" name="INT2" type="bidirectional"/>
+        <pin num="10" name="OCSB" type="input"/>
+        <pin num="11" name="OSDO" type="output"/>
+        <pin num="12" name="CSB" type="input"/>
+        <pin num="13" name="SCx" type="input"/>
+        <pin num="14" name="SDx" type="bidirectional"/>
+      </pins>
+    </libpart>
     <libpart lib="servo_driver" part="C">
       <description>Unpolarized capacitor</description>
       <footprints>
@@ -3706,38 +3740,6 @@
       <pins>
         <pin num="1" name="K" type="passive"/>
         <pin num="2" name="A" type="passive"/>
-      </pins>
-    </libpart>
-    <libpart lib="servo_driver" part="LIS3DH">
-      <description>3-Axis Accelerometer, 2/4/8/16g range, I2C/SPI interface, LGA-16</description>
-      <docs>https://www.st.com/resource/en/datasheet/cd00274221.pdf</docs>
-      <footprints>
-        <fp>LGA*3x3mm*P0.5mm*LayoutBorder3x5y*</fp>
-      </footprints>
-      <fields>
-        <field name="Reference">U</field>
-        <field name="Value">LIS3DH</field>
-        <field name="Footprint">Package_LGA:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y</field>
-        <field name="Datasheet">https://www.st.com/resource/en/datasheet/cd00274221.pdf</field>
-        <field name="Description">3-Axis Accelerometer, 2/4/8/16g range, I2C/SPI interface, LGA-16</field>
-      </fields>
-      <pins>
-        <pin num="1" name="VDD_IO" type="power_in"/>
-        <pin num="2" name="NC" type="no_connect"/>
-        <pin num="3" name="NC" type="no_connect"/>
-        <pin num="4" name="SPC" type="input"/>
-        <pin num="5" name="GND" type="power_in"/>
-        <pin num="6" name="SDI" type="input"/>
-        <pin num="7" name="SDO" type="output"/>
-        <pin num="8" name="CS" type="input"/>
-        <pin num="9" name="INT2" type="output"/>
-        <pin num="10" name="GND" type="passive"/>
-        <pin num="11" name="INT1" type="output"/>
-        <pin num="12" name="GND" type="passive"/>
-        <pin num="13" name="ADC3" type="input"/>
-        <pin num="14" name="VDD" type="power_in"/>
-        <pin num="15" name="ADC2" type="input"/>
-        <pin num="16" name="ADC1" type="input"/>
       </pins>
     </libpart>
     <libpart lib="servo_driver" part="LMR33620CDDA">
@@ -4027,8 +4029,8 @@
       <node ref="U3" pin="68" pinfunction="USB_OTP_VDD_68" pintype="power_in"/>
       <node ref="U3" pin="69" pinfunction="QSPI_IOVDD_69" pintype="power_in"/>
       <node ref="U3" pin="76" pinfunction="IOVDD_76" pintype="passive"/>
-      <node ref="U4" pin="1" pinfunction="VDD_IO_1" pintype="power_in"/>
-      <node ref="U4" pin="14" pinfunction="VDD_14" pintype="power_in"/>
+      <node ref="U4" pin="5" pinfunction="VDDIO_5" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="VDD_8" pintype="power_in"/>
     </net>
     <net code="3" name="BOOT_N" class="Default">
       <node ref="R13" pin="2" pintype="passive"/>
@@ -4133,35 +4135,34 @@
       <node ref="U2" pin="9" pinfunction="GND_9" pintype="passive"/>
       <node ref="U3" pin="62" pinfunction="VREG_PGND_62" pintype="power_in"/>
       <node ref="U3" pin="81" pinfunction="GND_81" pintype="power_in"/>
-      <node ref="U4" pin="10" pinfunction="GND_10" pintype="passive"/>
-      <node ref="U4" pin="12" pinfunction="GND_12" pintype="passive"/>
-      <node ref="U4" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U4" pin="6" pinfunction="GNDIO_6" pintype="power_in"/>
+      <node ref="U4" pin="7" pinfunction="GND_7" pintype="power_in"/>
       <node ref="Y1" pin="2" pinfunction="G_2" pintype="passive"/>
       <node ref="Y1" pin="4" pinfunction="G_4" pintype="passive"/>
     </net>
     <net code="11" name="IMU_CS" class="Default">
       <node ref="U3" pin="21" pinfunction="GPIO21_21" pintype="bidirectional"/>
-      <node ref="U4" pin="8" pinfunction="CS_8" pintype="input"/>
+      <node ref="U4" pin="12" pinfunction="CSB_12" pintype="input"/>
     </net>
     <net code="12" name="IMU_INT1" class="Default">
       <node ref="U3" pin="25" pinfunction="GPIO24_25" pintype="bidirectional"/>
-      <node ref="U4" pin="11" pinfunction="INT1_11" pintype="output"/>
+      <node ref="U4" pin="4" pinfunction="INT1_4" pintype="bidirectional"/>
     </net>
     <net code="13" name="IMU_INT2" class="Default">
       <node ref="U3" pin="26" pinfunction="GPIO25_26" pintype="bidirectional"/>
-      <node ref="U4" pin="9" pinfunction="INT2_9" pintype="output"/>
+      <node ref="U4" pin="9" pinfunction="INT2_9" pintype="bidirectional"/>
     </net>
     <net code="14" name="IMU_MISO" class="Default">
       <node ref="U3" pin="20" pinfunction="GPIO20_20" pintype="bidirectional"/>
-      <node ref="U4" pin="7" pinfunction="SDO_7" pintype="output"/>
+      <node ref="U4" pin="1" pinfunction="SDO_1" pintype="bidirectional"/>
     </net>
     <net code="15" name="IMU_MOSI" class="Default">
       <node ref="U3" pin="23" pinfunction="GPIO23_23" pintype="bidirectional"/>
-      <node ref="U4" pin="6" pinfunction="SDI_6" pintype="input"/>
+      <node ref="U4" pin="14" pinfunction="SDx_14" pintype="bidirectional"/>
     </net>
     <net code="16" name="IMU_SCK" class="Default">
       <node ref="U3" pin="22" pinfunction="GPIO22_22" pintype="bidirectional"/>
-      <node ref="U4" pin="4" pinfunction="SPC_4" pintype="input"/>
+      <node ref="U4" pin="13" pinfunction="SCx_13" pintype="input"/>
     </net>
     <net code="17" name="LED_A" class="Default">
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -4537,20 +4538,17 @@
     <net code="105" name="unconnected-(U3-QSPI_SD3-Pad70)" class="Default">
       <node ref="U3" pin="70" pinfunction="QSPI_SD3_70" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="106" name="unconnected-(U4-ADC1-Pad16)" class="Default">
-      <node ref="U4" pin="16" pinfunction="ADC1_16" pintype="input+no_connect"/>
+    <net code="106" name="unconnected-(U4-ASCx-Pad3)" class="Default">
+      <node ref="U4" pin="3" pinfunction="ASCx_3" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="107" name="unconnected-(U4-ADC2-Pad15)" class="Default">
-      <node ref="U4" pin="15" pinfunction="ADC2_15" pintype="input+no_connect"/>
+    <net code="107" name="unconnected-(U4-ASDx-Pad2)" class="Default">
+      <node ref="U4" pin="2" pinfunction="ASDx_2" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="108" name="unconnected-(U4-ADC3-Pad13)" class="Default">
-      <node ref="U4" pin="13" pinfunction="ADC3_13" pintype="input+no_connect"/>
+    <net code="108" name="unconnected-(U4-OCSB-Pad10)" class="Default">
+      <node ref="U4" pin="10" pinfunction="OCSB_10" pintype="input+no_connect"/>
     </net>
-    <net code="109" name="unconnected-(U4-NC-Pad2)" class="Default">
-      <node ref="U4" pin="2" pinfunction="NC_2" pintype="no_connect"/>
-    </net>
-    <net code="110" name="unconnected-(U4-NC-Pad3)" class="Default">
-      <node ref="U4" pin="3" pinfunction="NC_3" pintype="no_connect"/>
+    <net code="109" name="unconnected-(U4-OSDO-Pad11)" class="Default">
+      <node ref="U4" pin="11" pinfunction="OSDO_11" pintype="output+no_connect"/>
     </net>
   </nets>
 </export>

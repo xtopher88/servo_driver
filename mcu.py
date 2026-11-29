@@ -33,7 +33,7 @@ SIGNALS = {
     **{f"SERVO{k}": _s("pwm") for k in range(1, 21)},
     # S.BUS in on a UART RX; the pad inverts it (GPIO_CTRL.INOVER), so any UART RX pin will do.
     "SBUS": _s("grp", light=True, grp="sbus", role="UART{n} RX"),
-    # LIS3DH on one SPI instance, chip select on that instance's CSn as design.py has it.
+    # BMI270 on one SPI instance, chip select on that instance's CSn as design.py has it.
     "IMU_MISO": _s("grp", light=True, grp="imu", role="SPI{n} RX"),
     "IMU_MOSI": _s("grp", light=True, grp="imu", role="SPI{n} TX"),
     "IMU_SCK": _s("grp", light=True, grp="imu", role="SPI{n} SCK"),

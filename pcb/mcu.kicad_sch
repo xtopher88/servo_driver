@@ -3276,55 +3276,35 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "servo_driver:LIS3DH"
+		(symbol "servo_driver:BMI270_SPI"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -7.62 11.43 0)
+				(at -10.16 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Value" "LIS3DH"
-				(at 6.35 11.43 0)
+			(property "Value" "BMI270"
+				(at 7.62 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
+					(justify right)
 				)
 			)
-			(property "Footprint" "Package_LGA:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y"
-				(at 2.54 -26.67 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/cd00274221.pdf"
-				(at -5.08 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "3-Axis Accelerometer, 2/4/8/16g range, I2C/SPI interface, LGA-16"
+			(property "Footprint" "parts:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3335,7 +3315,18 @@
 					)
 				)
 			)
-			(property "ki_keywords" "3-axis accelerometer i2c spi mems"
+			(property "Datasheet" "bst-bmi270-ds000.pdf"
+				(at -17.78 21.59 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "6-axis IMU, accelerometer and gyroscope, SPI 4-wire use, LGA-14"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3346,7 +3337,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "LGA*3x3mm*P0.5mm*LayoutBorder3x5y*"
+			(property "ki_keywords" "Bosh IMU small low power inertial measurement unit"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3357,10 +3348,21 @@
 					)
 				)
 			)
-			(symbol "LIS3DH_0_1"
+			(property "ki_fp_filters" "Bosch*BMI270*LGA*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "BMI270_SPI_1_1"
 				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -12.7)
+					(start -10.16 7.62)
+					(end 7.62 -10.16)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -3369,12 +3371,10 @@
 						(type background)
 					)
 				)
-			)
-			(symbol "LIS3DH_1_1"
-				(pin power_in line
-					(at -2.54 12.7 270)
+				(pin bidirectional line
+					(at -12.7 5.08 0)
 					(length 2.54)
-					(name "VDD_IO"
+					(name "SDO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3389,11 +3389,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 10.16 5.08 180)
+				(pin bidirectional line
+					(at 10.16 2.54 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "ASDx"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3408,11 +3407,10 @@
 						)
 					)
 				)
-				(pin no_connect line
-					(at 10.16 7.62 180)
+				(pin bidirectional line
+					(at 10.16 0 180)
 					(length 2.54)
-					(hide yes)
-					(name "NC"
+					(name "ASCx"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3427,10 +3425,10 @@
 						)
 					)
 				)
-				(pin input clock
+				(pin bidirectional line
 					(at -12.7 -5.08 0)
 					(length 2.54)
-					(name "SPC"
+					(name "INT1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3444,12 +3442,11 @@
 							)
 						)
 					)
-					(alternate "SCL" input clock)
 				)
 				(pin power_in line
-					(at 0 -15.24 90)
+					(at -2.54 10.16 270)
 					(length 2.54)
-					(name "GND"
+					(name "VDDIO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3464,10 +3461,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -12.7 -2.54 0)
+				(pin power_in line
+					(at -2.54 -12.7 90)
 					(length 2.54)
-					(name "SDI"
+					(name "GNDIO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3481,13 +3478,11 @@
 							)
 						)
 					)
-					(alternate "SDA" bidirectional line)
-					(alternate "SDO" output line)
 				)
-				(pin output line
-					(at -12.7 0 0)
+				(pin power_in line
+					(at 0 -12.7 90)
 					(length 2.54)
-					(name "SDO"
+					(name "GND"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3501,12 +3496,11 @@
 							)
 						)
 					)
-					(alternate "SA0" input line)
 				)
-				(pin input line
-					(at -12.7 -7.62 0)
+				(pin power_in line
+					(at 0 10.16 270)
 					(length 2.54)
-					(name "CS"
+					(name "VDD"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3521,8 +3515,8 @@
 						)
 					)
 				)
-				(pin output line
-					(at -12.7 2.54 0)
+				(pin bidirectional line
+					(at -12.7 -7.62 0)
 					(length 2.54)
 					(name "INT2"
 						(effects
@@ -3539,11 +3533,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -15.24 90)
+				(pin input line
+					(at 10.16 -2.54 180)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "OCSB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3559,9 +3552,9 @@
 					)
 				)
 				(pin output line
-					(at -12.7 5.08 0)
+					(at 10.16 -5.08 180)
 					(length 2.54)
-					(name "INT1"
+					(name "OSDO"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3576,11 +3569,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 0 -15.24 90)
+				(pin input line
+					(at -12.7 -2.54 0)
 					(length 2.54)
-					(hide yes)
-					(name "GND"
+					(name "CSB"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3596,9 +3588,9 @@
 					)
 				)
 				(pin input line
-					(at 12.7 -2.54 180)
+					(at -12.7 0 0)
 					(length 2.54)
-					(name "ADC3"
+					(name "SCx"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3613,10 +3605,10 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 2.54 12.7 270)
+				(pin bidirectional line
+					(at -12.7 2.54 0)
 					(length 2.54)
-					(name "VDD"
+					(name "SDx"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3624,42 +3616,6 @@
 						)
 					)
 					(number "14"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 0 180)
-					(length 2.54)
-					(name "ADC2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "15"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "ADC1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -11466,7 +11422,7 @@
 		(color 0 0 0 0)
 		(uuid "c1f760a9-995e-57f0-819a-0175f45fca4b")
 	)
-	(text "LIS3DH accelerometer"
+	(text "IMU (BMI270)"
 		(exclude_from_sim no)
 		(at 487.14 26.46 0)
 		(effects
@@ -11478,7 +11434,7 @@
 		)
 		(uuid "006d902b-e4d9-5720-b191-abd5ad0e10b5")
 	)
-	(text "Carried over from bob_servo_control, on SPI0. ADC inputs unused and"
+	(text "On SPI0, 4-wire, 10 MHz at most. ASDx and ASCx are left open: Bosch"
 		(exclude_from_sim no)
 		(at 487.14 28.86 0)
 		(effects
@@ -11489,7 +11445,7 @@
 		)
 		(uuid "9cdb5dfa-3eae-52f3-8bf5-0ea01a516ad2")
 	)
-	(text "open. Pin 10 (RES) to ground, as the old board and the symbol have"
+	(text "says never to connect them to ground. It starts in I2C mode, and a"
 		(exclude_from_sim no)
 		(at 487.14 31.26 0)
 		(effects
@@ -11500,7 +11456,7 @@
 		)
 		(uuid "0eaa01eb-0502-562c-aa65-62b1a8c8cdec")
 	)
-	(text "it."
+	(text "rising edge on CSB selects SPI, so firmware starts with a dummy"
 		(exclude_from_sim no)
 		(at 487.14 33.66 0)
 		(effects
@@ -11511,9 +11467,31 @@
 		)
 		(uuid "3e75f4f5-1f0a-5eba-b5ae-0f26ab973860")
 	)
+	(text "read. Firmware must load Bosch's 8 KB configuration file after"
+		(exclude_from_sim no)
+		(at 487.14 36.06 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left bottom)
+		)
+		(uuid "c815aecf-1303-51e6-86b4-b7d497da7c4e")
+	)
+	(text "every power-up or soft reset."
+		(exclude_from_sim no)
+		(at 487.14 38.46 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left bottom)
+		)
+		(uuid "3c25ca47-8995-58aa-96f3-4d19454cd302")
+	)
 	(rectangle
 		(start 485.14 22.86)
-		(end 574.04 91.44)
+		(end 571.5 93.98)
 		(stroke
 			(width 0)
 			(type dash)
@@ -11524,8 +11502,8 @@
 		(uuid "893707a3-5a4d-5fbb-9ceb-55a2ccebc04d")
 	)
 	(symbol
-		(lib_id "servo_driver:LIS3DH")
-		(at 518.16 66.04 0)
+		(lib_id "servo_driver:BMI270_SPI")
+		(at 518.16 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11533,23 +11511,23 @@
 		(dnp no)
 		(uuid "065e5ef3-543d-5372-838d-1937d17623d6")
 		(property "Reference" "U4"
-			(at 509.05 51.98 0)
+			(at 509.05 57.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "LIS3DH"
-			(at 511.15 54.38 0)
+		(property "Value" "BMI270"
+			(at 511.15 59.46 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y"
-			(at 518.16 66.04 0)
+		(property "Footprint" "servo_driver:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm"
+			(at 518.16 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -11558,7 +11536,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 518.16 66.04 0)
+			(at 518.16 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -11567,7 +11545,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 518.16 66.04 0)
+			(at 518.16 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -11575,8 +11553,8 @@
 				)
 			)
 		)
-		(property "MPN" "ST LIS3DHTR"
-			(at 518.16 66.04 0)
+		(property "MPN" "Bosch BMI270"
+			(at 518.16 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -11584,8 +11562,8 @@
 				)
 			)
 		)
-		(property "LCSC" "C15134"
-			(at 518.16 66.04 0)
+		(property "LCSC" "C2836813"
+			(at 518.16 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -11594,7 +11572,7 @@
 			)
 		)
 		(property "Function" "U_IMU"
-			(at 518.16 66.04 0)
+			(at 518.16 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -11644,12 +11622,6 @@
 		(pin "14"
 			(uuid "b48476db-5d85-5aea-9979-a39110e9317f")
 		)
-		(pin "15"
-			(uuid "a6181421-e53c-5eac-9406-c9cf6541ddb0")
-		)
-		(pin "16"
-			(uuid "45ce9009-53d3-5520-ad9d-a9e0d455d13d")
-		)
 		(instances
 			(project "servo_driver"
 				(path "/082981b4-4a24-598b-862d-20903dedeaa9/543fbcd3-ba9d-5047-a004-1297c16079c7"
@@ -11659,113 +11631,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "servo_driver:+3V3")
-		(at 515.62 48.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "4937970a-d2df-59de-b360-a465ffb03c19")
-		(property "Reference" "#PWR049"
-			(at 515.62 48.26 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 515.62 43.66 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 515.62 48.26 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 515.62 48.26 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 515.62 48.26 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ea03ab2b-22d2-5e28-a5ea-280c06d8066a")
-		)
-		(instances
-			(project "servo_driver"
-				(path "/082981b4-4a24-598b-862d-20903dedeaa9/543fbcd3-ba9d-5047-a004-1297c16079c7"
-					(reference "#PWR049")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 528.32 58.42)
-		(uuid "ae5bf8a6-9339-5694-8d81-452c82718e85")
-	)
-	(no_connect
-		(at 528.32 60.96)
-		(uuid "bc59b54d-2fad-5a6c-bf65-320d1308eb04")
-	)
-	(no_connect
-		(at 530.86 63.5)
-		(uuid "284d2034-1fdd-5df6-800d-031e3567de87")
-	)
-	(no_connect
-		(at 530.86 66.04)
-		(uuid "477d8ebc-efef-57b5-824a-d8b127af5050")
-	)
-	(no_connect
-		(at 530.86 68.58)
-		(uuid "298dfba0-e9ed-56cc-b058-42103e64e336")
-	)
-	(global_label "IMU_INT1"
-		(shape passive)
-		(at 502.92 60.96 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "26760382-082a-5c9f-b167-716956008c90")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 502.92 60.96 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "IMU_INT2"
+	(global_label "IMU_MISO"
 		(shape passive)
 		(at 502.92 63.5 180)
 		(fields_autoplaced yes)
@@ -11775,7 +11641,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ef0e4a59-b053-5fcf-9c2c-ddb880765ef8")
+		(uuid "4d3218fc-9e21-5773-9d6c-9345692c3d35")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 502.92 63.5 0)
 			(hide yes)
@@ -11786,7 +11652,7 @@
 			)
 		)
 	)
-	(global_label "IMU_MISO"
+	(global_label "IMU_MOSI"
 		(shape passive)
 		(at 502.92 66.04 180)
 		(fields_autoplaced yes)
@@ -11796,7 +11662,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5455ab19-c021-5d89-a9f1-74abe13434e2")
+		(uuid "aaa66b25-cf4a-534f-84d5-7bfabcdca17b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 502.92 66.04 0)
 			(hide yes)
@@ -11807,7 +11673,7 @@
 			)
 		)
 	)
-	(global_label "IMU_MOSI"
+	(global_label "IMU_SCK"
 		(shape passive)
 		(at 502.92 68.58 180)
 		(fields_autoplaced yes)
@@ -11817,7 +11683,7 @@
 			)
 			(justify right)
 		)
-		(uuid "59b38b13-e1f2-5083-ac8a-49d1fb1dd228")
+		(uuid "03040e4b-3dab-533e-8d5a-8bd0778d7712")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 502.92 68.58 0)
 			(hide yes)
@@ -11828,7 +11694,7 @@
 			)
 		)
 	)
-	(global_label "IMU_SCK"
+	(global_label "IMU_CS"
 		(shape passive)
 		(at 502.92 71.12 180)
 		(fields_autoplaced yes)
@@ -11838,7 +11704,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6eb2b9dd-af9d-5ed0-88e8-905aa6ff7d2e")
+		(uuid "d3c12dc3-ee18-53a9-a5e1-9111c51d0788")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 502.92 71.12 0)
 			(hide yes)
@@ -11849,7 +11715,7 @@
 			)
 		)
 	)
-	(global_label "IMU_CS"
+	(global_label "IMU_INT1"
 		(shape passive)
 		(at 502.92 73.66 180)
 		(fields_autoplaced yes)
@@ -11859,7 +11725,7 @@
 			)
 			(justify right)
 		)
-		(uuid "32735c7c-c7bb-5c6e-8be2-e901dd29ba17")
+		(uuid "163f3eb9-1a83-5b6a-a69a-bb5d33fc8ca6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 502.92 73.66 0)
 			(hide yes)
@@ -11870,17 +11736,19 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "servo_driver:GND")
-		(at 518.16 83.82 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "6fce7900-6f3b-5d2c-a60f-9526f4030226")
-		(property "Reference" "#PWR050"
-			(at 518.16 83.82 0)
+	(global_label "IMU_INT2"
+		(shape passive)
+		(at 502.92 76.2 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "61cd56c6-1d68-5f8f-a3fb-ae66433cb524")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 502.92 76.2 0)
 			(hide yes)
 			(effects
 				(font
@@ -11888,9 +11756,43 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 518.16 88.42 0)
+	)
+	(no_connect
+		(at 528.32 66.04)
+		(uuid "298dfba0-e9ed-56cc-b058-42103e64e336")
+	)
+	(no_connect
+		(at 528.32 68.58)
+		(uuid "62d111e6-398a-5781-b70f-8c86f216503a")
+	)
+	(no_connect
+		(at 528.32 71.12)
+		(uuid "46ab6992-3429-5a55-9849-614e92912c5c")
+	)
+	(no_connect
+		(at 528.32 73.66)
+		(uuid "3734b95d-6978-5cf5-9333-42a95a7a6168")
+	)
+	(symbol
+		(lib_id "servo_driver:+3V3")
+		(at 515.62 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ab750412-aa71-5b7b-b3f9-3dfa797c724b")
+		(property "Reference" "#PWR049"
+			(at 515.62 53.34 0)
 			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 515.62 48.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11898,7 +11800,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 518.16 83.82 0)
+			(at 515.62 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -11907,7 +11809,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 518.16 83.82 0)
+			(at 515.62 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -11916,7 +11818,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 518.16 83.82 0)
+			(at 515.62 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -11925,7 +11827,73 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b98469c-c004-5deb-b91d-1d7eda378f9a")
+			(uuid "1c0f98b7-f9d1-5d6b-9232-d38ee46dcc18")
+		)
+		(instances
+			(project "servo_driver"
+				(path "/082981b4-4a24-598b-862d-20903dedeaa9/543fbcd3-ba9d-5047-a004-1297c16079c7"
+					(reference "#PWR049")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "servo_driver:GND")
+		(at 515.62 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b63396d3-3a32-5d1f-ac18-b7823f33e504")
+		(property "Reference" "#PWR050"
+			(at 515.62 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 515.62 90.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 515.62 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 515.62 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 515.62 86.36 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7d4c69ba-6598-5108-ad9d-752655c45f3b")
 		)
 		(instances
 			(project "servo_driver"
@@ -11938,7 +11906,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:+3V3")
-		(at 548.64 48.26 0)
+		(at 546.1 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -11946,7 +11914,7 @@
 		(dnp no)
 		(uuid "d7a9cc11-239c-524e-86f2-5e2431233039")
 		(property "Reference" "#PWR051"
-			(at 548.64 48.26 0)
+			(at 546.1 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -11955,7 +11923,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 548.64 43.66 0)
+			(at 546.1 48.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11963,7 +11931,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 548.64 48.26 0)
+			(at 546.1 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -11972,7 +11940,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 548.64 48.26 0)
+			(at 546.1 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -11981,7 +11949,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 548.64 48.26 0)
+			(at 546.1 53.34 0)
 			(hide yes)
 			(effects
 				(font
@@ -12003,7 +11971,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:C")
-		(at 548.64 57.15 0)
+		(at 546.1 62.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12011,7 +11979,7 @@
 		(dnp no)
 		(uuid "81b0508c-4ec7-50f9-b65f-6e24be9faa69")
 		(property "Reference" "C28"
-			(at 553.247 55.95 0)
+			(at 550.707 61.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12019,7 +11987,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 554.297 58.35 0)
+			(at 551.757 63.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12027,7 +11995,7 @@
 			)
 		)
 		(property "Footprint" "servo_driver:C_0402_1005Metric"
-			(at 548.64 57.15 0)
+			(at 546.1 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12036,7 +12004,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 548.64 57.15 0)
+			(at 546.1 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12045,7 +12013,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 548.64 57.15 0)
+			(at 546.1 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12054,7 +12022,7 @@
 			)
 		)
 		(property "MPN" "Samsung CL05B104KO5NNNC"
-			(at 548.64 57.15 0)
+			(at 546.1 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12063,7 +12031,7 @@
 			)
 		)
 		(property "LCSC" "C1525"
-			(at 548.64 57.15 0)
+			(at 546.1 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12071,8 +12039,17 @@
 				)
 			)
 		)
-		(property "Note" "VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read"
-			(at 548.64 57.15 0)
+		(property "Function" "C_IMU_VDDIO"
+			(at 546.1 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "VDDIO (pin 5), section 7.2"
+			(at 546.1 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12097,7 +12074,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:C")
-		(at 561.34 57.15 0)
+		(at 558.8 62.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12105,23 +12082,23 @@
 		(dnp no)
 		(uuid "e8efde89-827b-5511-a930-9bb2b6bbab72")
 		(property "Reference" "C29"
-			(at 565.947 55.95 0)
+			(at 563.407 61.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10uF"
-			(at 566.472 58.35 0)
+		(property "Value" "100nF"
+			(at 564.457 63.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:C_0603_1608Metric"
-			(at 561.34 57.15 0)
+		(property "Footprint" "servo_driver:C_0402_1005Metric"
+			(at 558.8 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12130,7 +12107,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 561.34 57.15 0)
+			(at 558.8 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12139,7 +12116,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 561.34 57.15 0)
+			(at 558.8 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12147,8 +12124,8 @@
 				)
 			)
 		)
-		(property "MPN" "Samsung CL10A106KP8NNNC"
-			(at 561.34 57.15 0)
+		(property "MPN" "Samsung CL05B104KO5NNNC"
+			(at 558.8 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12156,8 +12133,26 @@
 				)
 			)
 		)
-		(property "LCSC" "C19702"
-			(at 561.34 57.15 0)
+		(property "LCSC" "C1525"
+			(at 558.8 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Function" "C_IMU_VDD"
+			(at 558.8 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "VDD (pin 8), section 7.2"
+			(at 558.8 62.23 0)
 			(hide yes)
 			(effects
 				(font
@@ -12182,7 +12177,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:GND")
-		(at 548.64 66.04 0)
+		(at 546.1 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12190,7 +12185,7 @@
 		(dnp no)
 		(uuid "fbe77c0d-b76d-5dc5-a853-2c56bc5ca086")
 		(property "Reference" "#PWR052"
-			(at 548.64 66.04 0)
+			(at 546.1 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -12199,7 +12194,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 548.64 70.64 0)
+			(at 546.1 75.72 0)
 			(hide yes)
 			(effects
 				(font
@@ -12208,7 +12203,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 548.64 66.04 0)
+			(at 546.1 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -12217,7 +12212,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 548.64 66.04 0)
+			(at 546.1 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -12226,7 +12221,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 548.64 66.04 0)
+			(at 546.1 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -12248,17 +12243,6 @@
 	)
 	(wire
 		(pts
-			(xy 502.92 60.96)
-			(xy 505.46 60.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a148c9bd-e4f5-5f1b-8b2b-c57019ae0af8")
-	)
-	(wire
-		(pts
 			(xy 502.92 63.5)
 			(xy 505.46 63.5)
 		)
@@ -12266,7 +12250,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a4b0ca1e-6255-5ec2-96eb-8905328b9912")
+		(uuid "a148c9bd-e4f5-5f1b-8b2b-c57019ae0af8")
 	)
 	(wire
 		(pts
@@ -12277,7 +12261,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "556dc5a2-0019-507e-8639-2da3ffb0df99")
+		(uuid "a4b0ca1e-6255-5ec2-96eb-8905328b9912")
 	)
 	(wire
 		(pts
@@ -12288,7 +12272,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5480b0a5-eefe-5377-bb01-7447ad0f274c")
+		(uuid "556dc5a2-0019-507e-8639-2da3ffb0df99")
 	)
 	(wire
 		(pts
@@ -12299,7 +12283,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f8c69e5e-64e1-54fd-a54b-741bbe9d76df")
+		(uuid "5480b0a5-eefe-5377-bb01-7447ad0f274c")
 	)
 	(wire
 		(pts
@@ -12310,12 +12294,23 @@
 			(width 0)
 			(type default)
 		)
+		(uuid "f8c69e5e-64e1-54fd-a54b-741bbe9d76df")
+	)
+	(wire
+		(pts
+			(xy 502.92 76.2)
+			(xy 505.46 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
 		(uuid "290563b7-d66f-5671-89a9-6960770fb85f")
 	)
 	(wire
 		(pts
-			(xy 515.62 48.26)
-			(xy 515.62 50.8)
+			(xy 515.62 53.34)
+			(xy 515.62 55.88)
 		)
 		(stroke
 			(width 0)
@@ -12325,8 +12320,8 @@
 	)
 	(wire
 		(pts
-			(xy 515.62 50.8)
-			(xy 515.62 53.34)
+			(xy 515.62 55.88)
+			(xy 515.62 58.42)
 		)
 		(stroke
 			(width 0)
@@ -12336,14 +12331,58 @@
 	)
 	(wire
 		(pts
-			(xy 515.62 50.8)
-			(xy 520.7 50.8)
+			(xy 515.62 55.88)
+			(xy 518.16 55.88)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "aa90c829-518f-5aaf-964f-ae6e03f2f861")
+	)
+	(wire
+		(pts
+			(xy 515.62 81.28)
+			(xy 515.62 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8d009ab-dcd6-5e65-9dd7-a0d94a40c613")
+	)
+	(wire
+		(pts
+			(xy 515.62 83.82)
+			(xy 515.62 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0ae5ee8d-3660-597c-bcad-4f2627d7cfd0")
+	)
+	(wire
+		(pts
+			(xy 515.62 83.82)
+			(xy 518.16 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6cc511d1-0e7e-566b-a16d-93bc83f4b40d")
+	)
+	(wire
+		(pts
+			(xy 518.16 55.88)
+			(xy 518.16 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "395e48f3-96b4-58fd-a72b-fda13d025234")
 	)
 	(wire
 		(pts
@@ -12354,56 +12393,12 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "e8d009ab-dcd6-5e65-9dd7-a0d94a40c613")
-	)
-	(wire
-		(pts
-			(xy 520.7 50.8)
-			(xy 520.7 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0ae5ee8d-3660-597c-bcad-4f2627d7cfd0")
-	)
-	(wire
-		(pts
-			(xy 548.64 48.26)
-			(xy 548.64 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6cc511d1-0e7e-566b-a16d-93bc83f4b40d")
-	)
-	(wire
-		(pts
-			(xy 548.64 50.8)
-			(xy 548.64 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "395e48f3-96b4-58fd-a72b-fda13d025234")
-	)
-	(wire
-		(pts
-			(xy 548.64 50.8)
-			(xy 561.34 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
 		(uuid "25462922-3f0c-5926-ae0a-b8fa35ace6c6")
 	)
 	(wire
 		(pts
-			(xy 548.64 60.96)
-			(xy 548.64 63.5)
+			(xy 546.1 53.34)
+			(xy 546.1 55.88)
 		)
 		(stroke
 			(width 0)
@@ -12413,8 +12408,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 63.5)
-			(xy 548.64 66.04)
+			(xy 546.1 55.88)
+			(xy 546.1 58.42)
 		)
 		(stroke
 			(width 0)
@@ -12424,8 +12419,8 @@
 	)
 	(wire
 		(pts
-			(xy 548.64 63.5)
-			(xy 561.34 63.5)
+			(xy 546.1 55.88)
+			(xy 558.8 55.88)
 		)
 		(stroke
 			(width 0)
@@ -12435,8 +12430,8 @@
 	)
 	(wire
 		(pts
-			(xy 561.34 50.8)
-			(xy 561.34 53.34)
+			(xy 546.1 66.04)
+			(xy 546.1 68.58)
 		)
 		(stroke
 			(width 0)
@@ -12446,8 +12441,8 @@
 	)
 	(wire
 		(pts
-			(xy 561.34 60.96)
-			(xy 561.34 63.5)
+			(xy 546.1 68.58)
+			(xy 546.1 71.12)
 		)
 		(stroke
 			(width 0)
@@ -12455,23 +12450,62 @@
 		)
 		(uuid "4a5f3ed7-c293-511f-a443-bd3832c65dac")
 	)
-	(junction
-		(at 515.62 50.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "deac1fb8-a085-52d8-bb3a-a4c398d2f6aa")
+	(wire
+		(pts
+			(xy 546.1 68.58)
+			(xy 558.8 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecf6b074-59ff-571d-9d0f-2b4dd5cfeb8d")
+	)
+	(wire
+		(pts
+			(xy 558.8 55.88)
+			(xy 558.8 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7cf9d33-ffea-5fba-a93f-d8be218a65dc")
+	)
+	(wire
+		(pts
+			(xy 558.8 66.04)
+			(xy 558.8 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eeb09c2-3301-5171-a461-a781fa4219f2")
 	)
 	(junction
-		(at 548.64 50.8)
+		(at 515.62 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "95dfd8e8-ac4b-58b6-91e9-e036785b2621")
+		(uuid "6c17ff81-b789-5909-b058-d126d6b067be")
 	)
 	(junction
-		(at 548.64 63.5)
+		(at 515.62 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "aaca5d53-bf5a-55d4-b925-697d8e0b463b")
+		(uuid "cce4f597-74c0-53a3-aac0-eb73764ca7af")
+	)
+	(junction
+		(at 546.1 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "787ee600-e39f-56fb-93c9-b10a9e2ce1a5")
+	)
+	(junction
+		(at 546.1 68.58)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "902589ff-ff74-5d57-b2e6-a5cd1e367277")
 	)
 	(text "SWD debug pads"
 		(exclude_from_sim no)

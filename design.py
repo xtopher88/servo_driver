@@ -1,6 +1,7 @@
 """Servo driver, rev A: RP2354B, 20 servo outputs, S.BUS input, USB-C, XT60 servo power.
 
 Re-envisioned from Riley's bob_servo_control board (RP2354B, 19 servo headers, LIS3DH, LM3940 LDO). Changes:
+- The LIS3DH accelerometer is now a Bosch BMI270 accelerometer and gyroscope, as on nerf_board (owner, 2026-11-29).
 - Servo power enters on an XT60 instead of two solder holes, with a TVS and bulk capacitance at the input and at each
   servo column.
 - Twenty servo outputs in two columns of ten, one down each long edge. Every output is a hardware PWM channel on its own
@@ -53,13 +54,13 @@ MCU_PINS = [
     (17, "GPIO17", "NC", "", "spare"),
     (18, "GPIO18", "NC", "", "spare"),
     (19, "GPIO19", "NC", "", "spare"),
-    (20, "GPIO20", "IMU_MISO", "SPI0 RX", "LIS3DH"),
-    (21, "GPIO21", "IMU_CS", "SPI0 CSn", "LIS3DH"),
-    (22, "GPIO22", "IMU_SCK", "SPI0 SCK", "LIS3DH"),
-    (23, "GPIO23", "IMU_MOSI", "SPI0 TX", "LIS3DH"),
+    (20, "GPIO20", "IMU_MISO", "SPI0 RX", "BMI270 SDO"),
+    (21, "GPIO21", "IMU_CS", "SPI0 CSn", "BMI270 CSB"),
+    (22, "GPIO22", "IMU_SCK", "SPI0 SCK", "BMI270 SCx"),
+    (23, "GPIO23", "IMU_MOSI", "SPI0 TX", "BMI270 SDx"),
     (24, "IOVDD", "+3V3", "", ""),
-    (25, "GPIO24", "IMU_INT1", "GPIO in", "LIS3DH INT1"),
-    (26, "GPIO25", "IMU_INT2", "GPIO in", "LIS3DH INT2"),
+    (25, "GPIO24", "IMU_INT1", "GPIO in", "BMI270 INT1"),
+    (26, "GPIO25", "IMU_INT2", "GPIO in", "BMI270 INT2"),
     (27, "GPIO26", "NC", "", "spare"),
     (28, "GPIO27", "NC", "", "spare"),
     (29, "IOVDD", "+3V3", "", ""),
@@ -135,7 +136,6 @@ JLC = {
     ("C0603", "100nF 50V"): ("YAGEO CC0603KRX7R9BB104", "C14663"),      # X7R
     ("C0603", "220nF 25V"): ("Samsung CL10B224KA8NNNC", "C21120"),      # X7R
     ("C0603", "1uF 50V"): ("Samsung CL10A105KB8NNNC", "C15849"),        # X5R
-    ("C0603", "10uF"): ("Samsung CL10A106KP8NNNC", "C19702"),           # X5R 10 V, on 3.3 V only
     ("C1206", "10uF 50V"): ("Samsung CL31A106KBHNNNE", "C13585"),       # X5R; the 25 V X7R part is extended
     ("C1206", "22uF 25V"): ("Samsung CL31A226KAHNNNE", "C12891"),       # X5R
 }
@@ -159,11 +159,11 @@ class Design(BaseDesign):
           "A768MS": "parts:KEMET_A768_MS",
           "HSOP8": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
           "FNR4020": "Inductor_SMD:L_Changjiang_FNR4020S",
-          "LGA16": "Package_LGA:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y",
+          "LGA14": "parts:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm",
           "HOLE_M3": "MountingHole:MountingHole_3.2mm_M3_Pad"}
     HEIGHT = {**BaseDesign.HEIGHT, "USBC": 3.3, "L2016": 1.0, "C0402W": 0.55, "QFN80": 0.9, "XTAL3225": 0.8,
               "B3U": 1.6, "HDR3": 8.6, "SOT666": 0.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "A768MS": 10.5,
-              "HSOP8": 1.7, "FNR4020": 2.0, "LGA16": 1.0, "HOLE_M3": 0.0}
+              "HSOP8": 1.7, "FNR4020": 2.0, "LGA14": 0.87, "HOLE_M3": 0.0}
     NO_BOM = (*BaseDesign.NO_BOM, "TPD1", "HOLE_M3")
 
     def R(self, a, b, value, fp="R0402", **kw):
@@ -296,13 +296,17 @@ def build():
     d.LED("LED_A", "GND", "green", "LED0805", tag="D_LED", mpn="KENTO KT-0805G", lcsc="C2297",
           note="JLC basic. Cathode is the end with the green mark: KENTO's pin 2, KiCad's pad 1")
 
-    d.group("imu", "LIS3DH accelerometer", "Carried over from bob_servo_control, on SPI0. ADC inputs unused and open. "
-            "Pin 10 (RES) to ground, as the old board and the symbol have it.")
-    d.add("U", "Sensor_Motion:LIS3DH", "LIS3DH", "LGA16",
-          {1: "+3V3", 14: "+3V3", 5: "GND", 10: "GND", 12: "GND", 4: "IMU_SCK", 6: "IMU_MOSI", 7: "IMU_MISO",
-           8: "IMU_CS", 11: "IMU_INT1", 9: "IMU_INT2"}, tag="U_IMU", mpn="ST LIS3DHTR", lcsc="C15134")
-    d.C("+3V3", "GND", "100nF", "C0402", note="VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read")
-    d.C("+3V3", "GND", "10uF", "C0603")
+    # Pins: BST-BMI270-DS000-08 Table 22 (SPI4W) and section 7.2.2. OCSB and OSDO serve only the unused OIS interface.
+    d.group("imu", "IMU (BMI270)",
+            "On SPI0, 4-wire, 10 MHz at most. ASDx and ASCx are left open: Bosch says never to connect them to ground. "
+            "It starts in I2C mode, and a rising edge on CSB selects SPI, so firmware starts with a dummy read. "
+            "Firmware must load Bosch's 8 KB configuration file after every power-up or soft reset.")
+    d.add("U", "parts:BMI270_SPI", "BMI270", "LGA14",
+          {1: "IMU_MISO", 2: "NC", 3: "NC", 4: "IMU_INT1", 5: "+3V3", 6: "GND", 7: "GND", 8: "+3V3", 9: "IMU_INT2",
+           10: "NC", 11: "NC", 12: "IMU_CS", 13: "IMU_SCK", 14: "IMU_MOSI"}, tag="U_IMU", mpn="Bosch BMI270",
+          lcsc="C2836813")
+    d.C("+3V3", "GND", "100nF", "C0402", tag="C_IMU_VDDIO", note="VDDIO (pin 5), section 7.2")
+    d.C("+3V3", "GND", "100nF", "C0402", tag="C_IMU_VDD", note="VDD (pin 8), section 7.2")
 
     d.group("debug", "SWD debug pads", "Bottom side, 1 mm pads, as rc_usb.")
     for net, name in (("SWCLK", "SWCLK"), ("SWDIO", "SWDIO"), ("GND", "GND"), ("+3V3", "3V3")):

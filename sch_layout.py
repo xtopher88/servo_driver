@@ -200,7 +200,7 @@ def led(c):
 
 
 def imu(c):
-    """The LIS3DH with its SPI and interrupt pins labelled, and its VDD capacitors beside it."""
+    """The BMI270 with its SPI and interrupt pins labelled, and its VDDIO and VDD capacitors beside it."""
     c.grid([[chip("U_IMU"), lambda c: bank(c, "+3V3")]], gx=6)
 
 

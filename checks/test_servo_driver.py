@@ -234,6 +234,25 @@ def test_imu_on_spi0(by_tag, pin_names):
         assert gpio_of(pin_names[mcu_pin(by_tag, net)]) == g, net
 
 
+def test_imu_pins_are_bosch_spi_4_wire(by_tag):
+    """BST-BMI270-DS000-08 Table 22, SPI4W column, and section 7.2.2."""
+    u = by_tag["U_IMU"]
+    assert (u.value, u.lib, u.fp) == ("BMI270", "parts:BMI270_SPI", "parts:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm")
+    want = {"1": "IMU_MISO", "4": "IMU_INT1", "5": "+3V3", "6": "GND", "7": "GND", "8": "+3V3", "9": "IMU_INT2",
+            "12": "IMU_CS", "13": "IMU_SCK", "14": "IMU_MOSI"}
+    assert {n: v for n, v in u.pins.items() if v != "NC"} == want
+
+
+@pytest.mark.parametrize("pad, cap", [("5", "C_IMU_VDDIO"), ("8", "C_IMU_VDD")])
+def test_imu_supply_pins_have_their_own_100nf(by_tag, placed, pad, cap):
+    """Section 7.2: 100 nF at pin 5 (VDDIO) and at pin 8 (VDD)."""
+    assert by_tag[cap].value == "100nF"
+    u = next(q for q in placed["U_IMU"]["pads"] if q[0] == pad)
+    c = next(q for q in placed[cap]["pads"] if q[1] == "+3V3")
+    d = ((u[2] - c[2]) ** 2 + (u[3] - c[3]) ** 2) ** 0.5
+    assert u[1] == "+3V3" and d <= 1.5, f"pin {pad} to {cap}: {d:.2f} mm"
+
+
 def test_usb_port_is_the_rc_usb_one(design, by_tag):
     assert by_tag["J_USB"].fp == "parts:2171790001_MOL" and by_tag["U_ESD"].lib == "Power_Protection:USBLC6-2P6"
     for cc in ("CC1", "CC2"):

@@ -5,53 +5,52 @@ Item,Qty,References,Description,Value,Footprint,MPN,LCSC,DNP,Function,Notes,Foot
 4,1,C5,"Capacitor, ceramic",100nF 50V,C_0603_1608Metric,YAGEO CC0603KRX7R9BB104,C14663,,C_BOOT,"CBOOT, Table 9-2",KiCad stock
 5,1,C6,"Capacitor, ceramic",1uF 50V,C_0603_1608Metric,Samsung CL10A105KB8NNNC,C15849,,C_VCC,"CVCC, Table 9-2",KiCad stock
 6,2,"C7, C8","Capacitor, ceramic",22uF 25V,C_1206_3216Metric,Samsung CL31A226KAHNNNE,C12891,,C_BUCK_OUT1 C_BUCK_OUT2,"C7: COUT, Table 9-2: 2 x 22 uF rated; C8: COUT, Table 9-2",KiCad stock
-7,14,"C9-C21, C28","Capacitor, ceramic",100nF,C_0402_1005Metric,Samsung CL05B104KO5NNNC,C1525,,C_VS C_USBVDD,"C19: Shared by USB_OTP_VDD and QSPI_IOVDD, as Raspberry Pi does; C28: VDD, LIS3DH datasheet application hint (100 nF + 10 uF); not re-read",KiCad stock
+7,15,"C9-C21, C28, C29","Capacitor, ceramic",100nF,C_0402_1005Metric,Samsung CL05B104KO5NNNC,C1525,,C_VS C_USBVDD C_IMU_VDDIO C_IMU_VDD,"C19: Shared by USB_OTP_VDD and QSPI_IOVDD, as Raspberry Pi does; C28: VDDIO (pin 5), section 7.2; C29: VDD (pin 8), section 7.2",KiCad stock
 8,2,"C22, C27","Capacitor, ceramic",4.7uF,C_0402_1005Metric,Samsung CL05A475MP5NRNC,C23733,,C_DVDD2 C_AVDD,"C22: Second VOUT capacitor, datasheet 6.3.8.1",KiCad stock
 9,2,"C23, C24","Capacitor, ceramic",15pF,C_0402_1005Metric,FH 0402CG150J500NT,C1548,,,C0G,KiCad stock
 10,2,"C25, C26","Capacitor, ceramic",4.7uF,generic_capc1005x50_wide,Samsung CL05A475MP5NRNC,C23733,,C_VIN C_VOUT,,library parts: NOT CHECKED
-11,1,C29,"Capacitor, ceramic",10uF,C_0603_1608Metric,Samsung CL10A106KP8NNNC,C19702,,,,KiCad stock
-12,1,D1,Zener diode,SMBJ9.0A,D_SMB,MCC SMBJ9.0A-TP,C914407,,D_TVS,"Unidirectional TVS, 600 W. MCC datasheet: 9.0 V standoff (above the 8.4 V maximum), 15.4 V clamp at 39 A. Cathode band on VSERVO",KiCad stock
-13,2,"D2, D3",Schottky diode,PMEG4010CEJ,D_SOD-323F,Nexperia PMEG4010CEJ,C50704,,D_USB D_SERVO,"D2: 1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. VSYS is about 4.6 V on USB alone; D3: Anode on the servo supply, cathode on VSYS",KiCad stock
-14,1,D4,LED,green,LED_0805_2012Metric,KENTO KT-0805G,C2297,,D_LED,"JLC basic. Cathode is the end with the green mark: KENTO's pin 2, KiCad's pad 1",KiCad stock
-15,1,J1,Connector,XT60PW-M,AMASS_XT60PW-M,AMASS XT60PW-M,C98732,DNP,J_PWR,"Through-hole, DNP: not fitted by JLC, soldered by hand. Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1","checked 2026-11-24 against AMASS XT60PW-M specification V1.2 drawing (XT60PW-M.pdf): pin holes 2 x 2.7 mm at 7.2 mm, peg slots 0.6 x 1.7 mm at 13.5 mm and 6 mm behind the pins, body 15.5 x 18.2 mm with its front 1.85 mm from the pins. The STEP model has the same dimensions"
-16,1,J2,Connector,2171790001,2171790001_MOL,Molex 217179-0001,C3197684,,J_USB,,checked 2026-11-23 against Molex drawing 2171790001 sheet 2 (2171790001_sd.pdf)
-17,1,J3,Connector,SBUS,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_SBUS,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-18,1,J4,Connector,SERVO1,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S1,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-19,1,J5,Connector,SERVO2,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S2,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-20,1,J6,Connector,SERVO3,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S3,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-21,1,J7,Connector,SERVO4,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S4,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-22,1,J8,Connector,SERVO5,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S5,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-23,1,J9,Connector,SERVO6,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S6,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-24,1,J10,Connector,SERVO7,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S7,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-25,1,J11,Connector,SERVO8,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S8,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-26,1,J12,Connector,SERVO9,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S9,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-27,1,J13,Connector,SERVO10,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S10,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-28,1,J14,Connector,SERVO11,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S11,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-29,1,J15,Connector,SERVO12,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S12,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-30,1,J16,Connector,SERVO13,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S13,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-31,1,J17,Connector,SERVO14,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S14,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-32,1,J18,Connector,SERVO15,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S15,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-33,1,J19,Connector,SERVO16,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S16,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-34,1,J20,Connector,SERVO17,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S17,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-35,1,J21,Connector,SERVO18,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S18,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-36,1,J22,Connector,SERVO19,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S19,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-37,1,J23,Connector,SERVO20,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S20,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
-38,1,L1,Inductor,1.2uH,L_Changjiang_FNR4020S,Changjiang FNR4020S1R2NT,C167823,,L_BUCK,"Table 9-2, 2100 kHz / 3.3 V. 1.2 uH +-30 %, DCR 38 mOhm max, Isat 5.1 A and Irms 2.15 A (the datasheet's limits, not its typical figures). Isat is above the LMR33620's 4 A maximum high-side limit (TI 7.5, 9.2.2.4). The Bourns SRN4018BTA-1R2Y it replaces was not (3.7 A typ), and JLC does not stock it",KiCad stock
-39,1,L2,Inductor,3.3uH,abracon_aota-b201610s3r3-101-t,Abracon AOTA-B201610S3R3-101-T,C42411119,,L_VREG,"Polarity-marked: orientation is part of the design, so check the mark in JLC's preview. Raspberry Pi's reference part, now at JLC (rc_usb has an unmarked substitute)",library parts: NOT CHECKED
-40,2,"R1, R2",Resistor,5.1k,R_0402_1005Metric,UNI-ROYAL 0402WGF5101TCE,C25905,,,,KiCad stock
-41,2,"R3, R4",Resistor,27,R_0402_1005Metric,UNI-ROYAL 0402WGF270JTCE,C25100,,R_DP R_DM,Place at the MCU,KiCad stock
-42,2,"R5, R10",Resistor,10k,R_0402_1005Metric,UNI-ROYAL 0402WGF1002TCE,C25744,,R_VBUS_TOP R_VS_BOT,R5: USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present,KiCad stock
-43,1,R6,Resistor,15k,R_0402_1005Metric,UNI-ROYAL 0402WGF1502TCE,C25756,,R_VBUS_BOT,,KiCad stock
-44,1,R7,Resistor,100k,R_0402_1005Metric,UNI-ROYAL 0402WGF1003TCE,C25741,,R_FBT,"RFBT, Table 9-2",KiCad stock
-45,1,R8,Resistor,43.2k,R_0402_1005Metric,UNI-ROYAL 0402WGF4322TCE,C25894,,R_FBB,"RFBB, Table 9-2: 1 V x (1 + 100/43.2) = 3.31 V",KiCad stock
-46,1,R9,Resistor,47k,R_0402_1005Metric,UNI-ROYAL 0402WGF4702TCE,C25792,,R_VS_TOP,,KiCad stock
-47,4,"R11, R13, R14, R16",Resistor,1k,R_0402_1005Metric,UNI-ROYAL 0402WGF1001TCE,C11702,,R_XOUT R_BOOT R_RST R_SBUS,,KiCad stock
-48,1,R12,Resistor,33,R_0402_1005Metric,UNI-ROYAL 0402WGF330JTCE,C25105,,R_AVDD,,KiCad stock
-49,21,"R15, R17-R36",Resistor,330,R_0402_1005Metric,UNI-ROYAL 0402WGF3300TCE,C25104,,R_LED R_S1 R_S2 R_S3 R_S4 R_S5 R_S6 R_S7 R_S8 R_S9 R_S10 R_S11 R_S12 R_S13 R_S14 R_S15 R_S16 R_S17 R_S18 R_S19 R_S20,,KiCad stock
-50,1,SW1,Switch,BOOT,SW_SPST_B3U-1000P,Omron B3U-1000P,C231329,,SW_BOOT,,KiCad stock
-51,1,SW2,Switch,RESET,SW_SPST_B3U-1000P,Omron B3U-1000P,C231329,,SW_RST,,KiCad stock
-52,1,U1,IC,USBLC6-2P6,SOT-666,ST USBLC6-2P6,C15999,,U_ESD,"Place at the connector, before the series resistors",KiCad stock
-53,1,U2,IC,LMR33620CDDAR,Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias,TI LMR33620CDDAR,C2070921,,U_BUCK,JLC had only 64 on 2026-11-29: check its stock before ordering,KiCad stock
-54,1,U3,IC,RP2354B,QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias,Raspberry Pi RP2354B,C39843328,,U_MCU,,KiCad stock
-55,1,U4,IC,LIS3DH,LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y,ST LIS3DHTR,C15134,,U_IMU,,KiCad stock
-56,1,Y1,Crystal,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon ABM8-272-T3,C20625731,,Y_XTAL,"10 pF load, 50 ohm ESR: Raspberry Pi's reference crystal, now at JLC. rc_usb's 20 pF basic part (C9002) has less start-up margin",KiCad stock
+11,1,D1,Zener diode,SMBJ9.0A,D_SMB,MCC SMBJ9.0A-TP,C914407,,D_TVS,"Unidirectional TVS, 600 W. MCC datasheet: 9.0 V standoff (above the 8.4 V maximum), 15.4 V clamp at 39 A. Cathode band on VSERVO",KiCad stock
+12,2,"D2, D3",Schottky diode,PMEG4010CEJ,D_SOD-323F,Nexperia PMEG4010CEJ,C50704,,D_USB D_SERVO,"D2: 1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. VSYS is about 4.6 V on USB alone; D3: Anode on the servo supply, cathode on VSYS",KiCad stock
+13,1,D4,LED,green,LED_0805_2012Metric,KENTO KT-0805G,C2297,,D_LED,"JLC basic. Cathode is the end with the green mark: KENTO's pin 2, KiCad's pad 1",KiCad stock
+14,1,J1,Connector,XT60PW-M,AMASS_XT60PW-M,AMASS XT60PW-M,C98732,DNP,J_PWR,"Through-hole, DNP: not fitted by JLC, soldered by hand. Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1","checked 2026-11-24 against AMASS XT60PW-M specification V1.2 drawing (XT60PW-M.pdf): pin holes 2 x 2.7 mm at 7.2 mm, peg slots 0.6 x 1.7 mm at 13.5 mm and 6 mm behind the pins, body 15.5 x 18.2 mm with its front 1.85 mm from the pins. The STEP model has the same dimensions"
+15,1,J2,Connector,2171790001,2171790001_MOL,Molex 217179-0001,C3197684,,J_USB,,checked 2026-11-23 against Molex drawing 2171790001 sheet 2 (2171790001_sd.pdf)
+16,1,J3,Connector,SBUS,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_SBUS,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+17,1,J4,Connector,SERVO1,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S1,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+18,1,J5,Connector,SERVO2,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S2,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+19,1,J6,Connector,SERVO3,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S3,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+20,1,J7,Connector,SERVO4,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S4,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+21,1,J8,Connector,SERVO5,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S5,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+22,1,J9,Connector,SERVO6,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S6,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+23,1,J10,Connector,SERVO7,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S7,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+24,1,J11,Connector,SERVO8,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S8,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+25,1,J12,Connector,SERVO9,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S9,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+26,1,J13,Connector,SERVO10,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S10,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+27,1,J14,Connector,SERVO11,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S11,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+28,1,J15,Connector,SERVO12,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S12,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+29,1,J16,Connector,SERVO13,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S13,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+30,1,J17,Connector,SERVO14,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S14,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+31,1,J18,Connector,SERVO15,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S15,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+32,1,J19,Connector,SERVO16,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S16,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+33,1,J20,Connector,SERVO17,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S17,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+34,1,J21,Connector,SERVO18,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S18,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+35,1,J22,Connector,SERVO19,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S19,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+36,1,J23,Connector,SERVO20,PinHeader_1x03_P2.54mm_Vertical,BOOMELE 2.54-1*3P,C49257,DNP,J_S20,"Through-hole, DNP: not fitted by JLC, soldered by hand",KiCad stock
+37,1,L1,Inductor,1.2uH,L_Changjiang_FNR4020S,Changjiang FNR4020S1R2NT,C167823,,L_BUCK,"Table 9-2, 2100 kHz / 3.3 V. 1.2 uH +-30 %, DCR 38 mOhm max, Isat 5.1 A and Irms 2.15 A (the datasheet's limits, not its typical figures). Isat is above the LMR33620's 4 A maximum high-side limit (TI 7.5, 9.2.2.4). The Bourns SRN4018BTA-1R2Y it replaces was not (3.7 A typ), and JLC does not stock it",KiCad stock
+38,1,L2,Inductor,3.3uH,abracon_aota-b201610s3r3-101-t,Abracon AOTA-B201610S3R3-101-T,C42411119,,L_VREG,"Polarity-marked: orientation is part of the design, so check the mark in JLC's preview. Raspberry Pi's reference part, now at JLC (rc_usb has an unmarked substitute)",library parts: NOT CHECKED
+39,2,"R1, R2",Resistor,5.1k,R_0402_1005Metric,UNI-ROYAL 0402WGF5101TCE,C25905,,,,KiCad stock
+40,2,"R3, R4",Resistor,27,R_0402_1005Metric,UNI-ROYAL 0402WGF270JTCE,C25100,,R_DP R_DM,Place at the MCU,KiCad stock
+41,2,"R5, R10",Resistor,10k,R_0402_1005Metric,UNI-ROYAL 0402WGF1002TCE,C25744,,R_VBUS_TOP R_VS_BOT,R5: USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present,KiCad stock
+42,1,R6,Resistor,15k,R_0402_1005Metric,UNI-ROYAL 0402WGF1502TCE,C25756,,R_VBUS_BOT,,KiCad stock
+43,1,R7,Resistor,100k,R_0402_1005Metric,UNI-ROYAL 0402WGF1003TCE,C25741,,R_FBT,"RFBT, Table 9-2",KiCad stock
+44,1,R8,Resistor,43.2k,R_0402_1005Metric,UNI-ROYAL 0402WGF4322TCE,C25894,,R_FBB,"RFBB, Table 9-2: 1 V x (1 + 100/43.2) = 3.31 V",KiCad stock
+45,1,R9,Resistor,47k,R_0402_1005Metric,UNI-ROYAL 0402WGF4702TCE,C25792,,R_VS_TOP,,KiCad stock
+46,4,"R11, R13, R14, R16",Resistor,1k,R_0402_1005Metric,UNI-ROYAL 0402WGF1001TCE,C11702,,R_XOUT R_BOOT R_RST R_SBUS,,KiCad stock
+47,1,R12,Resistor,33,R_0402_1005Metric,UNI-ROYAL 0402WGF330JTCE,C25105,,R_AVDD,,KiCad stock
+48,21,"R15, R17-R36",Resistor,330,R_0402_1005Metric,UNI-ROYAL 0402WGF3300TCE,C25104,,R_LED R_S1 R_S2 R_S3 R_S4 R_S5 R_S6 R_S7 R_S8 R_S9 R_S10 R_S11 R_S12 R_S13 R_S14 R_S15 R_S16 R_S17 R_S18 R_S19 R_S20,,KiCad stock
+49,1,SW1,Switch,BOOT,SW_SPST_B3U-1000P,Omron B3U-1000P,C231329,,SW_BOOT,,KiCad stock
+50,1,SW2,Switch,RESET,SW_SPST_B3U-1000P,Omron B3U-1000P,C231329,,SW_RST,,KiCad stock
+51,1,U1,IC,USBLC6-2P6,SOT-666,ST USBLC6-2P6,C15999,,U_ESD,"Place at the connector, before the series resistors",KiCad stock
+52,1,U2,IC,LMR33620CDDAR,Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias,TI LMR33620CDDAR,C2070921,,U_BUCK,JLC had only 64 on 2026-11-29: check its stock before ordering,KiCad stock
+53,1,U3,IC,RP2354B,QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm_ThermalVias,Raspberry Pi RP2354B,C39843328,,U_MCU,,KiCad stock
+54,1,U4,IC,BMI270,Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm,Bosch BMI270,C2836813,,U_IMU,,"checked 2026-11-29 against Bosch BST-BMI270-DS000-08 (rev 1.6, March 2026) sections 7.1 and 8.3: pad numbers, sizes and positions"
+55,1,Y1,Crystal,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon ABM8-272-T3,C20625731,,Y_XTAL,"10 pF load, 50 ohm ESR: Raspberry Pi's reference crystal, now at JLC. rc_usb's 20 pF basic part (C9002) has less start-up margin",KiCad stock

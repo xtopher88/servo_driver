@@ -138,8 +138,9 @@ class Board:
         return len(gone)
 
 
-def swap(bd, ref, name, x=None, y=None):
-    """A new footprint for a part: same place (or x, y), angle, nets, schematic link, flags and fields."""
+def swap(bd, ref, name, x=None, y=None, rot=None, nets=None):
+    """A new footprint for a part: same place (or x, y), angle (or rot), nets (or {pad: net}), schematic link, flags and
+    fields."""
     old = bd.fp[ref]
     new = pcbnew.FootprintLoad(str(ROOT / "pcb" / "servo_driver.pretty"), name)
     assert new is not None, name
@@ -152,7 +153,7 @@ def swap(bd, ref, name, x=None, y=None):
     new.SetDNP(old.IsDNP())
     new.SetExcludedFromBOM(old.IsExcludedFromBOM())
     new.SetExcludedFromPosFiles(old.IsExcludedFromPosFiles())
-    nets = {p.GetNumber(): p.GetNetname() for p in old.Pads()}
+    nets = nets or {p.GetNumber(): p.GetNetname() for p in old.Pads()}
     for f in old.GetFields():
         if not f.IsMandatory():
             g = pcbnew.PCB_FIELD(new, pcbnew.FIELD_T_USER, f.GetName())
@@ -160,12 +161,15 @@ def swap(bd, ref, name, x=None, y=None):
             g.SetVisible(False)
             new.Add(g)
     pos = old.GetPosition() if x is None else vec(x, y)
-    rot = old.GetOrientationDegrees()
+    rot = old.GetOrientationDegrees() if rot is None else rot
     bd.b.Add(new)
     new.SetPosition(pos)
     new.SetOrientationDegrees(rot)
     assert {p.GetNumber() for p in new.Pads()} == set(nets), (ref, nets)
     for p in new.Pads():
+        if bd.b.FindNet(nets[p.GetNumber()]) is None:          # a new part's unconnected pin
+            assert nets[p.GetNumber()].startswith("unconnected-"), nets[p.GetNumber()]
+            bd.b.Add(pcbnew.NETINFO_ITEM(bd.b, nets[p.GetNumber()]))
         p.SetNet(bd.net(nets[p.GetNumber()]))
     bd.b.Delete(old)
     bd.fp[ref] = new

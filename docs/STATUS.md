@@ -28,7 +28,7 @@ checks fail if the order files are older than the board.
 | Receiver | S.BUS (or any UART receiver) on a G-V-S header, UART0 RX = GPIO1 through 1k. Inversion in the RP2354's GPIO input (INOVER), so no inverter. GPIO0 (UART0 TX) is free for telemetry. The receiver runs from VSERVO, as on a servo bus: it sees the servo battery voltage (up to 8.4 V) and is off on USB alone |
 | USB | The rc_usb port: Molex 217179-0001 USB-C, USBLC6-2P6 ESD array, 5.1k CC, 27 ohm series. VBUS sense on GPIO2 |
 | Logic supply | LMR33620C buck (2.1 MHz, TI Table 9-2 values, Changjiang FNR4020S1R2NT 1.2 uH) to 3.3 V, from VSYS: the servo supply and USB VBUS diode-ORed through two PMEG4010CEJ. USB never powers the servos, and the servo battery never reaches the PC |
-| Other | LIS3DH accelerometer on SPI0 (kept from the old board), servo-supply sense on ADC0 (47k/10k), four M3 holes |
+| Other | Bosch BMI270 accelerometer and gyroscope on SPI0 (replaces the old board's LIS3DH), servo-supply sense on ADC0 (47k/10k), four M3 holes |
 | Board | 54 x 60 mm, 1.6 mm, 4 layers: F.Cu signals, VSERVO and GND; In1 GND; In2 VSERVO with +3V3 and +1V1 islands; B.Cu signals and GND. DRC uses JLCPCB's 4-layer limits (`rules` in board.yaml) |
 
 ## Decisions for the owner
@@ -43,16 +43,16 @@ These are defaults I chose. Each one is easy to change in `design.py` or `board.
    the supply were reversed. The OR diode protects the logic side.
 4. **Channel count and numbering:** 2 x 10. The right column is numbered on round the board (CH11 at the bottom), so the
    GPIOs ascend with the channel number on both sides.
-5. **Accelerometer kept**, and **VBUS sense and servo-supply sense added**.
+5. **VBUS sense and servo-supply sense added.** The LIS3DH was kept at first. The owner then chose the BMI270 (2026-11-29).
 6. **Product positions** (XT60, USB-C, headers, buttons, holes) are first proposals.
 7. **USB attach capacitance** is 10.22 uF nominal (the buck's 10 uF CIN + 220 nF charge through D_USB), against the USB
    2.0 limit of 10 uF. A 25 V 10 uF ceramic is below 10 uF at 5 V bias. The check allows 10.25 uF and says why.
 
 ## JLCPCB parts
 
-All 34 BOM lines have an MPN and an LCSC number, checked live on 2026-11-29 (`build/jlc_sourcing.md`). No line needs a footprint
-change. JLC fits 79 parts (33 BOM lines in the order file, where the two buttons share one). **14 of those parts are extended,**
-and each adds a loading fee. Every resistor and ceramic capacitor is basic, except the 27 ohm and 43.2k.
+All 33 BOM lines have an MPN and an LCSC number, checked live on 2026-11-29 (`build/jlc_sourcing.md`). No line needs a footprint
+change. JLC fits 79 parts (32 BOM lines in the order file, where the two buttons share one). **14 of those parts are extended,**
+and each adds a loading fee (the BMI270 is one, as the LIS3DH was). Every resistor and ceramic capacitor is basic, except the 27 ohm and 43.2k.
 
 **The XT60 and all 21 headers are DNP,** soldered by hand as on rc_usb. They keep their LCSC numbers, so they can be bought with
 the order. To have JLC fit them, remove `dnp=True` in `design.py`, then run `sync` and `export jlc`.
@@ -64,11 +64,13 @@ the order. To have JLC fit them, remove `dnp=True` in `design.py`, then run `syn
 | D1 | MCC SMBJ9.0A-TP (C914407) | Had no MPN. The datasheet confirms 9.0 V standoff and 15.4 V clamp at 39 A |
 | C3 | 10 uF **50 V** X5R (C13585) | Basic, unlike the 25 V X7R part. Same 1206 size |
 | D4, R15 | Green 0805 KT-0805G (C2297) and 330 ohm | As on rc_usb. The green LED was dim at 1k. D4's ground via moved clear of the larger pad |
+| U4 | Bosch BMI270 (C2836813) | Replaces the LIS3DH. JLC had 16,598, against 961 of the LIS3DH. $2.39 each for one, against $1.86. See "The BMI270" |
 | Y1, L2 | Unchanged: Abracon ABM8-272-T3 and AOTA-B201610S3R3-101-T | Raspberry Pi's reference parts. rc_usb replaced both because JLC did not have them, but it does now. L2 is polarity-marked, as the RP2350 datasheet asks |
 | U2 | Unchanged: TI LMR33620CDDAR (C2070921) | **JLC had only 64. Check this one first.** Do not swap in an A or B version: they switch at 400 kHz and 1.4 MHz and need different parts around them |
 
 **Check in JLC's placement preview before paying.** `export.jlc_corrections` has only the two corrections confirmed in
-rc_usb's preview, for U1 and J2. EasyEDA refused automated requests (HTTP 403), so **U2, U4, Y1, L1, L2, D1, C1 and C2 have not been
+rc_usb's preview, for U1 and J2, and one for U4. **U4's 180 degrees comes from nerf_board,** which compared the same part and
+footprint with JLC's. It has never been in a preview, and nerf_board's part is on the back. EasyEDA refused automated requests (HTTP 403), so **U2, Y1, L1, L2, D1, C1 and C2 have not been
 compared with JLC's footprints, and have never been in a preview.** Check these most carefully:
 - **C1 and C2:** + at the end marked + on the board. **Backwards, they can fail violently.**
 - **D1:** cathode band toward VSERVO. Backwards, it shorts the battery.
@@ -116,13 +118,37 @@ current rating:** choose one, then measure the temperature at that current. The 
 **3. Silkscreen.** The back now has G, + and S beside the servo and S.BUS headers, + and - beside the XT60, and "8.4V MAX". The
 front says BOOT, RESET and SBUS. The references have not changed. A check compares each mark with the nets of its pads.
 
+## The BMI270
+
+On 2026-11-29 the owner asked to replace the LIS3DH accelerometer with nerf_board's accelerometer and gyroscope. `tools/update_imu.py`
+made the change **in place**, starting from the board committed at e751d50. Compared with that board, only U4, C28 and C29
+changed. The zone outlines are the same, and the only tracks and vias that changed are those three parts' connections.
+`labels` moved some printed references.
+
+- **No MCU pin changed.** nerf_board uses I2C, but this board uses 4-wire SPI on the same SPI0 pins. U4's pins follow Table 22 and
+  section 7.2.2 of Bosch's datasheet (BST-BMI270-DS000-08). ASDx and ASCx (pins 2 and 3) are open and must never be
+  grounded. OCSB and OSDO (pins 10 and 11) are open too.
+- **New symbol `parts:BMI270_SPI`,** in the shared library. The I2C symbol makes SDO an input, but here it is MISO. The
+  footprint is the same as nerf_board's.
+- **Capacitors:** C28 is 100 nF at VDDIO (pin 5), and C29 is 100 nF at VDD (pin 8), as section 7.2 asks. They are 1.34 mm
+  from those pins, between pad centres. C29 was 10 uF in 0603.
+- **Placement:** U4 has the LIS3DH's centre and is turned to 270 degrees. INT1, MISO, MOSI and SCK reach it on F.Cu. CS and
+  INT2 were already on B.Cu and now pass U4 there. No F.Cu copper runs under the sensor. The three parts are now anchors.
+- **Axes** (section 8.2), seen from the front with USB-C at the top: X right, Y up, Z out of the board.
+- **Firmware:** LIS3DH code will not work. After every power-up or soft reset, the sensor starts in I2C mode. A rising edge on
+  CSB switches it to SPI after 200 us, so start with a dummy read of CHIP_ID. Each SPI read also returns one dummy byte
+  before the data. Then load Bosch's 8 KB configuration file and check that it loaded. Use SPI mode 0 or 3, at 10 MHz at most.
+- **The servo power figures above were not recalculated.** The power copper has not changed, but CS and INT2 now cut about
+  9 mm more through the GND pour on B.Cu, beside U4. In1 GND is still whole there apart from via holes.
+- **Not measured:** how servo vibration and the buck's heat affect the gyroscope. Check both on the first boards.
+
 ## State
 
-Checked on 2026-11-29:
+Checked on 2026-11-29, after the BMI270 change:
 - **DRC:** 0 open connections, 0 parity issues and no clearance errors. The 132 findings are all expected: the header columns'
   overlapping courtyards (19) and outlines (108), and 5 silkscreen lines at the board edge on the XT60 and USB-C. The loose +3V3
   end beside U4 is gone.
-- **Checks: 58 passed, 3 skipped and 2 failed.** The same two failed before the update, with the same values: 42 airwire crossings (limit 40)
+- **Checks: 61 passed, 3 skipped and 2 failed.** The same two failed before the update, with the same values: 42 airwire crossings (limit 40)
   and 19 MCU escape crossings (limit 16). They came from moving the crystal and test pads by hand. These numbers measure how hard
   a board is to route, and this one is fully routed. **The limits are the owner's decision, so they have not been changed.**
 - The new checks on the regulator copper and the XT60 fail on the old board, as they should.
@@ -145,7 +171,7 @@ Checked on 2026-11-29:
   undo much of the hand routing. Freerouting's short 0.15 mm pieces of USB_DM and CC1 are still there.
 - **The pin map has not changed.** `pinmap --optimize` found one with fewer crossings on the unrouted board. Using it would mean
   firmware changes and rerouting.
-- Not read yet: the LIS3DH's capacitor values, and the PMEG4010CEJ's forward voltage curve. Its 0.57 V at 1 A is JLC's figure.
+- Not read yet: the PMEG4010CEJ's forward voltage curve. Its 0.57 V at 1 A is JLC's figure.
 - RP2350 pin functions are checked against the parsed datasheet table (`mcu.py`). Read them against the datasheet before
   treating them as final.
 - Test on the first boards: crystal start-up, 1.1 V ripple under a CPU load step, and the temperature of the servo copper.
