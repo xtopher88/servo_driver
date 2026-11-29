@@ -217,7 +217,7 @@ def test_sbus_on_uart0_rx_with_tx_kept_free(by_tag, pin_names, design):
     tx = next(n for n, v in pin_names.items() if v == "GPIO0")
     assert tx not in by_tag["U_MCU"].pins, "GPIO0 (UART0 TX) is kept free for telemetry"
     j = by_tag["J_SBUS"].pins
-    assert (j["1"], j["2"], j["3"]) == ("GND", "VSYS", "SBUS_IN"), j
+    assert (j["1"], j["2"], j["3"]) == ("GND", "VSERVO", "SBUS_IN"), j   # receiver on the servo supply (2026-11-25)
     assert by_tag["R_SBUS"].value == "1k"
 
 

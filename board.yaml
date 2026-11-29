@@ -22,6 +22,24 @@ placement:
   pack_gap_mm: 0.2
   tht_keepout_margin_mm: 0.5
   height_limits: {F: 12.0, B: 3.0}
+  labels:
+    skip: ["H_*"]               # mounting holes: no printed reference (2026-11-25)
+    text:                       # servo headers print their channel number, 1-20, not J4-J23 (owner, 2026-11-25)
+      "J_S(\\d+)": "\\1"
+
+  # MCU pin search (kicad_builder pinmap). Score weights and search settings as kiln_controller_v2; the --where grid
+  # step is scaled to this board.
+  pinmap:
+    w_crossing: 1.0
+    w_wrong_side: 3.0
+    w_length_per_mm: 0.02
+    anneal_steps: 12000
+    anneal_runs: 4
+    anneal_t_start: 3.0
+    anneal_t_end: 0.05
+    where_step_mm: 6.0
+    where_steps: 2500
+    reserved_pins: []
 
   anchors:
     U_MCU:   {side: F, x: 0.0, z: 11.5, mode: origin}
@@ -48,6 +66,12 @@ placement:
     # x -3.6): the legal
     # centres span only 0.04 mm, finer than the placer's grid, so it is anchored.
     D_TVS:   {side: F, x: -10.78, z: -16.6, rot: 90, mode: center}
+
+    # SWD and supply test pads on the back, one column at 2.5 mm pitch (owner's placement, 2026-11-25).
+    TP_SWCLK: {side: B, x: 7.0, z: 7.5, rot: 180, mode: origin}
+    TP_SWDIO: {side: B, x: 7.0, z: 5.0, rot: 180, mode: origin}
+    TP_GND:   {side: B, x: 7.0, z: 2.5, rot: 180, mode: origin}
+    TP_3V3:   {side: B, x: 7.0, z: 0.0, rot: 180, mode: origin}
 
     # Servo headers, G-V-S from the edge inward. Pitch 2.54 mm. Left column CH1 at the top; right column numbered on
     # round the board, CH11 at the bottom.
@@ -133,6 +157,11 @@ rules:
   mask: {min_width: 0.1, expansion: 0.0}   # mask bridge 0.1 mm (green, 1 oz); openings 1:1 with the pads
   net_classes:
     Default: {clearance: 0.15, track_width: 0.2, via_diameter: 0.6, via_drill: 0.3}
+    # Power classes (2026-11-25). Each width is at or below the smallest pad on the net: a wider class stays unrouted
+    # (kicad_builder docs/lessons.md, the SOT-666 VBUS pad). +3V3, +1V1 and VREG_LX enter 0.2 mm QFN pads: Default.
+    Power_0p5: {track_width: 0.5, nets: [BUCK_SW]}    # HSOP-8 pin 8 pad 0.6; inductor current
+    Rail_0p4:  {track_width: 0.4, nets: [VSYS]}       # D_USB SOD-323F pad 0.5; buck input
+    Rail_0p3:  {track_width: 0.3, nets: [VBUS]}       # USBLC6-2P6 SOT-666 pad 0.3
   custom: |
     (rule "Pad to pad (JLC SMD pad spacing)"
       (condition "A.Type == 'Pad' && B.Type == 'Pad'")
@@ -178,3 +207,17 @@ checks:
 route:
   copper_layers: 4
   planes: {In1.Cu: GND, In2.Cu: VSERVO}
+  # Logic supplies as islands in the VSERVO plane (owner's request, 2026-11-25). +3V3 covers the MCU, IMU, buck output
+  # and core regulator; VSERVO keeps the band below it (XT60 to both columns, z < -6) and the strips to the header
+  # columns (V pins at x +-20). +1V1 lies under the MCU body, between the exposed pad and the pin ring: the core pins
+  # (10, 32, 51, 65) drop vias inward to it. R_VS_TOP's VSERVO pad stays outside the +3V3 island and takes a VSERVO
+  # via. R_FBT's +3V3 sense pad (beside the XT60) is outside it too and needs a sense track from the output
+  # capacitors: Freerouting left it open in all four island trials (i1-i4).
+  islands:
+    - {layer: In2.Cu, net: "+3V3", rect: [-13.5, 8.0, -5.5, 22.0]}
+    - {layer: In2.Cu, net: "+1V1", rect: [-4.3, 4.3, 7.2, 15.8]}
+  # Trial routing only; the power classes are in rules.net_classes and reach the router through the project.
+  net_classes:
+    Plane:                      # skipped by Freerouting; prep joins each surface pad to its inner plane with a via
+      width: 0.25
+      nets: [GND, VSERVO]

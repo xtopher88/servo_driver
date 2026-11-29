@@ -1,5 +1,5 @@
 Item,Qty,References,Description,Value,Footprint,MPN,DNP,Function,Notes,Footprint source
-1,2,"C1, C2","Capacitor, polarised",1000uF 16V,CP_Elec_10x10.5,,,C_BULK1 C_BULK2,"C1: Low-ESR aluminium, 10 x 10 mm; part to choose (ripple current rating sets it); C2: Second bulk capacitor, other side of the XT60",KiCad stock
+1,2,"C1, C2","Capacitor, polarised",1000uF 16V,KEMET_A768_MS,KEMET A768MS108M1CLAE015,,C_BULK1 C_BULK2,"C1: Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base; C2: Second bulk capacitor, other side of the XT60","checked 2026-11-25 against KEMET A4088_A768 (2026-02-26) Landing Pad table, 10 mm diameter: A 4.5 (gap), B 4.4 (pad length), C 2.2 (pad width); Dimensions table, MS: W/H 10.3, C 11.0, P 4.6, L 12.2 +-0.5. The STEP model has the same base, terminals and height"
 2,1,C3,"Capacitor, ceramic",10uF 25V,C_1206_3216Metric,,,C_BUCK_IN,"CIN, Table 9-2",KiCad stock
 3,1,C4,"Capacitor, ceramic",220nF 25V,C_0603_1608Metric,,,C_BUCK_HF,"CHF, Table 9-2: at the VIN pin",KiCad stock
 4,1,C5,"Capacitor, ceramic",100nF 16V,C_0603_1608Metric,,,C_BOOT,"CBOOT, Table 9-2",KiCad stock
@@ -13,7 +13,7 @@ Item,Qty,References,Description,Value,Footprint,MPN,DNP,Function,Notes,Footprint
 12,1,D1,Zener diode,SMBJ9.0A,D_SMB,,,D_TVS,"Unidirectional TVS, 9 V standoff above the 8.4 V maximum. Chosen without reading the datasheet",KiCad stock
 13,2,"D2, D3",Schottky diode,PMEG4010CEJ,D_SOD-323F,Nexperia PMEG4010CEJ,,D_USB D_SERVO,"D2: 1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. VSYS is about 4.6 V on USB alone; D3: Anode on the servo supply, cathode on VSYS",KiCad stock
 14,1,D4,LED,green,LED_0603_1608Metric,,,D_LED,,KiCad stock
-15,1,J1,Connector,XT60PW-M,AMASS_XT60PW-M,AMASS XT60PW-M,,J_PWR,"Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 1 is +. Pin numbering not yet checked against the AMASS drawing","checked 2026-11-24 against AMASS XT60PW-M specification V1.2 drawing (XT60PW-M.pdf): pin holes 2 x 2.7 mm at 7.2 mm, peg slots 0.6 x 1.7 mm at 13.5 mm and 6 mm behind the pins, body 15.5 x 18.2 mm with its front 1.85 mm from the pins. The STEP model has the same dimensions"
+15,1,J1,Connector,XT60PW-M,AMASS_XT60PW-M,AMASS XT60PW-M,,J_PWR,"Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1","checked 2026-11-24 against AMASS XT60PW-M specification V1.2 drawing (XT60PW-M.pdf): pin holes 2 x 2.7 mm at 7.2 mm, peg slots 0.6 x 1.7 mm at 13.5 mm and 6 mm behind the pins, body 15.5 x 18.2 mm with its front 1.85 mm from the pins. The STEP model has the same dimensions"
 16,1,J2,Connector,2171790001,2171790001_MOL,Molex 217179-0001,,J_USB,,checked 2026-11-23 against Molex drawing 2171790001 sheet 2 (2171790001_sd.pdf)
 17,1,J3,Connector,SBUS,PinHeader_1x03_P2.54mm_Vertical,,,J_SBUS,,KiCad stock
 18,1,J4,Connector,SERVO1,PinHeader_1x03_P2.54mm_Vertical,,,J_S1,,KiCad stock
@@ -36,7 +36,7 @@ Item,Qty,References,Description,Value,Footprint,MPN,DNP,Function,Notes,Footprint
 35,1,J21,Connector,SERVO18,PinHeader_1x03_P2.54mm_Vertical,,,J_S18,,KiCad stock
 36,1,J22,Connector,SERVO19,PinHeader_1x03_P2.54mm_Vertical,,,J_S19,,KiCad stock
 37,1,J23,Connector,SERVO20,PinHeader_1x03_P2.54mm_Vertical,,,J_S20,,KiCad stock
-38,1,L1,Inductor,1.2uH,L_Coilcraft_XxL4020,Coilcraft XGL4020-122ME,,L_BUCK,"Table 9-2, 2100 kHz / 3.3 V. Isat must exceed the 4 A high-side current limit (datasheet 9.2.2.4): Coilcraft figures not yet read",KiCad stock
+38,1,L1,Inductor,1.2uH,L_Bourns_SRN4018BTA,Bourns SRN4018BTA-1R2Y,,L_BUCK,"Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short","checked 2026-11-25 against Bourns SRN4018BTA datasheet: Recommended Layout (two 1.5 mm pads, 4.5 mm long, 4.5 mm over both) and Product Dimensions (body 4.0 x 4.0, terminals 1.1 +-0.3 x 3.5 +-0.3)"
 39,1,L2,Inductor,3.3uH,abracon_aota-b201610s3r3-101-t,Abracon AOTA-B201610S3R3-101-T,,L_VREG,Polarity-marked: orientation is part of the design,library parts: NOT CHECKED
 40,2,"R1, R2",Resistor,5.1k,R_0402_1005Metric,,,,,KiCad stock
 41,2,"R3, R4",Resistor,27,R_0402_1005Metric,,,R_DP R_DM,Place at the MCU,KiCad stock

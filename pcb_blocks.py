@@ -5,6 +5,8 @@ pins that carry signals free to escape. Offsets (`shift`) move a capacitor clear
 """
 GND = "GND"
 MCU = "U_MCU"
+XTAL_GAP_BELOW_DVDD = 0.8    # mm, crystal courtyard below C_DVDD2's (owner's placement, 2026-11-25)
+XTAL_SIDE_GAP = 0.4          # mm, load capacitor and 1k courtyards beside the crystal's
 
 # (pin, rail, side of the package, shift along the edge in mm)
 DECAPS = [
@@ -38,15 +40,18 @@ def mcu_decoupling(L):
 
 
 def crystal(L):
-    """XIN drops straight onto the crystal's near pad. XOUT runs under the DVDD capacitor to its 1k on the east side."""
-    xin_x, _ = L.pad(MCU, net="XIN")
-    y = L.put("Y_XTAL", rot=270, pad="1", x=xin_x, below="C_DVDD2", gap=0.45)
+    """Owner's arrangement (hand-placed 2026-11-25). The crystal lies flat (rot 0) centred under the MCU's XIN/XOUT
+    pins, XIN (pad 1) bottom left and XTAL_OUT (pad 3) top right. Its two load capacitors and the XOUT 1k stand upright
+    either side of it, their crystal-net pads at the top, in one row level with the crystal's upper pads: the XIN
+    capacitor on the west, the 1k then the XTAL_OUT capacitor on the east."""
+    (xin_x, _), (xout_x, _) = L.pad(MCU, net="XIN"), L.pad(MCU, net="XOUT")
+    y = L.put("Y_XTAL", rot=0, x=(xin_x + xout_x) / 2, below="C_DVDD2", gap=XTAL_GAP_BELOW_DVDD)
     if not y:
         return
-    z3 = L.pad("Y_XTAL", net="XTAL_OUT")[1]
-    r = L.put("R_XOUT", face={"XOUT": "N", "XTAL_OUT": "S"}, pad="XTAL_OUT", z=z3, right_of=y, gap=0.1)
-    L.put(L.c("XIN", GND), face={"XIN": "E", GND: "W"}, pad="XIN", z=L.pad("Y_XTAL", net="XIN")[1], left_of=y)
-    L.put(L.c("XTAL_OUT", GND), face={"XTAL_OUT": "W", GND: "E"}, pad="XTAL_OUT", z=z3, right_of=r, gap=0.1)
+    row = L.pad("Y_XTAL", net="XTAL_OUT")[1]
+    L.put(L.c("XIN", GND), face={"XIN": "N", GND: "S"}, pad="XIN", z=row, left_of=y, gap=XTAL_SIDE_GAP)
+    r = L.put("R_XOUT", face={"XOUT": "N", "XTAL_OUT": "S"}, pad="XTAL_OUT", z=row, right_of=y, gap=XTAL_SIDE_GAP)
+    L.put(L.c("XTAL_OUT", GND), face={"XTAL_OUT": "N", GND: "S"}, pad="XTAL_OUT", z=row, right_of=r, gap=0.45)
 
 
 def buck(L):
@@ -61,7 +66,9 @@ def buck(L):
     p1, p2 = L.pad(u, "1"), L.pad(u, "2")
     chf = L.put("C_BUCK_HF", face={"GND": "N", "VSYS": "S"}, left_of=u, z=(p1[1] + p2[1]) / 2)
     cin = L.put("C_BUCK_IN", face={"GND": "N", "VSYS": "S"}, left_of=chf, pad="GND", z=L.pad(chf, net="GND")[1])
-    ind = L.put("L_BUCK", face={"BUCK_SW": "E", "+3V3": "W"}, pad="BUCK_SW", x=L.pad(u, "8")[0], above=u)
+    # The inductor stands just right of the crystal, which puts its SW pad about 1 mm east of pin 8 (directly over
+    # pin 8 its body would cover the crystal).
+    ind = L.put("L_BUCK", face={"BUCK_SW": "E", "+3V3": "W"}, right_of="Y_XTAL", above=u)
     p7, p8 = L.pad(u, "7"), L.pad(u, "8")
     boot = L.put("C_BOOT", face={"BUCK_SW": "N", "BUCK_BOOT": "S"}, right_of=u, z=(p7[1] + p8[1]) / 2)
     vcc = L.put("C_VCC", face={"BUCK_VCC": "W", "GND": "E"}, right_of=u, below=boot)

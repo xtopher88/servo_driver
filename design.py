@@ -22,22 +22,96 @@ POWER_FLAG_NETS = ["GND", "VSERVO", "VBUS", "VSYS", "+3V3", "+1V1", "VREG_AVDD"]
 # divider; checks/test_servo_driver.py holds the same numbers.
 SERVO_V_MAX = 8.4
 
-# ---- MCU pin map (package pin: net). RP2350 GPIO n drives PWM slice (n >> 1) & 7 for n < 32 and 8 + ((n >> 1) & 3) for
-# n >= 32, output A for even n. Every servo output below has a slice and A/B output of its own.
-# Left column, CH1 at the top: GPIO4..13 on the west side, top to bottom (slices 2..6).
-SERVO_LEFT_PINS = {1: "SERVO1", 2: "SERVO2", 3: "SERVO3", 4: "SERVO4", 6: "SERVO5", 7: "SERVO6", 8: "SERVO7",
-                   9: "SERVO8", 11: "SERVO9", 12: "SERVO10"}
-# Right column, numbered on round the board (CH11 at the bottom): GPIO30..39 on the south-east corner and east side
-# (slices 7..11).
-SERVO_RIGHT_PINS = {38: "SERVO11", 39: "SERVO12", 40: "SERVO13", 42: "SERVO14", 43: "SERVO15", 44: "SERVO16",
-                    45: "SERVO17", 46: "SERVO18", 47: "SERVO19", 48: "SERVO20"}
-SBUS_PIN = {78: "SBUS"}                     # GPIO1, UART0 RX. GPIO0 (pin 77, UART0 TX) is kept free for telemetry
-VBUS_SENSE_PIN = {79: "VBUS_SENSE"}         # GPIO2: USB attached, for a self-powered device
-LED_PIN = {80: "STATUS_LED"}                # GPIO3
-IMU_PINS = {20: "IMU_MISO", 21: "IMU_CS", 22: "IMU_SCK", 23: "IMU_MOSI",   # GPIO20..23 = SPI0 RX, CSn, SCK, TX
-            25: "IMU_INT1", 26: "IMU_INT2"}                                # GPIO24, GPIO25
-VSERVO_SENSE_PIN = {49: "VSERVO_SENSE"}     # GPIO40, ADC0
-DEBUG_PINS = {33: "SWCLK", 34: "SWDIO"}
+# ---- MCU pin map: (package pin, datasheet pin name, net, function used, note), every QFN-80 pin. Pin names are the RP2350
+# datasheet's (DS-4 section 14.8); kicad_builder's pinmap checks them against the RP2354B component profile, which is
+# also where it learns what each pin can do. Change this table with `pinmap --apply`, not by hand (mcu.py says what each
+# signal needs).
+# Every servo output is a hardware PWM output of its own: left column CH1 at the top on GPIO4..13 on the west side
+# (slices 2..6); right column, numbered on round the board (CH11 at the bottom), GPIO30..39 on the south-east corner and
+# east side (slices 7..11).
+MCU_PINS = [
+    (1, "GPIO4", "SERVO1", "PWM2 A", "servo CH1, left column"),
+    (2, "GPIO5", "SERVO2", "PWM2 B", "servo CH2, left column"),
+    (3, "GPIO6", "SERVO3", "PWM3 A", "servo CH3, left column"),
+    (4, "GPIO7", "SERVO4", "PWM3 B", "servo CH4, left column"),
+    (5, "IOVDD", "+3V3", "", ""),
+    (6, "GPIO8", "SERVO5", "PWM4 A", "servo CH5, left column"),
+    (7, "GPIO9", "SERVO6", "PWM4 B", "servo CH6, left column"),
+    (8, "GPIO10", "SERVO7", "PWM5 A", "servo CH7, left column"),
+    (9, "GPIO11", "SERVO8", "PWM5 B", "servo CH8, left column"),
+    (10, "DVDD", "+1V1", "", ""),
+    (11, "GPIO12", "SERVO9", "PWM6 A", "servo CH9, left column"),
+    (12, "GPIO13", "SERVO10", "PWM6 B", "servo CH10, left column"),
+    (13, "GPIO14", "NC", "", "spare"),
+    (14, "GPIO15", "NC", "", "spare"),
+    (15, "IOVDD", "+3V3", "", ""),
+    (16, "GPIO16", "NC", "", "spare"),
+    (17, "GPIO17", "NC", "", "spare"),
+    (18, "GPIO18", "NC", "", "spare"),
+    (19, "GPIO19", "NC", "", "spare"),
+    (20, "GPIO20", "IMU_MISO", "SPI0 RX", "LIS3DH"),
+    (21, "GPIO21", "IMU_CS", "SPI0 CSn", "LIS3DH"),
+    (22, "GPIO22", "IMU_SCK", "SPI0 SCK", "LIS3DH"),
+    (23, "GPIO23", "IMU_MOSI", "SPI0 TX", "LIS3DH"),
+    (24, "IOVDD", "+3V3", "", ""),
+    (25, "GPIO24", "IMU_INT1", "GPIO in", "LIS3DH INT1"),
+    (26, "GPIO25", "IMU_INT2", "GPIO in", "LIS3DH INT2"),
+    (27, "GPIO26", "NC", "", "spare"),
+    (28, "GPIO27", "NC", "", "spare"),
+    (29, "IOVDD", "+3V3", "", ""),
+    (30, "XIN", "XIN", "", ""),
+    (31, "XOUT", "XOUT", "", ""),
+    (32, "DVDD", "+1V1", "", ""),
+    (33, "SWCLK", "SWCLK", "", ""),
+    (34, "SWDIO", "SWDIO", "", ""),
+    (35, "RUN", "RUN", "", ""),
+    (36, "GPIO28", "NC", "", "spare"),
+    (37, "GPIO29", "NC", "", "spare"),
+    (38, "GPIO30", "SERVO11", "PWM7 A", "servo CH11, right column"),
+    (39, "GPIO31", "SERVO12", "PWM7 B", "servo CH12, right column"),
+    (40, "GPIO32", "SERVO13", "PWM8 A", "servo CH13, right column"),
+    (41, "IOVDD", "+3V3", "", ""),
+    (42, "GPIO33", "SERVO14", "PWM8 B", "servo CH14, right column"),
+    (43, "GPIO34", "SERVO15", "PWM9 A", "servo CH15, right column"),
+    (44, "GPIO35", "SERVO16", "PWM9 B", "servo CH16, right column"),
+    (45, "GPIO36", "SERVO17", "PWM10 A", "servo CH17, right column"),
+    (46, "GPIO37", "SERVO18", "PWM10 B", "servo CH18, right column"),
+    (47, "GPIO38", "SERVO19", "PWM11 A", "servo CH19, right column"),
+    (48, "GPIO39", "SERVO20", "PWM11 B", "servo CH20, right column"),
+    (49, "GPIO40_ADC0", "VSERVO_SENSE", "ADC0", "servo supply through 47k / 10k: 1.48 V at 8.4 V"),
+    (50, "IOVDD", "+3V3", "", ""),
+    (51, "DVDD", "+1V1", "", ""),
+    (52, "GPIO41_ADC1", "NC", "", "spare"),
+    (53, "GPIO42_ADC2", "NC", "", "spare"),
+    (54, "GPIO43_ADC3", "NC", "", "spare"),
+    (55, "GPIO44_ADC4", "NC", "", "spare"),
+    (56, "GPIO45_ADC5", "NC", "", "spare"),
+    (57, "GPIO46_ADC6", "NC", "", "spare"),
+    (58, "GPIO47_ADC7", "NC", "", "spare"),
+    (59, "ADC_AVDD", "+3V3", "", ""),
+    (60, "IOVDD", "+3V3", "", ""),
+    (61, "VREG_AVDD", "VREG_AVDD", "", ""),
+    (62, "VREG_PGND", "GND", "", ""),
+    (63, "VREG_LX", "VREG_LX", "", ""),
+    (64, "VREG_VIN", "+3V3", "", ""),
+    (65, "VREG_FB", "+1V1", "", ""),
+    (66, "USB_DM", "MCU_DM", "", ""),
+    (67, "USB_DP", "MCU_DP", "", ""),
+    (68, "USB_OTP_VDD", "+3V3", "", ""),
+    (69, "QSPI_IOVDD", "+3V3", "", ""),
+    (70, "QSPI_SD3", "NC", "", "left open"),
+    (71, "QSPI_SCLK", "NC", "", "left open"),
+    (72, "QSPI_SD0", "NC", "", "left open"),
+    (73, "QSPI_SD2", "NC", "", "left open"),
+    (74, "QSPI_SD1", "NC", "", "left open"),
+    (75, "QSPI_SS", "QSPI_SS", "", ""),
+    (76, "IOVDD", "+3V3", "", ""),
+    (77, "GPIO0", "NC", "", "spare; UART0 TX, kept free for telemetry"),
+    (78, "GPIO1", "SBUS", "UART0 RX", "S.BUS receiver; inverted in the pad (GPIO_CTRL.INOVER)"),
+    (79, "GPIO2", "VBUS_SENSE", "GPIO in", "USB attached: VBUS through 10k / 15k"),
+    (80, "GPIO3", "STATUS_LED", "GPIO out", "high lights it"),
+    (81, "GND", "GND", "", ""),
+]
 
 SERVO_SERIES = "330"     # at each servo header: limits current if a signal is shorted to the servo supply
 SBUS_SERIES = "1k"       # at the receiver header, as on rc_usb
@@ -57,14 +131,14 @@ class Design(BaseDesign):
           "SOD323F": "Diode_SMD:D_SOD-323F",
           "TPD1": "TestPoint:TestPoint_Pad_D1.0mm",
           "XT60": "parts:AMASS_XT60PW-M",
-          "CE10": "Capacitor_SMD:CP_Elec_10x10.5",
+          "A768MS": "parts:KEMET_A768_MS",
           "HSOP8": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
-          "L4020": "Inductor_SMD:L_Coilcraft_XxL4020",
+          "SRN4018": "parts:L_Bourns_SRN4018BTA",
           "LGA16": "Package_LGA:LGA-16_3x3mm_P0.5mm_LayoutBorder3x5y",
           "HOLE_M3": "MountingHole:MountingHole_3.2mm_M3_Pad"}
     HEIGHT = {**BaseDesign.HEIGHT, "USBC": 3.3, "L2016": 1.0, "C0402W": 0.55, "QFN80": 0.9, "XTAL3225": 0.8,
-              "B3U": 1.6, "HDR3": 8.6, "SOT666": 0.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "CE10": 10.5,
-              "HSOP8": 1.7, "L4020": 2.1, "LGA16": 1.0, "HOLE_M3": 0.0}
+              "B3U": 1.6, "HDR3": 8.6, "SOT666": 0.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "A768MS": 12.7,
+              "HSOP8": 1.7, "SRN4018": 1.6, "LGA16": 1.0, "HOLE_M3": 0.0}
     NO_BOM = (*BaseDesign.NO_BOM, "TPD1", "HOLE_M3")
 
 
@@ -84,9 +158,11 @@ def build():
           "The housing's chamfered end is over pin 1")
     d.D("GND", "VSERVO", "SMBJ9.0A", "SMB", lib="Device:D_Zener", tag="D_TVS",
         note="Unidirectional TVS, 9 V standoff above the 8.4 V maximum. Chosen without reading the datasheet")
-    d.CP("VSERVO", "GND", "1000uF 16V", "CE10", tag="C_BULK1",
-         note="Low-ESR aluminium, 10 x 10 mm; part to choose (ripple current rating sets it)")
-    d.CP("VSERVO", "GND", "1000uF 16V", "CE10", tag="C_BULK2", note="Second bulk capacitor, other side of the XT60")
+    d.CP("VSERVO", "GND", "1000uF 16V", "A768MS", tag="C_BULK1", mpn="KEMET A768MS108M1CLAE015",
+         note="Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, "
+         "18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base")
+    d.CP("VSERVO", "GND", "1000uF 16V", "A768MS", tag="C_BULK2", mpn="KEMET A768MS108M1CLAE015",
+         note="Second bulk capacitor, other side of the XT60")
 
     d.group("usb", "USB-C device port", "As rc_usb: USB 2.0 full speed, 5.1k on each CC pin, ESD array at the "
             "connector, the shell soldered and grounded. VBUS feeds only the logic supply, through D_USB.")
@@ -104,7 +180,7 @@ def build():
     d.R("VBUS", "VBUS_SENSE", "10k", "R0402", tag="R_VBUS_TOP",
         note="USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present")
     d.R("VBUS_SENSE", "GND", "15k", "R0402", tag="R_VBUS_BOT")
-    # VSYS is the higher of the servo supply and USB VBUS, less one Schottky drop. It feeds the buck and the receiver.
+    # VSYS is the higher of the servo supply and USB VBUS, less one Schottky drop. It feeds the buck.
     # Each diode blocks the other source: no servo current from USB, no servo battery on the PC.
     d.D("VBUS", "VSYS", "PMEG4010CEJ", "SOD323F", lib="Device:D_Schottky", tag="D_USB",
         mpn="Nexperia PMEG4010CEJ", note="1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. "
@@ -124,9 +200,11 @@ def build():
     d.C("VSYS", "GND", "220nF 25V", "C0603", tag="C_BUCK_HF", note="CHF, Table 9-2: at the VIN pin")
     d.C("BUCK_BOOT", "BUCK_SW", "100nF 16V", "C0603", tag="C_BOOT", note="CBOOT, Table 9-2")
     d.C("BUCK_VCC", "GND", "1uF 16V", "C0603", tag="C_VCC", note="CVCC, Table 9-2")
-    d.add("L", "Device:L", "1.2uH", "L4020", {1: "BUCK_SW", 2: "+3V3"}, tag="L_BUCK",
-          mpn="Coilcraft XGL4020-122ME", note="Table 9-2, 2100 kHz / 3.3 V. Isat must exceed the 4 A high-side "
-          "current limit (datasheet 9.2.2.4): Coilcraft figures not yet read")
+    d.add("L", "Device:L", "1.2uH", "SRN4018", {1: "BUCK_SW", 2: "+3V3"}, tag="L_BUCK",
+          mpn="Bourns SRN4018BTA-1R2Y", note="Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms "
+          "2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / "
+          "4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only "
+          "in an overload or short"),
     d.R("+3V3", "BUCK_FB", "100k", "R0402", tag="R_FBT", note="RFBT, Table 9-2")
     d.R("BUCK_FB", "GND", "43.2k", "R0402", tag="R_FBB", note="RFBB, Table 9-2: 1 V x (1 + 100/43.2) = 3.31 V")
     d.C("+3V3", "GND", "22uF 10V", "C1206", tag="C_BUCK_OUT1", note="COUT, Table 9-2: 2 x 22 uF rated")
@@ -141,13 +219,7 @@ def build():
     d.sheet("mcu", "RP2354B")
     # =====================================================================================
     d.group("mcu", "RP2354B", "2 MB flash in package. As rc_usb. Unused GPIO, QSPI data pins are left open.")
-    pins = {n: "+3V3" for n in (5, 15, 24, 29, 41, 50, 60, 76, 59, 68, 69, 64)}
-    pins.update({n: "+1V1" for n in (10, 32, 51, 65)})
-    pins.update({61: "VREG_AVDD", 62: "GND", 63: "VREG_LX", 66: "MCU_DM", 67: "MCU_DP", 30: "XIN", 31: "XOUT",
-                 35: "RUN", 75: "QSPI_SS", 81: "GND"})
-    for table in (SERVO_LEFT_PINS, SERVO_RIGHT_PINS, SBUS_PIN, VBUS_SENSE_PIN, LED_PIN, IMU_PINS, VSERVO_SENSE_PIN,
-                  DEBUG_PINS):
-        pins.update(table)
+    pins = {n: net for n, _, net, _, _ in MCU_PINS if net != "NC"}
     d.add("U", "MCU_RaspberryPi:RP2354B", "RP2354B", "QFN80", pins, tag="U_MCU")
     for _ in range(9):                                    # IOVDD x8, ADC_AVDD
         d.C("+3V3", "GND", "100nF", "C0402")
@@ -200,9 +272,10 @@ def build():
     d.sheet("io", "Receiver and servo outputs")
     # =====================================================================================
     d.group("sbus", "S.BUS receiver input",
-            "G-V-S, power in the middle as on a servo lead. The receiver runs from VSYS, so it works on USB alone and "
-            "cannot back-feed either source. 1k series resistor at the header.")
-    d.add("J", "Connector_Generic:Conn_01x03", "SBUS", "HDR3", {1: "GND", 2: "VSYS", 3: "SBUS_IN"}, tag="J_SBUS")
+            "G-V-S, power in the middle as on a servo lead. The receiver runs from VSERVO, as on an ordinary servo "
+            "bus (owner, 2026-11-25): it sees the servo battery voltage (up to 8.4 V) and is off on USB alone. "
+            "1k series resistor at the header, which also limits the current into an unpowered receiver's output.")
+    d.add("J", "Connector_Generic:Conn_01x03", "SBUS", "HDR3", {1: "GND", 2: "VSERVO", 3: "SBUS_IN"}, tag="J_SBUS")
     d.R("SBUS_IN", "SBUS", SBUS_SERIES, "R0402", tag="R_SBUS")
 
     for side, first, title in (("servo_left", 1, "Servo outputs 1 to 10, left edge"),

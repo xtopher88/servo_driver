@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>C:\Projects\AI_Design\servo_driver\pcb\servo_driver.kicad_sch</source>
-    <date>2026-11-24T19:43:36</date>
+    <date>2026-11-25T22:11:30</date>
     <tool>Eeschema 10.0.3</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -80,17 +80,19 @@
   <components>
     <comp ref="C1">
       <value>1000uF 16V</value>
-      <footprint>servo_driver:CP_Elec_10x10.5</footprint>
+      <footprint>servo_driver:KEMET_A768_MS</footprint>
       <fields>
+        <field name="MPN">KEMET A768MS108M1CLAE015</field>
         <field name="Function">C_BULK1</field>
-        <field name="Note">Low-ESR aluminium, 10 x 10 mm; part to choose (ripple current rating sets it)</field>
-        <field name="Footprint">servo_driver:CP_Elec_10x10.5</field>
+        <field name="Note">Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base</field>
+        <field name="Footprint">servo_driver:KEMET_A768_MS</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="KEMET A768MS108M1CLAE015"/>
       <property name="Function" value="C_BULK1"/>
-      <property name="Note" value="Low-ESR aluminium, 10 x 10 mm; part to choose (ripple current rating sets it)"/>
+      <property name="Note" value="Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -108,15 +110,17 @@
     </comp>
     <comp ref="C2">
       <value>1000uF 16V</value>
-      <footprint>servo_driver:CP_Elec_10x10.5</footprint>
+      <footprint>servo_driver:KEMET_A768_MS</footprint>
       <fields>
+        <field name="MPN">KEMET A768MS108M1CLAE015</field>
         <field name="Function">C_BULK2</field>
         <field name="Note">Second bulk capacitor, other side of the XT60</field>
-        <field name="Footprint">servo_driver:CP_Elec_10x10.5</field>
+        <field name="Footprint">servo_driver:KEMET_A768_MS</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="C_Polarized" description="Polarized capacitor"/>
+      <property name="MPN" value="KEMET A768MS108M1CLAE015"/>
       <property name="Function" value="C_BULK2"/>
       <property name="Note" value="Second bulk capacitor, other side of the XT60"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
@@ -422,7 +426,7 @@
       <fields>
         <field name="MPN">AMASS XT60PW-M</field>
         <field name="Function">J_PWR</field>
-        <field name="Note">Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 1 is +. Pin numbering not yet checked against the AMASS drawing</field>
+        <field name="Note">Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1</field>
         <field name="Footprint">servo_driver:AMASS_XT60PW-M</field>
         <field name="Datasheet"/>
         <field name="Description"/>
@@ -430,7 +434,7 @@
       <libsource lib="servo_driver" part="Conn_01x02" description="Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"/>
       <property name="MPN" value="AMASS XT60PW-M"/>
       <property name="Function" value="J_PWR"/>
-      <property name="Note" value="Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 1 is +. Pin numbering not yet checked against the AMASS drawing"/>
+      <property name="Note" value="Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="connector"/>
@@ -485,19 +489,19 @@
     </comp>
     <comp ref="L1">
       <value>1.2uH</value>
-      <footprint>servo_driver:L_Coilcraft_XxL4020</footprint>
+      <footprint>servo_driver:L_Bourns_SRN4018BTA</footprint>
       <fields>
-        <field name="MPN">Coilcraft XGL4020-122ME</field>
+        <field name="MPN">Bourns SRN4018BTA-1R2Y</field>
         <field name="Function">L_BUCK</field>
-        <field name="Note">Table 9-2, 2100 kHz / 3.3 V. Isat must exceed the 4 A high-side current limit (datasheet 9.2.2.4): Coilcraft figures not yet read</field>
-        <field name="Footprint">servo_driver:L_Coilcraft_XxL4020</field>
+        <field name="Note">Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short</field>
+        <field name="Footprint">servo_driver:L_Bourns_SRN4018BTA</field>
         <field name="Datasheet"/>
         <field name="Description"/>
       </fields>
       <libsource lib="servo_driver" part="L" description="Inductor"/>
-      <property name="MPN" value="Coilcraft XGL4020-122ME"/>
+      <property name="MPN" value="Bourns SRN4018BTA-1R2Y"/>
       <property name="Function" value="L_BUCK"/>
-      <property name="Note" value="Table 9-2, 2100 kHz / 3.3 V. Isat must exceed the 4 A high-side current limit (datasheet 9.2.2.4): Coilcraft figures not yet read"/>
+      <property name="Note" value="Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short"/>
       <property name="Sheetname" value="Servo power, USB and the 3.3 V buck"/>
       <property name="Sheetfile" value="power.kicad_sch"/>
       <property name="ki_keywords" value="inductor choke coil reactor magnetic"/>
@@ -3645,7 +3649,7 @@
       <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H4" pin="1" pinfunction="1_1" pintype="input"/>
-      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J10" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J11" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="J12" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
@@ -3957,7 +3961,7 @@
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
-      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J10" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J11" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J12" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -3972,6 +3976,7 @@
       <node ref="J21" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J22" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J23" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
+      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J4" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J5" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="J6" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
@@ -3991,7 +3996,6 @@
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D3" pin="1" pinfunction="K_1" pintype="passive"/>
-      <node ref="J3" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="U2" pin="2" pinfunction="VIN_2" pintype="power_in"/>
       <node ref="U2" pin="3" pinfunction="EN_3" pintype="input"/>
     </net>

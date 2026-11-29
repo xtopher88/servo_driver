@@ -414,148 +414,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "servo_driver:VSYS"
-			(power global)
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "#PWR"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "VSYS"
-				(at 0 3.556 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Power symbol creates a global label with name \"+3V3\""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "global power"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "VSYS_0_1"
-				(polyline
-					(pts
-						(xy -0.762 1.27)
-						(xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 2.54)
-						(xy 0.762 1.27)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0)
-						(xy 0 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "VSYS_1_1"
-				(pin power_in line
-					(at 0 0 90)
-					(length 0)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "servo_driver:Conn_01x03"
 			(pin_names
 				(offset 1.016)
@@ -779,7 +637,7 @@
 		)
 		(uuid "f9f4dc51-984e-5258-88ae-f9861a94ec94")
 	)
-	(text "lead. The receiver runs from VSYS, so it"
+	(text "lead. The receiver runs from VSERVO, as"
 		(exclude_from_sim no)
 		(at 17.24 31.26 0)
 		(effects
@@ -790,7 +648,7 @@
 		)
 		(uuid "4cac2e61-f017-5d92-94cf-8e1aa5b35128")
 	)
-	(text "works on USB alone and cannot back-feed"
+	(text "on an ordinary servo bus (owner,"
 		(exclude_from_sim no)
 		(at 17.24 33.66 0)
 		(effects
@@ -801,7 +659,7 @@
 		)
 		(uuid "89651a77-ea73-5871-874d-7e2ac1e87aa8")
 	)
-	(text "either source. 1k series resistor at the"
+	(text "2026-11-25): it sees the servo battery"
 		(exclude_from_sim no)
 		(at 17.24 36.06 0)
 		(effects
@@ -812,7 +670,7 @@
 		)
 		(uuid "30835f96-db91-5f04-b6fd-db44b53c8985")
 	)
-	(text "header."
+	(text "voltage (up to 8.4 V) and is off on USB"
 		(exclude_from_sim no)
 		(at 17.24 38.46 0)
 		(effects
@@ -823,9 +681,42 @@
 		)
 		(uuid "514c686a-7663-566d-bc08-80365e725022")
 	)
+	(text "alone. 1k series resistor at the header,"
+		(exclude_from_sim no)
+		(at 17.24 40.86 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left bottom)
+		)
+		(uuid "bc12208d-2b83-57a9-ae08-9f6e1bffbb2c")
+	)
+	(text "which also limits the current into an"
+		(exclude_from_sim no)
+		(at 17.24 43.26 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left bottom)
+		)
+		(uuid "d585dfa9-0a96-5776-9f0d-5685365da835")
+	)
+	(text "unpowered receiver's output."
+		(exclude_from_sim no)
+		(at 17.24 45.66 0)
+		(effects
+			(font
+				(size 1.3 1.3)
+			)
+			(justify left bottom)
+		)
+		(uuid "2e51870d-2f19-5159-a96b-670099410240")
+	)
 	(rectangle
 		(start 15.24 22.86)
-		(end 73.66 81.28)
+		(end 73.66 88.9)
 		(stroke
 			(width 0)
 			(type dash)
@@ -837,7 +728,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:Conn_01x03")
-		(at 60.96 60.96 0)
+		(at 60.96 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -845,7 +736,7 @@
 		(dnp no)
 		(uuid "a48fe082-47b3-53c2-9cba-29039c9f4bd2")
 		(property "Reference" "J3"
-			(at 64.28 59.76 0)
+			(at 64.28 67.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -853,7 +744,7 @@
 			)
 		)
 		(property "Value" "SBUS"
-			(at 65.33 62.16 0)
+			(at 65.33 69.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -861,7 +752,7 @@
 			)
 		)
 		(property "Footprint" "servo_driver:PinHeader_1x03_P2.54mm_Vertical"
-			(at 60.96 60.96 0)
+			(at 60.96 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -870,7 +761,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 60.96 60.96 0)
+			(at 60.96 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -879,7 +770,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 60.96 60.96 0)
+			(at 60.96 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -888,7 +779,7 @@
 			)
 		)
 		(property "Function" "J_SBUS"
-			(at 60.96 60.96 0)
+			(at 60.96 68.58 0)
 			(hide yes)
 			(effects
 				(font
@@ -916,7 +807,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:GND")
-		(at 53.34 58.42 270)
+		(at 53.34 66.04 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -924,7 +815,7 @@
 		(dnp no)
 		(uuid "b23c1c86-1cd8-531d-8402-16ee09f2b79e")
 		(property "Reference" "#PWR059"
-			(at 53.34 58.42 0)
+			(at 53.34 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -933,7 +824,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 47.165 58.42 90)
+			(at 47.165 66.04 90)
 			(hide yes)
 			(effects
 				(font
@@ -942,7 +833,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 53.34 58.42 0)
+			(at 53.34 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -951,7 +842,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 53.34 58.42 0)
+			(at 53.34 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -960,7 +851,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 53.34 58.42 0)
+			(at 53.34 66.04 0)
 			(hide yes)
 			(effects
 				(font
@@ -981,8 +872,8 @@
 		)
 	)
 	(symbol
-		(lib_id "servo_driver:VSYS")
-		(at 45.72 53.34 0)
+		(lib_id "servo_driver:VSERVO")
+		(at 45.72 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -990,7 +881,7 @@
 		(dnp no)
 		(uuid "64c67579-3c5f-5c50-9912-37163eaf596d")
 		(property "Reference" "#PWR060"
-			(at 45.72 53.34 0)
+			(at 45.72 60.96 0)
 			(hide yes)
 			(effects
 				(font
@@ -998,8 +889,8 @@
 				)
 			)
 		)
-		(property "Value" "VSYS"
-			(at 45.72 48.74 0)
+		(property "Value" "VSERVO"
+			(at 45.72 56.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1007,7 +898,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 45.72 53.34 0)
+			(at 45.72 60.96 0)
 			(hide yes)
 			(effects
 				(font
@@ -1016,7 +907,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 45.72 53.34 0)
+			(at 45.72 60.96 0)
 			(hide yes)
 			(effects
 				(font
@@ -1025,7 +916,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 45.72 53.34 0)
+			(at 45.72 60.96 0)
 			(hide yes)
 			(effects
 				(font
@@ -1047,7 +938,7 @@
 	)
 	(global_label "SBUS_IN"
 		(shape passive)
-		(at 40.64 66.04 270)
+		(at 40.64 73.66 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1057,7 +948,7 @@
 		)
 		(uuid "ae7398ad-afd0-58e3-baf1-39359623ecab")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 40.64 66.04 0)
+			(at 40.64 73.66 0)
 			(hide yes)
 			(effects
 				(font
@@ -1068,7 +959,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:R")
-		(at 34.29 63.5 270)
+		(at 34.29 71.12 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1076,7 +967,7 @@
 		(dnp no)
 		(uuid "61cf9ece-730b-59d8-89e5-0fba3cd8540d")
 		(property "Reference" "R16"
-			(at 34.29 60.884 90)
+			(at 34.29 68.504 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1084,7 +975,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 34.29 66.116 90)
+			(at 34.29 73.736 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1092,7 +983,7 @@
 			)
 		)
 		(property "Footprint" "servo_driver:R_0402_1005Metric"
-			(at 34.29 63.5 0)
+			(at 34.29 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -1101,7 +992,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 34.29 63.5 0)
+			(at 34.29 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -1110,7 +1001,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 34.29 63.5 0)
+			(at 34.29 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -1119,7 +1010,7 @@
 			)
 		)
 		(property "Function" "R_SBUS"
-			(at 34.29 63.5 0)
+			(at 34.29 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -1144,7 +1035,7 @@
 	)
 	(global_label "SBUS"
 		(shape passive)
-		(at 27.94 63.5 180)
+		(at 27.94 71.12 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1154,7 +1045,7 @@
 		)
 		(uuid "2fd7a8f2-c420-5e29-ad52-505ed101cbf6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.94 63.5 0)
+			(at 27.94 71.12 0)
 			(hide yes)
 			(effects
 				(font
@@ -1165,8 +1056,8 @@
 	)
 	(wire
 		(pts
-			(xy 27.94 63.5)
-			(xy 30.48 63.5)
+			(xy 27.94 71.12)
+			(xy 30.48 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1176,8 +1067,8 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 63.5)
-			(xy 40.64 63.5)
+			(xy 38.1 71.12)
+			(xy 40.64 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1187,8 +1078,8 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 63.5)
-			(xy 40.64 66.04)
+			(xy 40.64 71.12)
+			(xy 40.64 73.66)
 		)
 		(stroke
 			(width 0)
@@ -1198,8 +1089,8 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 63.5)
-			(xy 55.88 63.5)
+			(xy 40.64 71.12)
+			(xy 55.88 71.12)
 		)
 		(stroke
 			(width 0)
@@ -1209,8 +1100,8 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 53.34)
-			(xy 45.72 55.88)
+			(xy 45.72 60.96)
+			(xy 45.72 63.5)
 		)
 		(stroke
 			(width 0)
@@ -1220,8 +1111,8 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 55.88)
-			(xy 45.72 60.96)
+			(xy 45.72 63.5)
+			(xy 45.72 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1231,8 +1122,8 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 60.96)
-			(xy 55.88 60.96)
+			(xy 45.72 68.58)
+			(xy 55.88 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1242,8 +1133,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 58.42)
-			(xy 55.88 58.42)
+			(xy 53.34 66.04)
+			(xy 55.88 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1252,7 +1143,7 @@
 		(uuid "015a36c8-3ad8-54b6-b91b-f35784921031")
 	)
 	(junction
-		(at 40.64 63.5)
+		(at 40.64 71.12)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "29334490-cead-59a2-972c-7f2219d0d5ec")

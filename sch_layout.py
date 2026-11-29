@@ -245,7 +245,7 @@ def header(tag, out, rail):
 
 
 def sbus(c):
-    header("J_SBUS", "SBUS", "VSYS")(c)
+    header("J_SBUS", "SBUS", "VSERVO")(c)
 
 
 def servos(first):

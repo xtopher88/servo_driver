@@ -3144,8 +3144,7 @@
 	)
 	(symbol
 		(lib_id "servo_driver:Conn_01x02")
-		(at 22.86 55.88 0)
-		(mirror y)
+		(at 22.86 58.42 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3169,7 +3168,7 @@
 			)
 		)
 		(property "Footprint" "servo_driver:AMASS_XT60PW-M"
-			(at 22.86 55.88 0)
+			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -3178,7 +3177,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 22.86 55.88 0)
+			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -3187,7 +3186,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 22.86 55.88 0)
+			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -3196,7 +3195,7 @@
 			)
 		)
 		(property "MPN" "AMASS XT60PW-M"
-			(at 22.86 55.88 0)
+			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -3205,7 +3204,7 @@
 			)
 		)
 		(property "Function" "J_PWR"
-			(at 22.86 55.88 0)
+			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -3213,8 +3212,8 @@
 				)
 			)
 		)
-		(property "Note" "Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 1 is +. Pin numbering not yet checked against the AMASS drawing"
-			(at 22.86 55.88 0)
+		(property "Note" "Male, as on an ESC: the battery's female plug keeps its live contacts covered. Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). The housing's chamfered end is over pin 1"
+			(at 22.86 58.42 0)
 			(hide yes)
 			(effects
 				(font
@@ -3479,7 +3478,7 @@
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:CP_Elec_10x10.5"
+		(property "Footprint" "servo_driver:KEMET_A768_MS"
 			(at 53.34 62.23 0)
 			(hide yes)
 			(effects
@@ -3506,6 +3505,15 @@
 				)
 			)
 		)
+		(property "MPN" "KEMET A768MS108M1CLAE015"
+			(at 53.34 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Function" "C_BULK1"
 			(at 53.34 62.23 0)
 			(hide yes)
@@ -3515,7 +3523,7 @@
 				)
 			)
 		)
-		(property "Note" "Low-ESR aluminium, 10 x 10 mm; part to choose (ripple current rating sets it)"
+		(property "Note" "Solid polymer aluminium, case MS 10 x 12.2 mm (12.7 mm seated). KEMET A4088_A768 Table 1: 16 V rated, 18.4 V surge, ESR 15 mOhm and ripple 2.7 A rms at 100 kHz. Pad 1 (+) is the end with the chamfered base"
 			(at 53.34 62.23 0)
 			(hide yes)
 			(effects
@@ -3630,7 +3638,7 @@
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:CP_Elec_10x10.5"
+		(property "Footprint" "servo_driver:KEMET_A768_MS"
 			(at 73.66 62.23 0)
 			(hide yes)
 			(effects
@@ -3649,6 +3657,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 73.66 62.23 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "KEMET A768MS108M1CLAE015"
 			(at 73.66 62.23 0)
 			(hide yes)
 			(effects
@@ -7252,7 +7269,7 @@
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:L_Coilcraft_XxL4020"
+		(property "Footprint" "servo_driver:L_Bourns_SRN4018BTA"
 			(at 143.51 132.08 0)
 			(hide yes)
 			(effects
@@ -7279,7 +7296,7 @@
 				)
 			)
 		)
-		(property "MPN" "Coilcraft XGL4020-122ME"
+		(property "MPN" "Bourns SRN4018BTA-1R2Y"
 			(at 143.51 132.08 0)
 			(hide yes)
 			(effects
@@ -7297,7 +7314,7 @@
 				)
 			)
 		)
-		(property "Note" "Table 9-2, 2100 kHz / 3.3 V. Isat must exceed the 4 A high-side current limit (datasheet 9.2.2.4): Coilcraft figures not yet read"
+		(property "Note" "Table 9-2, 2100 kHz / 3.3 V. Bourns: 1.2 uH +-30 %, DCR 30 mOhm, Irms 2.8 A, Isat 3.7 A typ (L down 30 %). TI 9.2.2.4 asks ideally for Isat at the high-side limit, 3.5 A typ / 4 A max (7.5): above typical, below maximum. The logic load is well under 1 A, so the limit is reached only in an overload or short"
 			(at 143.51 132.08 0)
 			(hide yes)
 			(effects
