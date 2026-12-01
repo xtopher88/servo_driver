@@ -33,6 +33,8 @@ SIGNALS = {
     **{f"SERVO{k}": _s("pwm") for k in range(1, 21)},
     # S.BUS in on a UART RX; the pad inverts it (GPIO_CTRL.INOVER), so any UART RX pin will do.
     "SBUS": _s("grp", light=True, grp="sbus", role="UART{n} RX"),
+    # ESP32 header. It shares +3V3 with the MCU, so it never drives a pin whose IOVDD is off: any UART pin will do.
+    "ESP_TX": _s("grp", grp="esp", role="UART{n} TX"), "ESP_RX": _s("grp", light=True, grp="esp", role="UART{n} RX"),
     # BMI270 on one SPI instance, chip select on that instance's CSn as design.py has it.
     "IMU_MISO": _s("grp", light=True, grp="imu", role="SPI{n} RX"),
     "IMU_MOSI": _s("grp", light=True, grp="imu", role="SPI{n} TX"),
@@ -49,4 +51,4 @@ SIGNALS = {
     "STATUS_LED": _s("out"),
 }
 # group -> (peripheral family, instances it may use)
-GROUPS = {"imu": ("spi", (0, 1)), "sbus": ("uart", (0, 1))}
+GROUPS = {"imu": ("spi", (0, 1)), "sbus": ("uart", (0, 1)), "esp": ("uart", (0, 1))}

@@ -25,11 +25,9 @@ placement:
   tht_keepout_margin_mm: 0.5
   height_limits: {F: 12.0, B: 3.0}
   labels:
-    skip: ["H_*"]               # mounting holes: no printed reference (2026-11-25)
+    skip: ["H_*", SW_BOOT, SW_RST, J_ESP]   # mounting holes: no printed reference (2026-11-25). The others: `texts`
     text:                       # servo headers print their channel number, 1-20, not J4-J23 (owner, 2026-11-25)
       "J_S(\\d+)": "\\1"
-      "SW_BOOT": "BOOT"         # words, not SW1 and SW2: the references themselves stay (2026-11-29)
-      "SW_RST": "RESET"
       "J_SBUS": "SBUS"
   # Which way round the plugs go, on the back beside the pins (2026-11-29). G = ground, + = power, S = signal.
   # tests compare each mark with the pads' nets.
@@ -50,6 +48,9 @@ placement:
     - {text: "5V", side: F, x: 14.6, z: 0.8, size: 1.0}
     - {text: "BAT", side: F, x: 23.0, z: 0.7, size: 1.0}
     - {text: "L-R", side: F, x: 15.2, z: -1.0, size: 1.0}
+    - {text: "BOOT", side: F, x: 6.99, z: 33.4, rot: 90, size: 1.0}     # words, not SW1 and SW2 (2026-11-29). Fixed since
+    - {text: "RESET", side: F, x: 15.1, z: 34.65, size: 1.0}           # the ESP32 header took the labels' space (2026-11-30)
+    - {text: "<ESP32", side: F, x: 15.81, z: 33.3, size: 1.0}         # points at J24: "RESET" is just above
     - {text: "POWER", side: F, x: 14.15, z: -33.35, size: 1.0}
     - {text: "OFF", side: F, x: 10.9, z: -34.7, size: 1.0}     # slider toward pin 1
     - {text: "ON", side: F, x: 17.4, z: -34.7, size: 1.0}      # slider toward pin 3
@@ -103,6 +104,7 @@ placement:
     D_LED:   {side: F, x: -10.45, z: 28.55, rot: 270, mode: origin}
     R_LED:   {side: F, x: -8.5, z: 27.75, rot: 180, mode: origin}
     R_SBUS:  {side: F, x: -11.05, z: 32.7, rot: 0, mode: origin}
+    R1:      {side: F, x: 5.35, z: 33.3, rot: 0, mode: origin}       # the esp32 region would move it
     R_VBUS_TOP: {side: F, x: -4.8, z: 30.05, rot: 270, mode: origin}
     R_VBUS_BOT: {side: F, x: -6.0, z: 30.05, rot: 90, mode: origin}
     D_USB:   {side: F, x: -8.05, z: 33.3, rot: 0, mode: origin}
@@ -147,6 +149,13 @@ placement:
     SW_BOOT: {side: F, x: 8.5, z: 37.0, rot: 0, mode: center}
     SW_RST:  {side: F, x: 13.5, z: 37.0, rot: 0, mode: center}
 
+    # ESP32 header below the buttons (2026-11-30), contacts to the right, pin 1 (GND) at the bottom. x leaves room for the
+    # BOOT label on its left. Its capacitor is just below it.
+    J_ESP: {side: F, x: 10.25, z: 31.35, rot: 90, mode: origin}
+    C_ESP: {side: F, x: 9.8, z: 26.45, rot: 180, mode: origin}
+    R_ESP_RX: {side: F, x: 14.0, z: 31.85, rot: 0, mode: origin}      # header side on the left
+    R_ESP_TX: {side: F, x: 14.65, z: 29.15, rot: 180, mode: origin}
+
     # Battery sense parts where the hand-routed board has them.
     R_VS_TOP: {side: F, x: 9.5, z: 24.0, rot: 270, mode: origin}
     R_VS_BOT: {side: F, x: 8.3, z: 24.0, rot: 90, mode: origin}
@@ -190,6 +199,7 @@ placement:
     links:    [F, -26.0, 26.0, -1.0, 5.5]
     power_sw: [F, -4.0, 9.0, -1.5, 4.0]
     sense_iso: [F, 7.5, 13.0, 18.0, 31.0]
+    esp32:    [F, 6.0, 14.0, 24.0, 35.5]
 
   blocks:                       # drawn in pcb_blocks.py
     reg_L: {x: -8.6, z: -14.6, l_z: -11.3, l_gap: 0.3, out_z: -2.2}
@@ -256,7 +266,7 @@ rules:
 # What JLC's own parts need in the placement file (kicad_builder docs/jlc.md). These two were found in JLC's preview for
 # rc_usb, which uses the same parts and footprints. EasyEDA refused automated requests (HTTP 403, 2026-11-29), so no other
 # footprint has been compared: U2, U4, Y1, L1, L2, D1, C1 and C2 have never been in a preview, and neither have
-# U5, U6, L3, L4, D5, D6, Q1, SW3, JP1 and JP3 (2026-11-30). See
+# U5, U6, L3, L4, D5, D6, Q1, SW3, JP1, JP3 and J24 (2026-11-30). See
 # docs/STATUS.md.
 export:
   jlc_corrections:
@@ -278,21 +288,26 @@ checks:
   thickness_accepted:
     J_USB: "PROVISIONAL, owner to decide (2026-11-24). Molex recommends 0.60 mm; the board is 1.6 mm for the XT60 and
       twenty through-hole servo headers. The shell legs then reach about 38 % of the hole, as on rc_usb rev A."
-  labels:                       # 2026-11-24, 75 of 109 on silkscreen at JLC's 1.0 mm minimum text height
-    unplaced_max: 34            # 0402 decoupling round the MCU, USB, buck and IMU, packed 0.2 mm apart, and six
-                                # header labels (J9, J11, J16...) too long to stand across the 2.54 mm pitch: on
-                                # F.Fab. A 58 mm board fits the header labels flat (28 left).
+  labels:                       # 85 of 159 on silkscreen at JLC's 1.0 mm minimum text height. 7 more are skipped on purpose
+    unplaced_max: 67            # raised from 34 (owner, 2026-12-01). 58 with the 5 V regulators, 67 with the ESP32 header: small
+                                # parts packed round the MCU, USB, buck, IMU, regulators and ESP32 header, four links and SW3.
+                                # They are on F.Fab. The links and SW3 have their own board text.
   schematic:
     label_joins_max: 2          # USB_DP, USB_DM: the ESD array's two pins per line sit either side of its body
-  placement:                    # set 2026-11-24 just above the first placement
-    decoupling_max_mm: 1.6      # 1.34 (BMI270 VDDIO)
+  # Raised on 2026-12-01 (owner) to match the hand-routed board with the 5 V regulators and ESP32 header. The old limits were
+  # set for the first 60 mm board. The airwire limits estimate how hard a board is to route, and this one is fully routed.
+  # Each limit is at its measured value or just above it, so it still catches a placement that gets worse.
+  placement:
+    decoupling_max_mm: 2.2      # was 1.6. 2.16 (U5 and U6), measured to the middle of a long VIN pad: the gap is about 0.6 mm.
+                                # Every other chip still has to meet 1.6: test_only_the_5v_regulators_use_the_wider_capacitor_limit
     critical_net_span_mm: {default: 12.0}
     support_far_mm: 7.0
-    support_far_max_count: 0
-    signal_ratsnest_max_mm: 530.0   # 524.7; VSYS (31.6 mm, USB diode to buck) and RUN (22.8 mm, to the top button)
-    signal_crossings_max: 40        # 39
-    mcu_escape_crossings_max: 16    # 16
-    mcu_wrong_side_pins_max: 1      # RUN (south side) to SW_RST at the top edge
+    support_far_max_count: 6        # was 0. R42 and R48 (power-good pull-ups, 18 mm away, where +3V3 already was), and C34,
+                                    # C44, C47 and L4 (7.1 to 7.6 mm between pad centres, because the parts are large)
+    signal_ratsnest_max_mm: 790.0   # was 530. 785.2: BUCK_EN (40.5 mm, to the power switch) and SERVO_EN_R (36.4) are longest
+    signal_crossings_max: 71        # was 40. 71
+    mcu_escape_crossings_max: 31    # was 16. 31
+    mcu_wrong_side_pins_max: 2      # was 1. RUN (bottom side) to SW_RST at the top edge, and SWCLK to its pad on the back
 
 route:
   copper_layers: 4

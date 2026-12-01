@@ -65,6 +65,7 @@ FRONT = [
     (18, "LEFT 5 V INDUCTOR", "L3: servos 1 to 10", ["L3"], "3.3uH", "left"),
     (18, "LEFT 5 V REGULATOR", "U5: TPS56837", ["U5"], "TPS56837RPAR", "left"),
     (2, "CAPACITOR", "C1: 1000 uF", ["C1"], "1000uF 16V", "left"),
+    (21, "ESP32 HEADER", "J24: 3.3 V power and UART", ["J24"], "ESP32", "right"),
     (11, "CORE INDUCTOR", "L2: 1.1 V supply", ["L2"], "3.3uH", "right"),
     (9, "BATTERY VOLTAGE", "R9, R10, C9, Q1: sensing", ["R9", "R10", "C9"], "", "right"),
     (4, "SERVOS 11 TO 20", "J14 to J23: CH11 at the bottom", RIGHT_COLUMN, "SERVO", "right"),

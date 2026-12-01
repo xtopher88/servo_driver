@@ -2,8 +2,8 @@
 
 ## Overview
 
-The Servo Driver Board controls up to **20 hobby servos**. It can take commands from a USB connection or an S.BUS radio
-receiver, and has a built-in motion sensor. Power comes from a battery or power supply connected to an XT60 connector. Two
+The Servo Driver Board controls up to **20 hobby servos**. It can take commands from a USB connection, an S.BUS radio
+receiver or an ESP32 module, and has a built-in motion sensor. Power comes from a battery or power supply connected to an XT60 connector. Two
 built-in regulators turn it into **5 V for the servos**, one for each side of the board. Jumpers can power a side
 straight from the battery instead. The control circuits run from the battery or from USB. This is revision A, a redesign of the earlier
 `bob_servo_control` board.
@@ -14,9 +14,10 @@ straight from the battery instead. The control circuits run from the battery or 
 | **Servo outputs** | 20 standard 3-pin headers, each with its own hardware PWM output and 3.3 V signals |
 | **Input power** | XT60 connector, **8.4 V maximum** (such as a fully charged 2S LiPo) |
 | **Servo power** | Two 5 V regulators, one for each side. Each chip is rated for 8 A, but **the board has no current rating yet**. Firmware turns each one on and off. Jumpers can select battery power instead |
-| **Power switch** | Turns off the control circuits and both 5 V regulators |
+| **Power switch** | Turns off the control circuits, the ESP32 and both 5 V regulators |
 | **Receiver** | One S.BUS input |
-| **USB** | USB-C for data, programming and powering the control circuits. **It does not power the servos** |
+| **ESP32** | 4-pin header with a 3.3 V UART and 3.3 V power. It has its own UART, so it can be used at the same time as S.BUS |
+| **USB** | USB-C for data, programming and powering the control circuits and ESP32. **It does not power the servos** |
 | **Motion** | Bosch BMI270 6-axis sensor: 3-axis accelerometer and 3-axis gyroscope |
 | **Monitoring** | Firmware can measure the battery voltage, check each 5 V regulator and detect USB power |
 | **Size** | 54 x 80 mm, 1.6 mm thick, 4 layers, with four M3 mounting holes. The tallest parts on the board, not counting plugs, are the capacitors at up to 10.5 mm |
@@ -34,6 +35,8 @@ straight from the battery instead. The control circuits run from the battery or 
 >   side set to BAT.** See [Servo power jumpers](#19-servo-power-jumpers).
 > - **Check the polarity.** The board has no reverse-polarity protection, and reversed power can damage it.
 > - **Use a suitable external fuse.** The board does not have one.
+> - **Power the ESP32 only from its header, and unplug it there before connecting the ESP32's own USB.** See
+>   [ESP32 header](#21-esp32-header).
 
 ## Board layout
 
@@ -42,7 +45,7 @@ descriptions.
 
 ### Front
 
-![Labelled front of the servo driver board. Top edge, left to right: S.BUS header, USB-C connector, BOOT button and RESET button. Servo headers 1 to 10 run down the left edge and 11 to 20 up the right edge. The MCU is in the upper middle, with the USB and core supply parts above it and the crystal below it. The motion sensor is to the lower left of the MCU, and the 3.3 V buck is below the crystal. Under each servo column are its power jumpers, and below them its 5 V regulator and large inductor. The XT60 is in the middle of the bottom edge, with a large capacitor on each side, the TVS diode on its left and the power switch on its right. There is a mounting hole in each corner.](docs/images/board-front.png)
+![Labelled front of the servo driver board. Top edge, left to right: S.BUS header, USB-C connector, BOOT button and RESET button. The ESP32 header is just below the two buttons. Servo headers 1 to 10 run down the left edge and 11 to 20 up the right edge. The MCU is in the upper middle, with the USB and core supply parts above it and the crystal below it. The motion sensor is to the lower left of the MCU, and the 3.3 V buck is below the crystal. Under each servo column are its power jumpers, and below them its 5 V regulator and large inductor. The XT60 is in the middle of the bottom edge, with a large capacitor on each side, the TVS diode on its left and the power switch on its right. There is a mounting hole in each corner.](docs/images/board-front.png)
 
 ### Back
 
@@ -57,7 +60,7 @@ Some parts use similar 3D models: the MCU's has 88 leads instead of 80, and the 
 | Group | Elements |
 |---|---|
 | **Servo power** | [1. XT60](#1-xt60-power-input), [2. Capacitors](#2-battery-capacitors), [3. TVS diode](#3-tvs-diode), [18. 5 V regulators](#18-5-v-servo-regulators), [19. Jumpers](#19-servo-power-jumpers) |
-| **Inputs and outputs** | [4. Servo outputs](#4-servo-outputs), [5. S.BUS](#5-sbus-receiver-input), [6. USB-C](#6-usb-c-and-esd-protection) |
+| **Inputs and outputs** | [4. Servo outputs](#4-servo-outputs), [5. S.BUS](#5-sbus-receiver-input), [6. USB-C](#6-usb-c-and-esd-protection), [21. ESP32](#21-esp32-header) |
 | **Control power** | [7. Power diodes](#7-power-diodes), [8. 3.3 V buck](#8-33-v-buck-converter), [9. Battery voltage sensing](#9-battery-voltage-sensing), [20. Power switch](#20-power-switch) |
 | **Processor** | [10. MCU](#10-mcu), [11. Core supply](#11-mcu-core-supply), [12. Crystal](#12-crystal) |
 | **Controls, sensor and debugging** | [13. Buttons](#13-boot-and-reset-buttons), [14. Status LED](#14-status-led), [15. Motion sensor](#15-motion-sensor), [16. Debug pads](#16-debug-pads) |
@@ -85,6 +88,7 @@ flowchart LR
     D2 --> VSYS
     VSYS --> BUCK["8: 3.3 V buck<br/>20: power switch"]
     BUCK --> LOGIC["10: MCU<br/>15: Motion sensor"]
+    BUCK --> ESP["21: ESP32 header<br/>3.3 V"]
     LOGIC -.->|"turns on"| REGL
     LOGIC -.->|"turns on"| REGR
 ```
@@ -97,6 +101,8 @@ This table assumes both sides are on their 5 V regulators, as the board is desig
 | **ON** | **USB only** | On | **Off** |
 | **ON** | **XT60 only** | On, with at least 4.4 V at the XT60 | Off until firmware turns on the regulators |
 | **ON** | **USB and XT60** | On, from the higher-voltage source | Off until firmware turns on the regulators. They never run from USB |
+
+**The ESP32 header has power whenever the control circuits do.**
 
 **A side set to BAT always has power while the battery is connected**, whatever the switch or firmware does.
 
@@ -194,8 +200,8 @@ which limits the current into it.
 
 **J2: Molex 217179-0001 USB-C. U1: ST USBLC6-2P6 ESD protection. R1 to R6: supporting resistors**
 
-USB-C provides full-speed USB 2.0 (12 Mbit/s) for data and programming. It also powers the control circuits through diode
-D2. **USB never powers the servos or receiver.**
+USB-C provides full-speed USB 2.0 (12 Mbit/s) for data and programming. It also powers the control circuits, and an ESP32
+on the [ESP32 header](#21-esp32-header), through diode D2. **USB never powers the servos or receiver.**
 
 - **ESD protection:** U1 helps protect the USB data lines and 5 V line from static electricity.
 - **USB-C setup:** 5.1k resistors R1 and R2 identify the board as a USB device. R3 and R4 are 27 ohm resistors in the
@@ -212,16 +218,17 @@ owner still needs to make a final decision.
 **D2 and D3: Nexperia PMEG4010CEJ Schottky diodes, 40 V, 1 A**
 
 D2 comes from USB and D3 comes from the battery. Both feed the buck converter's input (`VSYS`), so the control
-circuits use the source with the higher voltage.
+circuits and ESP32 use the source with the higher voltage.
 
 Each diode also blocks current from flowing back to its source. This keeps USB from powering the servos and keeps the
-servo battery from feeding the computer. **Only power for the control circuits passes through these diodes.**
+servo battery from feeding the computer. **Only power for the control circuits and ESP32 passes through these diodes.**
 
 ### 8. 3.3 V buck converter
 
 **U2: TI LMR33620C. L1: 1.2 uH. C3 to C8, R7 and R8: supporting parts**
 
-The buck converter efficiently reduces `VSYS` to 3.3 V for the MCU and motion sensor. It switches at 2.1 MHz, and its
+The buck converter efficiently reduces `VSYS` to 3.3 V for the MCU, motion sensor and
+[ESP32 header](#21-esp32-header). It is rated for 2 A. It switches at 2.1 MHz, and its
 supporting parts use the values in TI's datasheet. R7 and R8 set the output to about 3.31 V. The
 [power switch](#20-power-switch) turns it on and off.
 
@@ -251,7 +258,7 @@ cannot detect one weak cell.** See [5 V servo regulators](#18-5-v-servo-regulato
 
 **U3: Raspberry Pi RP2354B, QFN-80. C10 to C21: 100 nF decoupling capacitors**
 
-The MCU (microcontroller) runs the firmware. It can read USB, S.BUS and the sensors, and generate the 20 servo signals. Its
+The MCU (microcontroller) runs the firmware. It can read USB, S.BUS, an ESP32 and the sensors, and generate the 20 servo signals. Its
 2 MB of flash is built in, so the board does not need a separate flash chip. The nearby capacitors help keep its supplies
 steady.
 
@@ -270,6 +277,7 @@ steady.
 | Right 5 V regulator power-good | GPIO29 | Input, high means good |
 | Servos CH11 to CH20 | GPIO30 to GPIO39 | PWM slices 7 to 11 |
 | Battery voltage | GPIO40 | ADC0 |
+| ESP32 header TX, RX | GPIO42, GPIO43 | UART1 TX, RX (function F11) |
 
 All other GPIOs are unused and are not connected to headers or pads. The full pin list is in `MCU_PINS` in
 [design.py](design.py).
@@ -388,7 +396,8 @@ battery:
 2. Keep them off until the battery is changed or the board is restarted, and only turn them on again at 7.4 V or more.
    Battery voltage rises again when the load is removed, so without this the servos would turn on and off repeatedly.
 
-**The cutoff does not fully protect the battery.** The control circuits still use power, and so does any side set to **BAT**.
+**The cutoff does not fully protect the battery.** The control circuits and ESP32 still use power, and so does any side set to
+**BAT**.
 Unplug the battery when it is low.
 
 ### 19. Servo power jumpers
@@ -426,7 +435,7 @@ voltage too.
 **SW3: SHOU HAN MSK12C02 slide switch. R49: 100k**
 
 With the board's XT60 edge facing you, slide left for **OFF** and right for **ON**. **Check this with a meter on the first
-board.** OFF turns off the 3.3 V buck, so the MCU has no power. R41 and R47 then keep both 5 V regulators off. The switch works
+board.** OFF turns off the 3.3 V buck, so the MCU has no power. R41 and R47 then keep both 5 V regulators off. The ESP32 header loses power too. The switch works
 on both battery and USB power and carries only about 0.1 mA. In the ON position its contact is open, so vibration cannot
 turn the board off.
 
@@ -434,6 +443,46 @@ turn the board off.
 - **Turning it off removes servo power straight away.** Servos that are holding a load may let go.
 - **It does not fully disconnect the battery.** With both sides on 5 V, the board is estimated to use about 0.25 mA when OFF.
   Unplug the battery for storage.
+
+### 21. ESP32 header
+
+**J24: CJT A1002WV-S-4P, 4 pins, 1.0 mm pitch (JST-SH type). R50 and R51: 1k. C50: 22 uF**
+
+This header connects an ESP32 to **UART1** and gives it 3.3 V power. S.BUS uses UART0, so both can be connected at the
+same time. Firmware must choose which one controls the servos, and what happens if either signal is lost.
+
+The front is marked `<ESP32`, with the arrow pointing at the connector. Hold the board with USB-C at the top: pin 1 is the
+**bottom** pin, farthest from the buttons. TX and RX are named from this board's side, so **each connects to the opposite
+pin on the ESP32**.
+
+| Pin | Function | MCU pin | Connect to the ESP32's |
+|---:|---|---|---|
+| 1 | Ground | - | GND |
+| 2 | 3.3 V power output | - | 3.3 V supply pin (often marked **3V3**) |
+| 3 | TX | GPIO42, through R50 | RX |
+| 4 | RX | GPIO43, through R51 | TX |
+
+> **⚠️ Before connecting an ESP32:**
+>
+> - **Use an ESP32 module or board that can be powered through its 3.3 V pin.** Never connect pin 2 to a 5 V or VIN pin.
+> - **Power it only from this header.** The MCU's RX pin (GPIO43) can be damaged if the ESP32 is powered while this board is off.
+> - **Unplug it from this header before connecting the ESP32's own USB or any other power source.**
+> - **Check every wire in the cable with a meter.** Ready-made cables do not all use the same wire order, and swapping ground
+>   and 3.3 V could destroy the ESP32.
+> - **Do not connect Qwiic or STEMMA QT devices.** They use the same type of connector, with ground and 3.3 V in the same
+>   places, but this header is a UART, not I2C.
+
+- **Signals:** 3.3 V logic, not inverted. The MCU's UART inversion must be off for the ESP32, even when it is on for S.BUS.
+- **Current:** Espressif recommends a 3.3 V supply of at least 500 mA for the ESP32-S3. With about 100 mA for the rest of the board, the total is
+  about 0.6 A from the 2 A buck. These are estimates. **Heat and voltage dips while Wi-Fi is busy have not been tested.**
+- **Running from USB:** the board could then draw about 0.5 A, around the limit of a USB 2.0 port. The ESP32 may restart if the port
+  cannot supply enough.
+- **Cable:** keep it short and use AWG 28 wire. JST rates this type of connector at 0.7 A with its AWG 30 plug, and CJT rates J24
+  at 1 A.
+- **Plug:** CJT only lists its own A1002 plug as compatible. **A JST SHR-04V-S plug still needs to be tested.** JST's
+  BM04B-SRSS-TB header has the same solder pads, so it can be fitted instead.
+- **Power off:** the [power switch](#20-power-switch) turns the ESP32 off. **The low-battery cutoff does not.**
+- **Protection:** R50 and R51 limit the current if a signal is connected wrongly. They do not protect the power pins.
 
 ## Project files
 

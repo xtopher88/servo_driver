@@ -10,7 +10,7 @@ from kicad_builder.schematic import U, mv
 
 SHEETS = {"power": ["input", "usb", "buck", "sense", "flags"],
           "mcu": ["mcu", "vreg", "buttons", "led", "imu", "debug", "mounting", "flags"],
-          "io": ["sbus", "servo_left", "servo_right", "flags"],
+          "io": ["sbus", "esp32", "servo_left", "servo_right", "flags"],
           "servo5": ["reg_l", "reg_r", "links", "power_sw", "sense_iso", "flags"]}
 
 
@@ -248,6 +248,26 @@ def sbus(c):
     header("J_SBUS", "SBUS", "VSERVO_L")(c)
 
 
+def esp32(c):
+    """The ESP32 header, pins facing left: ground and 3.3 V, then each signal through its resistor, RX one row below TX.
+    Its capacitor is beside it."""
+    def port(c):
+        j = c.ic("J_ESP")
+        c.pw("GND", c.w(j.p(1), mv(j.p(1), "L", 1)), "L")
+        v = c.w(j.p(2), mv(j.p(2), "L", 4))
+        c.rail("+3V3", c.w(v, (v[0], j.p(1)[1] - U)))
+        k = mv(j.p(4), "L", 3)
+        down = c.w(j.p(4), k, mv(k, "D", 4))
+        for p, go, out, side in ((j.p(3), 6, "ESP_TX", "U"), (down, 3, "ESP_RX", "D")):
+            sig = "ESP_TX_OUT" if out == "ESP_TX" else "ESP_RX_IN"
+            t = Trunk(c, p, "L").go(go)
+            c.anon(sig, t.node(), side, 1, side)
+            t.ser(sig, out)
+            t.lab(out)
+        c.gnd(c.w(j.p("MP"), mv(j.p("MP"), "D", 1)))
+    c.grid([[port, lambda c: bank(c, "+3V3")]], gx=6)
+
+
 def servos(first):
     """Ten channels, two rows of five in channel order."""
     def draw(c):
@@ -354,4 +374,4 @@ BLOCKS = {"reg_l": regulator("L"), "reg_r": regulator("R"), "links": links, "pow
           "sense_iso": sense_iso,
           "input": input, "usb": usb, "buck": buck, "sense": sense, "flags": flags,
           "mcu": mcu, "vreg": vreg, "buttons": buttons, "led": led, "imu": imu, "debug": debug, "mounting": mounting,
-          "sbus": sbus, "servo_left": servos(1), "servo_right": servos(11)}
+          "sbus": sbus, "esp32": esp32, "servo_left": servos(1), "servo_right": servos(11)}

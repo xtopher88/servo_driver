@@ -11,6 +11,8 @@ Re-envisioned from Riley's bob_servo_control board (RP2354B, 19 servo headers, L
   slice and A/B output.
 - S.BUS (or any UART receiver) on a servo-style G-V-S header, UART0 RX. S.BUS is inverted: the RP2354's per-pin input
   inversion (GPIO_CTRL.INOVER) handles it, so there is no inverter.
+- An ESP32 header (2026-11-30, owner): 4-pin keyed JST-SH type, UART1 and 3.3 V. The ESP32 must run from 3.3 V and take
+  its power only from this header.
 - The logic runs from an LMR33620C buck (3.8 V to 36 V in) instead of the LM3940 LDO. Its input is diode-ORed from the
   servo supply and USB VBUS, so the MCU runs from either. Neither source can feed the other: USB never powers the servos,
   and a servo battery never reaches the PC.
@@ -90,8 +92,8 @@ MCU_PINS = [
     (50, "IOVDD", "+3V3", "", ""),
     (51, "DVDD", "+1V1", "", ""),
     (52, "GPIO41_ADC1", "NC", "", "spare"),
-    (53, "GPIO42_ADC2", "NC", "", "spare"),
-    (54, "GPIO43_ADC3", "NC", "", "spare"),
+    (53, "GPIO42_ADC2", "ESP_TX", "UART1 TX", "to the ESP32's RX (function F11)"),
+    (54, "GPIO43_ADC3", "ESP_RX", "UART1 RX", "from the ESP32's TX (function F11); not 5 V tolerant"),
     (55, "GPIO44_ADC4", "NC", "", "spare"),
     (56, "GPIO45_ADC5", "NC", "", "spare"),
     (57, "GPIO46_ADC6", "NC", "", "spare"),
@@ -123,6 +125,7 @@ MCU_PINS = [
 
 SERVO_SERIES = "330"     # at each servo header: limits current if a signal is shorted to the servo supply
 SBUS_SERIES = "1k"       # at the receiver header, as on rc_usb
+ESP_SERIES = "1k"        # on both ESP32 signals: limits the current if a cable is wired wrongly
 
 # JLC part of every resistor and ceramic capacitor: (footprint key, value) -> (MPN, LCSC). A value that is not here stops
 # the build, so a new one cannot be added without choosing its part. All are JLC basic parts except the 27 and 43.2k.
@@ -141,6 +144,7 @@ JLC = {
     ("C0603", "100nF 50V"): ("YAGEO CC0603KRX7R9BB104", "C14663"),      # X7R
     ("C0603", "220nF 25V"): ("Samsung CL10B224KA8NNNC", "C21120"),      # X7R
     ("C0603", "1uF 50V"): ("Samsung CL10A105KB8NNNC", "C15849"),        # X5R
+    ("C0805", "22uF 25V"): ("Samsung CL21A226MAQNNNE", "C45783"),       # X5R
     ("C1206", "10uF 50V"): ("Samsung CL31A106KBHNNNE", "C13585"),       # X5R; the 25 V X7R part is extended
     ("C1206", "22uF 25V"): ("Samsung CL31A226KAHNNNE", "C12891"),       # X5R
 }
@@ -168,11 +172,12 @@ class Design(BaseDesign):
           "RPA10": "parts:Texas_RPA0010A_VQFN-HR-10_3x3mm", "FXL1040": "Inductor_SMD:L_Changjiang_FXL1040",
           "R2512": "Resistor_SMD:R_2512_6332Metric", "SOT523": "Package_TO_SOT_SMD:SOT-523",
           "MSK12C02": "Button_Switch_SMD:SW_SPDT_Shouhan_MSK12C02",
+          "SH4": "Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical",
           "HOLE_M3": "MountingHole:MountingHole_3.2mm_M3_Pad"}
     HEIGHT = {**BaseDesign.HEIGHT, "USBC": 3.3, "L2016": 1.0, "C0402W": 0.55, "QFN80": 0.9, "XTAL3225": 0.8,
               "B3U": 1.6, "HDR3": 8.6, "SOT666": 0.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "A768MS": 10.5,
               "HSOP8": 1.7, "FNR4020": 2.0, "LGA14": 0.87, "HOLE_M3": 0.0, "RPA10": 1.0, "FXL1040": 4.0, "R2512": 1.0, "SOT523": 0.9,
-              "MSK12C02": 1.5}
+              "MSK12C02": 1.5, "SH4": 4.9}
     NO_BOM = (*BaseDesign.NO_BOM, "TPD1", "HOLE_M3")
 
     def R(self, a, b, value, fp="R0402", **kw):
@@ -363,7 +368,7 @@ def build():
         d.add("H", "Mechanical:MountingHole_Pad", "M3", "HOLE_M3", {1: "GND"}, tag=f"H_{corner}")
 
     # =====================================================================================
-    d.sheet("io", "Receiver and servo outputs")
+    d.sheet("io", "Receiver, ESP32 and servo outputs")
     # =====================================================================================
     d.group("sbus", "S.BUS receiver input",
             "G-V-S, power in the middle as on a servo lead. The receiver runs from VSERVO_L, the left servo rail "
@@ -426,4 +431,23 @@ def build():
           tag="Q_VS", mpn="Diodes DMG1012T-7", lcsc="C20512",
           note="VGS(th) 1 V max. The gate is at least 1.8 V above the source at 8.4 V. Its body diode blocks current from the "
           "divider to the ADC pin when off")
+
+    # =====================================================================================
+    d.sheet("io", "Receiver, ESP32 and servo outputs")
+    # =====================================================================================
+    # Back on the io sheet, but still last: the references above stay as they are.
+    d.group("esp32", "ESP32 header: 3.3 V power and UART1",
+            "For an ESP32 that runs from 3.3 V, powered ONLY from this header. GPIO42 and GPIO43 are not 5 V tolerant, and "
+            "with no IOVDD their limit is 0.5 V (RP2350 DS-4 14.9.1). Sharing +3V3 keeps the ESP32 off whenever the MCU "
+            "is off. Unplug it before using the ESP32's own USB. TX and RX are this board's names. GND and 3.3 V are in the same "
+            "order as on Qwiic, but this is a UART, not I2C. The low-battery cutoff does not turn the ESP32 off.")
+    d.add("J", "Connector_Generic_MountingPin:Conn_01x04_MountingPin", "ESP32", "SH4",
+          {1: "GND", 2: "+3V3", 3: "ESP_TX_OUT", 4: "ESP_RX_IN", "MP": "GND"}, tag="J_ESP",
+          mpn="CJT A1002WV-S-4P", lcsc="C239513",
+          note="JST-SH type, vertical, 1 A per contact (CJT). Its drawing has the same pads, body size and pin 1 end as "
+          "JST's BM04B-SRSS-TB (JLC had 0 on 2026-11-30), which fits too. CJT names only its own A1002 plug: test a JST SHR-04V-S plug")
+    d.C("+3V3", "GND", "22uF 25V", "C0805", tag="C_ESP", note="At the header, for Wi-Fi current bursts. The buck then has 3 x 22 uF. "
+        "TI allows about 10 times the design value, at most 1000 uF (SNVSAW1E)")
+    d.R("ESP_TX", "ESP_TX_OUT", ESP_SERIES, "R0402", tag="R_ESP_TX")
+    d.R("ESP_RX_IN", "ESP_RX", ESP_SERIES, "R0402", tag="R_ESP_RX")
     return d

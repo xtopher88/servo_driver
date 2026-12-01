@@ -633,3 +633,109 @@ def test_board_size_and_hole_pattern(board, placed):
     assert (board.outline["w"], board.outline["h"]) == (54.0, 80.0)          # owner, 2026-11-30
     assert abs(placed["H_NE"]["x"] - placed["H_NW"]["x"] - 47.0) < 0.01
     assert abs(placed["H_NW"]["z"] - placed["H_SW"]["z"] - 73.0) < 0.01
+
+
+# ---- the ESP32 header (2026-11-30) ------------------------------------------------------------------------------
+
+BUCK_IOUT_MAX = 2.0             # LMR33620
+DIODE_IF_MAX = 1.0              # PMEG4010CEJ
+ESP_SUPPLY = 0.5                # ESP32-S3 datasheet: a supply of 500 mA or more. The S3 module's Wi-Fi peak is 355 mA
+BOARD_3V3 = 0.1                 # estimate for the MCU, IMU and LED
+SH_CONTACT_MAX = 0.7            # the lower rating for this header: JST SR plug, AWG 30 (SH and CJT plugs: 1 A)
+
+
+def test_esp32_header_is_uart1_through_series_resistors(design, by_tag, pin_names):
+    j = by_tag["J_ESP"]
+    assert dict(j.pins) == {"1": "GND", "2": "+3V3", "3": "ESP_TX_OUT", "4": "ESP_RX_IN", "MP": "GND"}
+    for net, pad, gpio in (("ESP_TX", "ESP_TX_OUT", "GPIO42"), ("ESP_RX", "ESP_RX_IN", "GPIO43")):   # UART1 TX, RX (F11)
+        assert pin_names[mcu_pin(by_tag, net)].startswith(gpio), net
+        r = by_tag[f"R_{net}"]
+        assert r.lib == "Device:R" and r.value == "1k" and set(r.pins.values()) == {net, pad}
+        assert sorted(p.tag for p in on_net(design, net)) == sorted(["U_MCU", r.tag])
+        assert sorted(p.tag for p in on_net(design, pad)) == sorted(["J_ESP", r.tag])
+    assert gpio_of(pin_names[mcu_pin(by_tag, "SBUS")]) == 1         # S.BUS stays on UART0, so both work at once
+
+
+def test_esp32_and_the_mcu_share_one_supply(by_tag, pin_names):
+    """GPIO43's limit is 0.5 V with no IOVDD. The ESP32 can only drive it while its own supply, the MCU's IOVDD, is on."""
+    iovdd = {by_tag["U_MCU"].pins[n] for n, v in pin_names.items() if v == "IOVDD"}
+    assert iovdd == {by_tag["J_ESP"].pins["2"]} == {"+3V3"}
+
+
+def test_3v3_supply_can_feed_the_esp32(design, by_tag):
+    total = ESP_SUPPLY + BOARD_3V3
+    assert total <= 0.5 * BUCK_IOUT_MAX and ESP_SUPPLY <= SH_CONTACT_MAX
+    for vin in (VBUS_MIN, 6.0):                                  # USB, and an empty 2S battery
+        amps = total * 3.3 / 0.85 / (vin - SCHOTTKY_VF_MAX)      # 85 % efficiency is an estimate
+        assert amps <= 0.6 * DIODE_IF_MAX, (vin, amps)
+    big = [p for p in on_net(design, "+3V3") if p.lib == "Device:C" and p.value.startswith("22uF")]
+    assert sorted(p.tag for p in big) == ["C_BUCK_OUT1", "C_BUCK_OUT2", "C_ESP"]
+    assert 22 * len(big) <= 10 * 44                              # TI SNVSAW1E: at most about 10 times the design value
+
+
+def test_esp32_header_fits_either_maker_and_its_capacitor_is_close(by_tag, placed):
+    j = by_tag["J_ESP"]
+    assert not j.dnp and j.lcsc == "C239513" and j.fp.endswith("JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical")
+    # The pattern shared by JST's SR/SZ sheet and CJT's A1002 sheet: 0.6 x 1.55 at 1 mm, tabs 1.2 x 1.8, 4.2 mm overall, and
+    # 0.7 mm from an end contact's centre to its tab. The header is turned by 90 degrees.
+    pads = placed["J_ESP"]["pads"]
+    pins = {q[0]: q for q in pads if q[0] != "MP"}
+    tabs = [q for q in pads if q[0] == "MP"]
+    assert sorted(pins) == ["1", "2", "3", "4"] and len(tabs) == 2
+    for a, b in zip("123", "234"):
+        assert abs(pins[b][3] - pins[a][3] - 1.0) < 0.01 and abs(pins[b][2] - pins[a][2]) < 0.01      # pin 1 lowest
+    for q in pins.values():
+        assert abs(q[4] - 1.55) < 0.02 and abs(q[5] - 0.6) < 0.02, q
+    for q in tabs:
+        assert abs(q[4] - 1.8) < 0.02 and abs(q[5] - 1.2) < 0.02, q
+        assert abs((pins["1"][2] + 1.55 / 2) - (q[2] - 0.9) - 4.2) < 0.02, q
+        assert abs(min(abs(q[3] - p[3]) for p in pins.values()) - 0.6 - 0.7) < 0.02, q
+    cap = next(q for q in placed["C_ESP"]["pads"] if q[1] == "+3V3")
+    d = ((cap[2] - pins["2"][2]) ** 2 + (cap[3] - pins["2"][3]) ** 2) ** 0.5
+    assert d <= 5.0, f"C_ESP is {d:.2f} mm from pin 2"
+
+
+def test_esp32_supply_copper_and_button_labels(board, pcb, zones, placed):
+    ox, oy = board.outline["kicad_origin"]
+    pin = next(q for q in placed["J_ESP"]["pads"] if q[0] == "2")
+    px, py = ox + pin[2], oy - pin[3]
+    wide = []
+    for b in _blocks(pcb, "segment"):
+        if '(net "+3V3")' in b and '(layer "F.Cu")' in b:
+            x0, y0, x1, y1, w = map(float, re.search(
+                r"\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)\s*\(width ([\d.]+)\)", b).groups())
+            if min(abs(x0 - px) + abs(y0 - py), abs(x1 - px) + abs(y1 - py)) < 0.05:
+                wide.append((w, min(x0, x1), y0))
+    assert wide and max(wide)[0] >= 0.5, wide
+    _, fx, fy = max(wide)
+    feed = [(x, y) for b in _blocks(pcb, "via") if '(net "+3V3")' in b
+            for x, y in [tuple(map(float, re.search(r"\(at ([-\d.]+) ([-\d.]+)\)", b).groups()))]
+            if abs(x - fx) < 0.05 and abs(y - fy) < 1.0]
+    assert len(feed) >= 3 and all(filled(zones, "+3V3", "In2.Cu", x - 0.35, y) for x, y in feed), feed
+    # BOOT, RESET and <ESP32 are printed on the front, once each, beside their own part
+    drawn = {}
+    for b in pcb.split("\n\t(gr_text ")[1:]:
+        b = b.split("\n\t)", 1)[0]
+        if '(layer "F.SilkS")' in b:
+            drawn.setdefault(b.split('"')[1], []).append(tuple(map(float, re.search(r"\(at ([-\d.]+) ([-\d.]+)", b).groups())))
+    for tag, text in (("SW_BOOT", "BOOT"), ("SW_RST", "RESET"), ("J_ESP", "<ESP32")):
+        m = next(t for t in board.placement["texts"] if t["text"] == text)
+        assert len(drawn.get(text, [])) == 1, (text, drawn.get(text))
+        x, y = drawn[text][0]
+        assert abs(x - ox - m["x"]) < 0.7 and abs(oy - y - m["z"]) < 0.7, (text, x, y)
+        x0, z0, x1, z1 = placed[tag]["box"]
+        long = 0.48 * len(text)                                  # half the printed length: 3.67, 4.34 and 5.72 mm
+        half = (0.6, long) if m.get("rot") == 90 else (long, 0.6)
+        gap = [max(lo - c - h, c - h - hi, 0) for lo, hi, c, h in ((x0, x1, m["x"], half[0]), (z0, z1, m["z"], half[1]))]
+        assert max(gap) < 0.5, (text, gap)
+
+
+def test_only_the_5v_regulators_use_the_wider_capacitor_limit(report):
+    """board.yaml allows 2.2 mm because U5 and U6 have a long VIN pad. Every other supply pin still has the old 1.6 mm limit."""
+    from kicad_builder import metrics as M
+    tags = {ref: p["tag"] for ref, p in report["parts"].items()}
+    found = M.decoupling(report)
+    assert {"U_MCU", "U_IMU"} <= {tags[ref] for _, ref, *_ in found}
+    far = [(round(d, 2), ref, pad, net) for d, ref, pad, net, _ in found
+           if d > 1.6 and (tags[ref], net) not in {("U_REG_L", "VBAT"), ("U_REG_R", "VBAT")}]
+    assert not far, far

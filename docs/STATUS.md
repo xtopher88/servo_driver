@@ -27,6 +27,7 @@ checks fail if the order files are older than the board.
 | Servo power | XT60PW-M (male) at the bottom edge, 2 x 1000 uF 16 V polymer (Panasonic 16SVF1000MX, 10.5 mm tall), SMBJ9.0A TVS on the top beside the connector. These are on VBAT, for up to 8.4 V (2S LiPo). Servo current never passes a diode. Each column has an 8 A TPS56837 5 V regulator (U5 left, U6 right) and links that choose its supply: see "The 5 V regulators" |
 | Power switch | SW3 grounds the LMR33620's EN. The MCU then has no power, and pull-downs keep U5 and U6 off |
 | Receiver | S.BUS (or any UART receiver) on a G-V-S header, UART0 RX = GPIO1 through 1k. Inversion in the RP2354's GPIO input (INOVER), so no inverter. GPIO0 (UART0 TX) is free for telemetry. The receiver runs from VSERVO_L, the left servo supply: normally 5 V, or the battery (up to 8.4 V) if the left side is linked to it. It is off when that supply is off (the owner accepted this on 2026-11-30) |
+| ESP32 | J24, a 4-pin JST-SH type header: GND, 3.3 V, TX and RX. UART1 on GPIO42 and GPIO43, each through 1k, so it works at the same time as S.BUS. See "The ESP32 header" |
 | USB | The rc_usb port: Molex 217179-0001 USB-C, USBLC6-2P6 ESD array, 5.1k CC, 27 ohm series. VBUS sense on GPIO2 |
 | Logic supply | LMR33620C buck (2.1 MHz, TI Table 9-2 values, Changjiang FNR4020S1R2NT 1.2 uH) to 3.3 V, from VSYS: the battery (VBAT) and USB VBUS diode-ORed through two PMEG4010CEJ. USB never powers the servos, and the servo battery never reaches the PC |
 | Other | Bosch BMI270 accelerometer and gyroscope on SPI0 (replaces the old board's LIS3DH), battery sense on ADC0 (47k/10k, through Q1), four M3 holes, 47 x 73 mm apart |
@@ -53,10 +54,10 @@ These are defaults I chose. Each one is easy to change in `design.py` or `board.
 
 ## JLCPCB parts
 
-Every part has an MPN and an LCSC number, checked live on 2026-11-30 (`build/jlc_sourcing.md`). No line needs a footprint
-change. JLC fits 122 parts (41 lines in the order file, where the two buttons share one). **23 different parts are
-extended,** and each adds a loading fee. Nine of them are new: U5/U6, L3/L4, D5/D6, the links, SW3, Q1, 73.2k, 30.1k and
-150 pF. Every other resistor and ceramic capacitor is basic, except the 27 ohm and 43.2k.
+Every part has an MPN and an LCSC number, checked live on 2026-12-01 (`build/jlc_sourcing.md`). No line needs a footprint
+change, but JLC's tool cannot judge some of the footprints, including J24's: see "The ESP32 header". JLC fits 126 parts (43 lines
+in the order file, where the two buttons share one). **24 different parts are extended,** and each adds a loading fee. Nine
+came with the 5 V regulators: U5/U6, L3/L4, D5/D6, the links, SW3, Q1, 73.2k, 30.1k and 150 pF. The ESP32 header adds J24. Every other resistor and ceramic capacitor is basic, except the 27 ohm and 43.2k.
 
 **JP2, JP4 and JP5 are DNP on purpose:** they are the alternatives to JP1 and JP3, and share their pads. **Never have JLC fit
 them as well.** **The XT60 and all 21 headers are DNP too,** soldered by hand as on rc_usb. They keep their LCSC numbers, so they can be bought with
@@ -71,16 +72,18 @@ the order. To have JLC fit the XT60 and headers, remove their `dnp=True` in `des
 | D4, R15 | Green 0805 KT-0805G (C2297) and 330 ohm | As on rc_usb. The green LED was dim at 1k. D4's ground via moved clear of the larger pad |
 | U4 | Bosch BMI270 (C2836813) | Replaces the LIS3DH. JLC had 16,598, against 961 of the LIS3DH. $2.39 each for one, against $1.86. See "The BMI270" |
 | Y1, L2 | Unchanged: Abracon ABM8-272-T3 and AOTA-B201610S3R3-101-T | Raspberry Pi's reference parts. rc_usb replaced both because JLC did not have them, but it does now. L2 is polarity-marked, as the RP2350 datasheet asks |
-| U2 | Unchanged: TI LMR33620CDDAR (C2070921) | **JLC had 64 on 2026-11-29 and 214 on 2026-11-30, the lowest stock of any part. Check this one first.** Do not swap in an A or B version: they switch at 400 kHz and 1.4 MHz and need different parts around them |
+| U2 | Unchanged: TI LMR33620CDDAR (C2070921) | **JLC had 64 on 2026-11-29 and 214 on 2026-11-30 and 2026-12-01, the lowest stock of any part. Check this one first.** Do not swap in an A or B version: they switch at 400 kHz and 1.4 MHz and need different parts around them |
 
 **Check in JLC's placement preview before paying.** `export.jlc_corrections` has only the two corrections confirmed in
 rc_usb's preview, for U1 and J2, and one for U4. **U4's 180 degrees comes from nerf_board,** which compared the same part and
-footprint with JLC's. It has never been in a preview, and nerf_board's part is on the back. EasyEDA refused automated requests (HTTP 403), so **U2, Y1, L1, L2, D1, C1 and C2, and all the parts added on 2026-11-30 (U5, U6, L3, L4, D5, D6, Q1, SW3, JP1 and JP3), have not been
+footprint with JLC's. It has never been in a preview, and nerf_board's part is on the back. EasyEDA refused automated requests (HTTP 403), so **U2, Y1, L1, L2, D1, C1 and C2, and all the parts added since 2026-11-30 (U5, U6, L3, L4, D5, D6, Q1, SW3, JP1, JP3 and J24), have not been
 compared with JLC's footprints, and have never been in a preview.** Check these most carefully:
 - **C1 and C2:** + at the end marked + on the board. **Backwards, they can fail violently.**
 - **D1:** cathode band toward VBAT. Backwards, it shorts the battery.
 - **D5 and D6:** cathode band toward the top of the board (+5V_L and +5V_R). Backwards, each shorts its regulator's output.
 - **U5 and U6:** pin 1. They are turned 180 degrees from each other. **Q1 and SW3:** rotation.
+- **J24:** rotation and pin 1, which is the bottom pin with USB-C at the top. **Turned round, the cable's ground and 3.3 V wires
+  would no longer match.**
 - **L2:** the polarity mark. **U2, U4 and U1:** pin 1.
 
 ## The 2026-11-29 update
@@ -263,7 +266,7 @@ The busiest via in any of these cases carries 1.6 A.
 - **Before turning a regulator off, set its servo signals low.** Otherwise they feed unpowered servos through the 330 ohm resistors.
 - **Low-battery cutoff (untested starting points):** off below 6.6 V for 1 s or below 6.0 V for 100 ms. Stay off until a battery change or restart, then
   turn on only at 7.4 V or more. Calibrate the reading: R9 and R10 alone can make it wrong by about 0.1 V at 6.6 V. It cannot see one weak cell.
-- The cutoff does not turn off the logic or a side on BAT.
+- The cutoff does not turn off the logic, the ESP32 or a side on BAT.
 - Never turn the regulators on without a battery. On USB alone, power-good can still read high.
 
 ### Not tested
@@ -272,27 +275,102 @@ U5 and U6 heat at real loads. TI's curves show about 97 % efficiency at 5 A and 
 of heat for each regulator. Also not tested: stalled servos and restarts, starting many servos at once, 5 V rise when servos brake, noise on the
 gyroscope and S.BUS, control loop stability, the switch direction, and the off current.
 
+## The ESP32 header
+
+On 2026-11-30 the owner asked for a UART connection to a controller. The first idea was a TX pin beside the S.BUS signal. The
+owner then chose a separate header instead. It was routed on a copy, and the owner approved making it the real board on 2026-12-01.
+
+**The owner chose:** a separate 4-pin JST-SH header with ground, TX, RX and 3.3 V, and no TX at the S.BUS header. Only ESP32s that can
+be powered from 3.3 V will be used, and never with the ESP32's USB and battery power at the same time. **Claude chose** the exact connector, its
+position and pin order, the MCU pins, R50, R51 and C50, the moved RESET track, and the labels.
+
+### Circuit
+
+| J24 pin | Net | Goes to |
+|---:|---|---|
+| 1 and the solder tabs | GND | |
+| 2 | +3V3 | C50 (22 uF 25 V 0805, basic), beside the header |
+| 3 | ESP_TX_OUT | R50 (1k), then ESP_TX, GPIO42 (pin 53) |
+| 4 | ESP_RX_IN | R51 (1k), then ESP_RX, GPIO43 (pin 54) |
+
+- **Pins:** UART1, function F11. S.BUS stays on GPIO1 (UART0 RX), so both work in hardware at once without a PIO receiver.
+  GPIO0 is still free, and no existing signal moved.
+- **Why the ESP32 must be powered only from J24:** GPIO40 to GPIO47 are not 5 V tolerant. Their limit is IOVDD + 0.5 V, so 0.5 V when the board is off
+  (RP2350 DS-4 14.9.1). Sharing +3V3 keeps the ESP32 off whenever the MCU is off. A separately powered ESP32 could drive
+  GPIO43 above that limit, and R51 only limits the current. **Unplug J24 before using the ESP32's USB,** which could also
+  feed this board's +3V3.
+- **3.3 V budget (estimate):** Espressif recommends a supply of at least 500 mA for the ESP32-S3. The module's Wi-Fi peak is 355 mA. With 100 mA for the rest
+  of the board, that is 0.6 A of the buck's 2 A. D2 and D3 (1 A) carry about 0.5 A from USB and 0.4 A from a 6 V
+  battery. Wi-Fi peaks could reach a USB 2.0 port's 500 mA limit.
+- **Output capacitance:** the buck now has 3 x 22 uF. TI allows about 10 times the design value (2 x 22 uF here), at most 1000 uF
+  (SNVSAW1E).
+- **Power switch:** SW3 turns the ESP32 off. The low-battery cutoff does not.
+
+### Connector
+
+- **J24 is CJT's A1002WV-S-4P (C239513),** fitted by JLC. JLC had 59,655, but only 0 of JST's BM04B-SRSS-TB (C160390) and 3 of the -TBT version (C495539).
+- **Either part can be soldered on.** CJT's recommended pads, body size (6.0 x 2.9 x 4.25 mm) and pin 1 end match JST's part and
+  KiCad's JST footprint. JST's SR/SZ sheet does not mark pin 1 on the surface-mount version, so the pin 1 match is CJT's drawing
+  against KiCad's footprint.
+- **CJT names only its own A1002 plug. A JST SHR-04V-S plug must be tested.**
+- **Current:** JST's SR/SZ sheet, which covers this header, gives 0.7 A with its AWG 30 insulation-displacement plug. CJT gives 1 A. Listings give 1 A for
+  the JST header too, but JST's own SH datasheet has not been read.
+- Ground and 3.3 V are in the same order as on Qwiic, but this is a UART, not I2C. **Ready-made cables vary: check the wire order.**
+
+### Layout
+
+`tools/update_esp32.py` made the change **in place** on the hand-routed board committed at 93ad8fc, and `route_small.py` routed the
+four signal nets. **Do not run it again:** it is kept as a record, and stops if the parts are already there.
+
+- **1,181 of the 1,182 tracks and vias are unchanged.** The other is a RESET (RUN) track, which moved 0.92 mm to the right with the same
+  ends, to make room for J24 and the BOOT label.
+- No existing part moved. The only existing pads with new nets are U3's 53 and 54. All 25 zones have the same outlines and
+  settings. Their fills changed slightly round the new copper.
+- **Power:** three vias connect the In2 +3V3 island to a 0.6 mm track to pin 2, with a 0.5 mm branch to C50. There are four new ground vias.
+- **Signals:** 37.6 mm of track and 8 vias for the four nets.
+- **Labels:** BOOT, RESET and `<ESP32` are now fixed board text. The "20" label moved to the board edge, in line with the others
+  on that side. C27, R1, R9, R34, R35 and R36 are no longer printed, and C50, R50 and R51 are not printed either.
+
+### Firmware
+
+- Use UART1 on GPIO42 and GPIO43 with function F11. Keep inversion off for the ESP32 and on for S.BUS. Turn on RX's internal
+  pull-up, so it does not float when no ESP32 is connected.
+- Choose which input controls the servos, and a safe response if S.BUS, the ESP32 or both are lost.
+- TX is not driven high until firmware starts the UART, so the ESP32 must ignore any bad data before that.
+
+### Not tested
+
+U2's temperature and 3.3 V dips during Wi-Fi bursts, running from a USB port with Wi-Fi on, the fit of a JST plug, whether BOOT and RESET can be
+reached with the cable plugged in, and the ESP32's effect on the motion sensor and S.BUS.
+
 ## State
 
-Checked on 2026-11-30, with the two-regulator board installed:
+Checked on 2026-12-01, with the ESP32 header installed:
 - **ERC:** 0 findings. **DRC:** 0 open connections, 0 parity issues, and no clearance errors or shorts. The 138 findings are all expected:
   overlapping courtyards (23) and outlines (110) on the headers and the links' shared pads, and 5 silkscreen lines at the board edge on the
   XT60 and USB-C.
-- **Checks: 77 passed, 3 skipped and 6 failed.** All the circuit, safety and routed-copper checks pass. The six failures are placement limits. **The
-  limits are the owner's decision, so they have not been changed.** The first three estimate how hard a board is to route, and this
-  one is fully routed:
+- **Checks: 89 passed, 3 skipped and none failed.** The owner agreed on 2026-12-01 to raise the placement limits that failed, to match this
+  board. The old limits were set for the first 60 mm board. The airwire and crossing rows estimate how hard a board is to route,
+  and this one is fully routed:
 
-  | Check | Now | Limit | 60 mm board |
-  |---|---:|---:|---:|
-  | Airwire length | 754 mm | 530 | 525 |
-  | Airwire crossings | 68 | 40 | 42 |
-  | MCU escape crossings | 30 | 16 | 19 |
-  | Labels with no room | 58 | 34 | passed |
-  | Supply pin to its capacitor | 2.16 mm | 1.6 | 1.34 |
-  | Parts over 7 mm from the part they serve | 6 | 0 | 0 |
+  | Check | Now | Limit | Old limit | 93ad8fc |
+  |---|---:|---:|---:|---:|
+  | Airwire length | 785 mm | 790 | 530 | 754 |
+  | Airwire crossings | 71 | 71 | 40 | 68 |
+  | MCU escape crossings | 31 | 31 | 16 | 30 |
+  | MCU pins facing away from their target | 2 | 2 | 1 | 2 |
+  | Labels with no room | 67 | 67 | 34 | 58 |
+  | Supply pin to its capacitor | 2.16 mm | 2.2 | 1.6 | 2.16 |
+  | Parts over 7 mm from the part they serve | 6 | 6 | 0 | 6 |
 
-  2.16 mm is measured to the middle of U5's and U6's long VIN pad; the gap is about 0.6 mm. The last row is R42 and R48 (power-good
-  pull-ups, about 18 mm away, where +3V3 already was), and C34, C44, C47 and L4 (7.1 to 7.6 mm).
+  - **Six checks failed, but seven limits changed.** The escape crossings and the pins facing away are in the same check, so the
+    first failure hid the second. The two pins are RUN, which was already allowed, and SWCLK, which goes to its pad on the back. The
+    ESP32 header did not add either of them.
+  - 2.16 mm is measured to the middle of U5's and U6's long VIN pad; the gap is about 0.6 mm. **Only those two pins may use the new limit.** A new
+    check keeps every other supply pin at 1.6 mm (the worst is 1.34).
+  - The six distant parts are R42 and R48 (power-good pull-ups, about 18 mm away, where +3V3 already was), and C34, C44, C47 and L4
+    (7.1 to 7.6 mm).
+- The five ESP32 checks caught all nine faults put in on purpose, and the new capacitor check caught a U3 capacitor moved 0.9 mm away.
 - An early version of the new safety checks caught all five faults put in on purpose: a link pad moved off the shared pad, the DNP links marked as
   fitted, a weaker EN pull-down, a 5 V TVS moved to the servo rail, and Q1 reversed. The routed-copper checks added later have not been tested this way.
 - `pcb/servo_driver.kicad_pro` is unchanged. **KiCad's scripts can replace it with default settings when they save a board:** after using one,
@@ -301,13 +379,14 @@ Checked on 2026-11-30, with the two-regulator board installed:
 
 ## Before ordering
 
-1. Review the routed board, especially the 5 V regulators, and decide about the six failing limits.
+1. Review the routed board, especially the 5 V regulators.
 2. Check L3 and L4's saturation rating, and choose the board's current rating.
 3. Check the DNP choice and the part changes above.
-4. Check the stock, starting with U2. Then check **every part** in JLC's placement preview, especially D5, D6, U5 and U6.
+4. Check the stock, starting with U2. Then check **every part** in JLC's placement preview, especially D5, D6, U5, U6 and J24.
 5. Set `checks.release: true`. **It will fail** until two shared footprints have been compared with drawings:
    `abracon_aota-b201610s3r3-101-t` (L2) and `generic_capc1005x50_wide` (C25, C26).
 6. Decide whether to accept the USB-C on a 1.6 mm board (decision 1).
+7. Test the ESP32 cable's plug in a CJT A1002WV-S-4P, and check its wire order.
 
 ## Not done
 
@@ -320,4 +399,4 @@ Checked on 2026-11-30, with the two-regulator board installed:
 - RP2350 pin functions are checked against the parsed datasheet table (`mcu.py`). Read them against the datasheet before
   treating them as final.
 - Test on the first boards: crystal start-up, 1.1 V ripple under a CPU load step, the temperature of the servo copper, and everything
-  under "Not tested" in "The 5 V regulators".
+  under "Not tested" in "The 5 V regulators" and "The ESP32 header".

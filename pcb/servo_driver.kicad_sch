@@ -135,7 +135,7 @@
 			(color 0 0 0 0.0000)
 		)
 		(uuid "8ab84198-b24b-56e9-a2d8-7aa2733f04a2")
-		(property "Sheetname" "Receiver and servo outputs"
+		(property "Sheetname" "Receiver, ESP32 and servo outputs"
 			(at 200 44.3 0)
 			(effects
 				(font
