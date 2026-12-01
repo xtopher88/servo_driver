@@ -80,11 +80,92 @@ def buck(L):
     f = {"GND": "W", "+3V3": "E"}
     c1 = L.put("C_BUCK_OUT1", face=f, left_of=ind, above=cin)
     L.put("C_BUCK_OUT2", face=f, left_of=c1, z=L.placed[c1][1])
-    d = L.put("D_SERVO", face={"VSERVO": "W", "VSYS": "E"}, left_of=cin, pad="VSYS", z=L.pad(cin, net="VSYS")[1])
+    d = L.put("D_SERVO", face={"VBAT": "W", "VSYS": "E"}, left_of=cin, pad="VSYS", z=L.pad(cin, net="VSYS")[1])
     L.host(d, cin, "VSYS")
+    # EN pull-up beside pin 3, under CHF, its EN pad level with the pin.
+    r = L.put("R_EN", face={"BUCK_EN": "N", "VSYS": "S"}, left_of=u, below=chf)
+    if r:
+        L.host(r, u, "BUCK_EN")
+
+
+def servo_regulator(s):
+    """TI SLVSGM3B Figure 7-18. The input capacitors stand on the board-centre side of the IC, where the VIN and PGND
+    pads come out; the inductor is on the outer side with its SW pad level with pin 6 and its 5 V pad at the top; the
+    output capacitors are outside it. The IC is not symmetrical, so the right one is the left one turned by 180
+    degrees: VIN is at the bottom on the left and at the top on the right."""
+    def place(L):
+        from kicad_builder.block_layout import BL
+        n = lambda name: f"{name}_{s}"                                                    # noqa: E731
+        left = s == "L"
+        at = BL[n("reg")]
+        outer, vin, gnd = ("W", "S", "N") if left else ("E", "N", "S")
+        inward = (lambda k: {"right_of": k}) if left else (lambda k: {"left_of": k})
+        outward = (lambda k: {"left_of": k}) if left else (lambda k: {"right_of": k})
+        analog = (lambda k: {"above": k}) if left else (lambda k: {"below": k})
+
+        u = L.ref(n("U_REG"))
+        L.put(u, x=at["x"], z=at["z"], face={"8": vin, "6": outer})
+        zc = at["z"]
+        hf = L.put(n("C_REG_HF"), face={"VBAT": vin, "GND": gnd}, z=zc, **inward(u))
+        c1 = L.put(n("C_REG_IN1"), face={"VBAT": vin, "GND": gnd}, z=zc, **inward(hf))
+        L.put(n("C_REG_IN2"), face={"VBAT": vin, "GND": gnd}, z=zc, **inward(c1))
+
+        ind = L.put(n("L_REG"), face={n("REG_SW"): "S", n("+5V"): "N"}, z=at["l_z"], gap=at["l_gap"], **outward(u))
+        edge = ind
+        z = at["out_z"]
+        for k in range(1, 5):
+            c = L.put(n(f"C_REG_OUT{k}"), face={n("+5V"): "E" if left else "W", "GND": outer}, z=z, **outward(edge))
+            if c:
+                L.host(c, ind, n("+5V"))
+                z -= BL["out_pitch_mm"]
+        # The TVS under the capacitors, its cathode toward them: the capacitors go beside the inductor's 5 V pad.
+        d = L.put(n("D_REG"), face={n("+5V"): "N", "GND": "S"}, below=n("C_REG_OUT4"), **outward(edge))
+        if d:
+            L.host(d, n("C_REG_OUT4"), n("+5V"))
+
+        # BOOT capacitor beside pins 6 and 7, on the IC's VIN side.
+        side = {"below": u} if left else {"above": u}
+        b = L.put(n("C_REG_BOOT"), face={n("REG_SW"): outer, n("REG_BOOT"): "E" if left else "W"},
+                  **inward(ind), **side)
+        if b:
+            L.host(b, u, n("REG_BOOT"))
+
+        # Analogue parts stand in a row behind pins 10, 1, 2, 5, their IC-side pads nearest the pins.
+        toward = "S" if left else "N"
+        away = "N" if left else "S"
+        p = {k: L.pad(u, k)[0] for k in ("1", "2", "5", "10")}
+        sgn = 1 if left else -1
+        pitch = BL["r_pitch_mm"]
+        x0 = (p["1"] + p["2"]) / 2
+        row = [(n("R_REG_MODE"), n("REG_MODE"), "GND", 1.5), (n("R_REG_PD"), n("REG_EN"), "GND", 0.5),
+               (n("R_REG_FBB"), n("REG_FB"), "GND", -0.5), (n("C_REG_SS"), n("REG_SS"), "GND", -1.5)]
+        for tag, net, far, k in row:
+            r = L.put(tag, face={net: toward, far: away}, x=x0 + sgn * k * pitch, gap=BL["r_gap_mm"], **analog(u))
+            if r:
+                L.host(r, u, net)
+        second = L.ref(n("R_REG_FBB"))
+        row = [(n("R_REG_EN"), n("REG_EN"), n("SERVO_EN"), 0.5), (n("R_REG_FBT"), n("REG_FB"), n("+5V"), -0.5),
+               (n("C_REG_FF"), n("REG_FB"), n("+5V"), -1.5)]
+        for tag, net, far, k in row:
+            r = L.put(tag, face={net: toward, far: away}, x=x0 + sgn * k * pitch, gap=BL["r_row_gap_mm"],
+                      **analog(second))
+            if r:
+                L.host(r, u, net)
+
+        # Power-good pull-ups where +3V3 already is: under C29 on the left, beside R7 on the right.
+        pg = n("SERVO_PG")
+        if left:
+            x, _ = L.pad("C_IMU_VDD", net="+3V3")
+            L.put(n("R_REG_PG"), face={"+3V3": "W", pg: "E"}, pad="+3V3", x=x, below="C_IMU_VDD", gap=1.0)
+        else:
+            _, z = L.pad("R_FBT", net="+3V3")
+            L.put(n("R_REG_PG"), face={"+3V3": "N", pg: "S"}, pad="+3V3", z=z, right_of="R_FBT")
+    place.groups = {f"reg_{s.lower()}"}
+    place.__name__ = f"servo_regulator_{s}"
+    return place
 
 
 mcu_decoupling.groups = {"mcu"}
 crystal.groups = {"mcu"}
-buck.groups = {"buck"}
-BLOCKS = [mcu_decoupling, crystal, buck]
+buck.groups = {"buck", "power_sw"}
+BLOCKS = [mcu_decoupling, crystal, buck, servo_regulator("L"), servo_regulator("R")]

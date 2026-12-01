@@ -2,6 +2,9 @@
 
 Re-envisioned from Riley's bob_servo_control board (RP2354B, 19 servo headers, LIS3DH, LM3940 LDO). Changes:
 - The LIS3DH accelerometer is now a Bosch BMI270 accelerometer and gyroscope, as on nerf_board (owner, 2026-11-29).
+- Two 8 A 5 V regulators, one for each servo column, and a power switch (owner, 2026-11-30). Links choose each column's
+  supply. A column's links share one pad, so only one fits. VBAT is the XT60's supply, +5V_L and +5V_R are
+  the regulators' outputs, and VSERVO_L and VSERVO_R are what the two columns get.
 - Servo power enters on an XT60 instead of two solder holes, with a TVS and bulk capacitance at the input and at each
   servo column.
 - Twenty servo outputs in two columns of ten, one down each long edge. Every output is a hardware PWM channel on its own
@@ -21,7 +24,7 @@ Support parts follow the part they serve, because the order here is a placement 
 """
 from kicad_builder.design import Design as BaseDesign
 
-POWER_FLAG_NETS = ["GND", "VSERVO", "VBUS", "VSYS", "+3V3", "+1V1", "VREG_AVDD"]   # +3V3 comes through the buck inductor
+POWER_FLAG_NETS = ["GND", "VBAT", "VBUS", "VSYS", "+3V3", "+1V1", "VREG_AVDD", "+5V_L", "+5V_R", "VSERVO_L", "VSERVO_R"]   # +3V3 comes through the buck inductor
 
 # Servo supply this rev is designed for (2S LiPo / HV servos). It sets the TVS, the bulk capacitor ratings and the sense
 # divider; checks/test_servo_driver.py holds the same numbers.
@@ -51,7 +54,7 @@ MCU_PINS = [
     (14, "GPIO15", "NC", "", "spare"),
     (15, "IOVDD", "+3V3", "", ""),
     (16, "GPIO16", "NC", "", "spare"),
-    (17, "GPIO17", "NC", "", "spare"),
+    (17, "GPIO17", "SERVO_EN_L", "GPIO out", "high turns the left 5 V regulator on"),
     (18, "GPIO18", "NC", "", "spare"),
     (19, "GPIO19", "NC", "", "spare"),
     (20, "GPIO20", "IMU_MISO", "SPI0 RX", "BMI270 SDO"),
@@ -62,7 +65,7 @@ MCU_PINS = [
     (25, "GPIO24", "IMU_INT1", "GPIO in", "BMI270 INT1"),
     (26, "GPIO25", "IMU_INT2", "GPIO in", "BMI270 INT2"),
     (27, "GPIO26", "NC", "", "spare"),
-    (28, "GPIO27", "NC", "", "spare"),
+    (28, "GPIO27", "SERVO_PG_L", "GPIO in", "left 5 V power-good"),
     (29, "IOVDD", "+3V3", "", ""),
     (30, "XIN", "XIN", "", ""),
     (31, "XOUT", "XOUT", "", ""),
@@ -70,8 +73,8 @@ MCU_PINS = [
     (33, "SWCLK", "SWCLK", "", ""),
     (34, "SWDIO", "SWDIO", "", ""),
     (35, "RUN", "RUN", "", ""),
-    (36, "GPIO28", "NC", "", "spare"),
-    (37, "GPIO29", "NC", "", "spare"),
+    (36, "GPIO28", "SERVO_EN_R", "GPIO out", "high turns the right 5 V regulator on"),
+    (37, "GPIO29", "SERVO_PG_R", "GPIO in", "right 5 V power-good"),
     (38, "GPIO30", "SERVO11", "PWM7 A", "servo CH11, right column"),
     (39, "GPIO31", "SERVO12", "PWM7 B", "servo CH12, right column"),
     (40, "GPIO32", "SERVO13", "PWM8 A", "servo CH13, right column"),
@@ -83,7 +86,7 @@ MCU_PINS = [
     (46, "GPIO37", "SERVO18", "PWM10 B", "servo CH18, right column"),
     (47, "GPIO38", "SERVO19", "PWM11 A", "servo CH19, right column"),
     (48, "GPIO39", "SERVO20", "PWM11 B", "servo CH20, right column"),
-    (49, "GPIO40_ADC0", "VSERVO_SENSE", "ADC0", "servo supply through 47k / 10k: 1.48 V at 8.4 V"),
+    (49, "GPIO40_ADC0", "VBAT_SENSE", "ADC0", "battery through 47k / 10k and Q1: 1.47 V at 8.4 V"),
     (50, "IOVDD", "+3V3", "", ""),
     (51, "DVDD", "+1V1", "", ""),
     (52, "GPIO41_ADC1", "NC", "", "spare"),
@@ -128,7 +131,9 @@ JLC = {
     ("R0402", "330"): ("UNI-ROYAL 0402WGF3300TCE", "C25104"), ("R0402", "1k"): ("UNI-ROYAL 0402WGF1001TCE", "C11702"),
     ("R0402", "5.1k"): ("UNI-ROYAL 0402WGF5101TCE", "C25905"), ("R0402", "10k"): ("UNI-ROYAL 0402WGF1002TCE", "C25744"),
     ("R0402", "15k"): ("UNI-ROYAL 0402WGF1502TCE", "C25756"), ("R0402", "43.2k"): ("UNI-ROYAL 0402WGF4322TCE", "C25894"),
+    ("R0402", "30.1k"): ("UNI-ROYAL 0402WGF3012TCE", "C29402"), ("R0402", "73.2k"): ("UNI-ROYAL 0402WGF7322TCE", "C26986"),
     ("R0402", "47k"): ("UNI-ROYAL 0402WGF4702TCE", "C25792"), ("R0402", "100k"): ("UNI-ROYAL 0402WGF1003TCE", "C25741"),
+    ("C0402", "150pF"): ("Murata GRM1555C1H151JA01D", "C76951"),        # C0G 50 V
     ("C0402", "15pF"): ("FH 0402CG150J500NT", "C1548"),                 # C0G 50 V
     ("C0402", "100nF"): ("Samsung CL05B104KO5NNNC", "C1525"),           # X7R 16 V
     ("C0402", "4.7uF"): ("Samsung CL05A475MP5NRNC", "C23733"),          # X5R 10 V, on 3.3 V and 1.1 V only
@@ -160,10 +165,14 @@ class Design(BaseDesign):
           "HSOP8": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm_ThermalVias",
           "FNR4020": "Inductor_SMD:L_Changjiang_FNR4020S",
           "LGA14": "parts:Bosch_BMI270_LGA-14_3x2.5mm_P0.5mm",
+          "RPA10": "parts:Texas_RPA0010A_VQFN-HR-10_3x3mm", "FXL1040": "Inductor_SMD:L_Changjiang_FXL1040",
+          "R2512": "Resistor_SMD:R_2512_6332Metric", "SOT523": "Package_TO_SOT_SMD:SOT-523",
+          "MSK12C02": "Button_Switch_SMD:SW_SPDT_Shouhan_MSK12C02",
           "HOLE_M3": "MountingHole:MountingHole_3.2mm_M3_Pad"}
     HEIGHT = {**BaseDesign.HEIGHT, "USBC": 3.3, "L2016": 1.0, "C0402W": 0.55, "QFN80": 0.9, "XTAL3225": 0.8,
               "B3U": 1.6, "HDR3": 8.6, "SOT666": 0.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "A768MS": 10.5,
-              "HSOP8": 1.7, "FNR4020": 2.0, "LGA14": 0.87, "HOLE_M3": 0.0}
+              "HSOP8": 1.7, "FNR4020": 2.0, "LGA14": 0.87, "HOLE_M3": 0.0, "RPA10": 1.0, "FXL1040": 4.0, "R2512": 1.0, "SOT523": 0.9,
+              "MSK12C02": 1.5}
     NO_BOM = (*BaseDesign.NO_BOM, "TPD1", "HOLE_M3")
 
     def R(self, a, b, value, fp="R0402", **kw):
@@ -175,6 +184,43 @@ class Design(BaseDesign):
         return super().C(a, b, value, fp, mpn=mpn, lcsc=lcsc, **kw)
 
 
+# 5 V servo regulators. TI SLVSGM3B Table 7-2, 500 kHz / 5 V: L 3.3 uH, COUT 2 x 22 uF typical and 10 x 22 uF at most, so
+# the 1000 uF capacitors stay on the battery side. RMODE 30.1k: 500 kHz with the higher current limit (Table 6-1).
+def servo_regulator(d, s, side):
+    n = lambda name: f"{name}_{s}"                                                        # noqa: E731
+    d.group(f"reg_{s.lower()}", f"5 V servo regulator, {side} side: TPS56837, 8 A",
+            "TI SLVSGM3B Figure 7-1 and Table 7-2, 500 kHz, 5 V. Supports up to 98 % duty, for a nearly empty 2S battery. "
+            "A floating EN turns it ON, so 5.1k holds it off until the MCU drives it high. Power-good also reads "
+            "high with no battery (Table 6-2), so firmware must check the battery voltage too. Never join the two outputs.")
+    d.add("U", "parts:TPS56837RPA", "TPS56837RPAR", "RPA10",
+          {1: n("REG_EN"), 2: n("REG_FB"), 3: "GND", 4: n("SERVO_PG"), 5: n("REG_SS"), 6: n("REG_SW"),
+           7: n("REG_BOOT"), 8: "VBAT", 9: "GND", 10: n("REG_MODE")},
+          tag=n("U_REG"), mpn="TI TPS56837RPAR", lcsc="C22428366")
+    d.C("VBAT", "GND", "100nF 50V", "C0603", tag=n("C_REG_HF"), note="At VIN and PGND, closest to the IC")
+    d.C("VBAT", "GND", "10uF 50V", "C1206", tag=n("C_REG_IN1"))
+    d.C("VBAT", "GND", "10uF 50V", "C1206", tag=n("C_REG_IN2"))
+    d.C(n("REG_BOOT"), n("REG_SW"), "100nF 50V", "C0603", tag=n("C_REG_BOOT"))
+    d.add("L", "Device:L", "3.3uH", "FXL1040", {1: n("REG_SW"), 2: n("+5V")}, tag=n("L_REG"),
+          mpn="Changjiang FXL1040-3R3-M", lcsc="C167229",
+          note="JLC: 16 A saturation, 11 A, 11.8 mOhm. The worst-case peak is 12.3 A (11.1 A maximum valley limit plus "
+          "1.23 A ripple at 8.4 V). Check the maker's datasheet limits: JLC's Isat can be typical")
+    for k in range(1, 5):
+        d.C(n("+5V"), "GND", "22uF 25V", "C1206", tag=n(f"C_REG_OUT{k}"))
+    d.D("GND", n("+5V"), "SMBJ5.0A", "SMB", lib="Device:D_Zener", tag=n("D_REG"), mpn="MCC SMBJ5.0A-TP",
+        lcsc="C129528", note="Limits the voltage when servos feed energy back. It is on the regulator side of the link, so it "
+        "is disconnected when the side runs from the battery. Cathode band on 5 V")
+    d.R(n("+5V"), n("REG_FB"), "73.2k", "R0402", tag=n("R_REG_FBT"), note="0.6 V x (1 + 73.2/10) = 4.99 V")
+    d.C(n("+5V"), n("REG_FB"), "150pF", "C0402", tag=n("C_REG_FF"), note="Feedforward, Table 7-2: 100 to 200 pF. C0G")
+    d.R(n("REG_FB"), "GND", "10k", "R0402", tag=n("R_REG_FBB"))
+    d.R(n("REG_MODE"), "GND", "30.1k", "R0402", tag=n("R_REG_MODE"), note="500 kHz, 9.6 A typical valley limit")
+    d.C(n("REG_SS"), "GND", "100nF", "C0402", tag=n("C_REG_SS"), note="10 ms soft start: 100 nF x 0.6 V / 6 uA")
+    d.R(n("SERVO_EN"), n("REG_EN"), "1k", "R0402", tag=n("R_REG_EN"))
+    d.R(n("REG_EN"), "GND", "5.1k", "R0402", tag=n("R_REG_PD"),
+        note="Off by default. Below EN's 1.0 V minimum off threshold even with RP2350-E9 leakage (about 0.6 V at "
+        "120 uA). High: 2.76 V, against 1.26 V needed")
+    d.R("+3V3", n("SERVO_PG"), "10k", "R0402", tag=n("R_REG_PG"), note="Power-good pull-up")
+
+
 def build():
     d = Design()
 
@@ -182,22 +228,22 @@ def build():
     d.sheet("power", "Servo power, USB and the 3.3 V buck")
     # =====================================================================================
     d.group("input", "Servo power input",
-            f"XT60, servo supply up to {SERVO_V_MAX} V (2S LiPo or HV servos). The servo current runs straight from the "
-            "connector to the two header columns on wide copper and never passes a diode. The TVS clamps the "
+            f"XT60, servo supply up to {SERVO_V_MAX} V (2S LiPo or HV servos). The battery feeds both "
+            "5 V servo regulators and the 3.3 V buck. The TVS clamps the "
             "servos' back-EMF and plug-in transients. The XT60 is keyed; there is no reverse-polarity FET.")
-    d.add("J", "Connector_Generic:Conn_01x02", "XT60PW-M", "XT60", {1: "GND", 2: "VSERVO"}, tag="J_PWR",
+    d.add("J", "Connector_Generic:Conn_01x02", "XT60PW-M", "XT60", {1: "GND", 2: "VBAT"}, tag="J_PWR",
           mpn="AMASS XT60PW-M", lcsc="C98732", dnp=True, note=f"{HAND}. Male, as on an ESC: the battery's female plug keeps its live contacts covered. "
           "Pin 2 is + and pin 1 is -, as the footprint's silkscreen marks them (owner, 2026-11-24: pin 1 had been wired +). "
           "The housing's chamfered end is over pin 1")
-    d.D("GND", "VSERVO", "SMBJ9.0A", "SMB", lib="Device:D_Zener", tag="D_TVS",
+    d.D("GND", "VBAT", "SMBJ9.0A", "SMB", lib="Device:D_Zener", tag="D_TVS",
         mpn="MCC SMBJ9.0A-TP", lcsc="C914407",
         note="Unidirectional TVS, 600 W. MCC datasheet: 9.0 V standoff (above the 8.4 V maximum), 15.4 V clamp at 39 A. "
-        "Cathode band on VSERVO")
-    d.CP("VSERVO", "GND", "1000uF 16V", "A768MS", tag="C_BULK1", mpn="Panasonic 16SVF1000MX", lcsc="C3274494",
+        "Cathode band on VBAT")
+    d.CP("VBAT", "GND", "1000uF 16V", "A768MS", tag="C_BULK1", mpn="Panasonic 16SVF1000MX", lcsc="C3274494",
          note="OS-CON polymer, size F10, 10.5 mm tall at most. Panasonic SVF: 16 V, ESR 16 mOhm, ripple 4.3 A rms at "
          "100 kHz. Same base and terminals as the KEMET A768MS108M1CLAE015 it replaces (JLC had 3), which also fits "
          "these pads. Pad 1 (+) is the end with the chamfered base")
-    d.CP("VSERVO", "GND", "1000uF 16V", "A768MS", tag="C_BULK2", mpn="Panasonic 16SVF1000MX", lcsc="C3274494",
+    d.CP("VBAT", "GND", "1000uF 16V", "A768MS", tag="C_BULK2", mpn="Panasonic 16SVF1000MX", lcsc="C3274494",
          note="Second bulk capacitor, other side of the XT60")
 
     d.group("usb", "USB-C device port", "As rc_usb: USB 2.0 full speed, 5.1k on each CC pin, ESD array at the "
@@ -216,21 +262,21 @@ def build():
     d.R("VBUS", "VBUS_SENSE", "10k", "R0402", tag="R_VBUS_TOP",
         note="USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present")
     d.R("VBUS_SENSE", "GND", "15k", "R0402", tag="R_VBUS_BOT")
-    # VSYS is the higher of the servo supply and USB VBUS, less one Schottky drop. It feeds the buck.
+    # VSYS is the higher of the battery (VBAT) and USB VBUS, less one Schottky drop. It feeds the buck.
     # Each diode blocks the other source: no servo current from USB, no servo battery on the PC.
     d.D("VBUS", "VSYS", "PMEG4010CEJ", "SOD323F", lib="Device:D_Schottky", tag="D_USB",
         mpn="Nexperia PMEG4010CEJ", lcsc="C50704", note="1 A 40 V Schottky, as rc_usb. Anode on USB VBUS, cathode on VSYS. "
         "VSYS is about 4.6 V on USB alone")
 
     d.group("buck", "3.3 V buck: LMR33620C (2.1 MHz), TI SNVSAW1E Table 9-2 row 2100 kHz / 3.3 V",
-            "Input VSYS: the servo supply through D_SERVO, ORed with USB through D_USB. "
+            "Input VSYS: the battery through D_SERVO, ORed with USB through D_USB. "
             "L 1.2 uH, COUT 2 x 22 uF, RFBT 100k, RFBB 43.2k, CIN 10 uF + CHF 220 nF, CBOOT 100 nF, CVCC 1 uF, CFF "
-            "open. Regulates 3.3 V from 3.8 V to 36 V (section 7.6), so from USB alone or any servo battery. EN tied "
-            "to VIN; PG unused. Same part as the kiln controller V2.")
-    d.D("VSERVO", "VSYS", "PMEG4010CEJ", "SOD323F", lib="Device:D_Schottky", tag="D_SERVO",
-        mpn="Nexperia PMEG4010CEJ", lcsc="C50704", note="Anode on the servo supply, cathode on VSYS")
+            "open. Regulates 3.3 V from 3.8 V to 36 V (section 7.6), so from USB alone or any servo battery. EN is the power "
+            "switch; PG unused. Same part as the kiln controller V2.")
+    d.D("VBAT", "VSYS", "PMEG4010CEJ", "SOD323F", lib="Device:D_Schottky", tag="D_SERVO",
+        mpn="Nexperia PMEG4010CEJ", lcsc="C50704", note="Anode on the battery (VBAT), cathode on VSYS")
     d.add("U", "Regulator_Switching:LMR33620CDDA", "LMR33620CDDAR", "HSOP8",
-          {1: "GND", 2: "VSYS", 3: "VSYS", 4: "NC", 5: "BUCK_FB", 6: "BUCK_VCC", 7: "BUCK_BOOT", 8: "BUCK_SW",
+          {1: "GND", 2: "VSYS", 3: "BUCK_EN", 4: "NC", 5: "BUCK_FB", 6: "BUCK_VCC", 7: "BUCK_BOOT", 8: "BUCK_SW",
            9: "GND"}, tag="U_BUCK", mpn="TI LMR33620CDDAR", lcsc="C2070921",
           note="JLC had only 64 on 2026-11-29: check its stock before ordering")
     d.C("VSYS", "GND", "10uF 50V", "C1206", tag="C_BUCK_IN", note="CIN, Table 9-2")
@@ -247,10 +293,10 @@ def build():
     d.C("+3V3", "GND", "22uF 25V", "C1206", tag="C_BUCK_OUT1", note="COUT, Table 9-2: 2 x 22 uF rated")
     d.C("+3V3", "GND", "22uF 25V", "C1206", tag="C_BUCK_OUT2", note="COUT, Table 9-2")
 
-    d.group("sense", "Servo supply sense", "47k / 10k into ADC0: 18.8 V full scale, 1.48 V at 8.4 V.")
-    d.R("VSERVO", "VSERVO_SENSE", "47k", "R0402", tag="R_VS_TOP")
-    d.R("VSERVO_SENSE", "GND", "10k", "R0402", tag="R_VS_BOT")
-    d.C("VSERVO_SENSE", "GND", "100nF", "C0402", tag="C_VS")
+    d.group("sense", "Battery sense", "47k / 10k, then Q1 (isolation) into ADC0: 1.47 V at 8.4 V.")
+    d.R("VBAT", "VBAT_DIV", "47k", "R0402", tag="R_VS_TOP")
+    d.R("VBAT_DIV", "GND", "10k", "R0402", tag="R_VS_BOT")
+    d.C("VBAT_DIV", "GND", "100nF", "C0402", tag="C_VS")
 
     # =====================================================================================
     d.sheet("mcu", "RP2354B")
@@ -320,10 +366,10 @@ def build():
     d.sheet("io", "Receiver and servo outputs")
     # =====================================================================================
     d.group("sbus", "S.BUS receiver input",
-            "G-V-S, power in the middle as on a servo lead. The receiver runs from VSERVO, as on an ordinary servo "
-            "bus (owner, 2026-11-25): it sees the servo battery voltage (up to 8.4 V) and is off on USB alone. "
+            "G-V-S, power in the middle as on a servo lead. The receiver runs from VSERVO_L, the left servo rail "
+            "(servo bus, owner 2026-11-25): 5 V, or the battery if the left side is linked to it. It is off when that rail is off. "
             "1k series resistor at the header, which also limits the current into an unpowered receiver's output.")
-    d.add("J", "Connector_Generic:Conn_01x03", "SBUS", "HDR3", {1: "GND", 2: "VSERVO", 3: "SBUS_IN"}, tag="J_SBUS",
+    d.add("J", "Connector_Generic:Conn_01x03", "SBUS", "HDR3", {1: "GND", 2: "VSERVO_L", 3: "SBUS_IN"}, tag="J_SBUS",
           mpn="BOOMELE 2.54-1*3P", lcsc="C49257", dnp=True, note=HAND)
     d.R("SBUS_IN", "SBUS", SBUS_SERIES, "R0402", tag="R_SBUS")
 
@@ -331,10 +377,53 @@ def build():
                                ("servo_right", 11, "Servo outputs 11 to 20, right edge")):
         d.group(side, title, f"Each header is G-V-S from the board edge inward: ground outermost, the servo supply in "
                 f"the middle, the signal innermost. {SERVO_SERIES} ohm in series at each header. The servo supply "
-                f"reaches the column from the XT60 on F.Cu and In2, and returns on B.Cu, In1 and F.Cu.")
+                f"reaches the column from its link (sheet 5) on F.Cu and In2, and returns on B.Cu, In1 and F.Cu.")
         for ch in range(first, first + 10):
             d.add("J", "Connector_Generic:Conn_01x03", f"SERVO{ch}", "HDR3",
-                  {1: "GND", 2: "VSERVO", 3: f"SERVO{ch}_OUT"}, tag=f"J_S{ch}",
+                  {1: "GND", 2: "VSERVO_L" if side == "servo_left" else "VSERVO_R", 3: f"SERVO{ch}_OUT"}, tag=f"J_S{ch}",
                   mpn="BOOMELE 2.54-1*3P", lcsc="C49257", dnp=True, note=HAND)
             d.R(f"SERVO{ch}_OUT", f"SERVO{ch}", SERVO_SERIES, "R0402", tag=f"R_S{ch}")
+
+    # =====================================================================================
+    d.sheet("servo5", "5 V servo regulators, servo power links and the power switch")
+    # =====================================================================================
+    # Last, so that every earlier part keeps its reference number.
+    for s, side in (("L", "left"), ("R", "right")):
+        servo_regulator(d, s, side)
+
+    d.group("links", "Servo power links: one source for each side",
+            "Each side has one shared solder pad (its VSERVO rail), and every link position for that side ends on that pad, so "
+            "only one link fits. Left: 5 V regulator or battery. Right: 5 V regulator, battery or the left side. "
+            "No combination joins two sources. Fitted: JP1 and JP3. To change a side, REMOVE its link before "
+            "fitting another. Never bridge the pads with wire or solder.")
+    for a, b, tag, fitted, note in (
+            ("+5V_L", "VSERVO_L", "JP_REG_L", True, "Left side from its own 5 V regulator"),
+            ("VBAT", "VSERVO_L", "JP_BAT_L", False, "Left side from the battery, bypassing the regulator"),
+            ("+5V_R", "VSERVO_R", "JP_REG_R", True, "Right side from its own 5 V regulator"),
+            ("VBAT", "VSERVO_R", "JP_BAT_R", False, "Right side from the battery, bypassing the regulator"),
+            ("VSERVO_L", "VSERVO_R", "JP_LR", False, "Right side from the left side: one regulator for all 20 servos, "
+             "8 A in total. If the left side is on the battery, so is the right")):
+        d.add("JP", "Device:R", "0R 100A", "R2512", {1: a, 2: b}, tag=tag, mpn="Milliohm HoT2512D-2W-0R",
+              lcsc="C556650", dnp=not fitted,
+              note=note + (". Metal link, 100 A maximum (datasheet)" if fitted else ". DNP: fit only after removing "
+                           "the side's fitted link"))
+
+    d.group("power_sw", "Power switch",
+            "OFF grounds the 3.3 V buck's EN pin. The MCU then has no power, and the pull-downs turn off both 5 V "
+            "regulators. It works on battery and on USB. The switch carries only about 0.1 mA. ON leaves the contact "
+            "open, so vibration cannot turn the board off. Battery-fed sides stay live. OFF still draws a little current, so "
+            "unplug the battery for storage.")
+    d.R("VSYS", "BUCK_EN", "100k", "R0402", tag="R_EN", note="Place at the buck's EN pin")
+    d.add("SW", "Switch:SW_SPDT", "POWER", "MSK12C02", {1: "GND", 2: "BUCK_EN", 3: "NC"}, tag="SW_PWR",
+          mpn="SHOU HAN MSK12C02", lcsc="C431540",
+          note="12 V 50 mA. Datasheet contact diagram: with the slider on the pin 3 side, pins 2 and 3 connect (ON). On "
+          "the pin 1 side, 2 and 1 connect (OFF). Check with a meter on the first board")
+
+    d.group("sense_iso", "Battery sense isolation",
+            "GPIO40 is not 5 V tolerant. With no IOVDD its limit is 0.5 V (RP2350 DS-4 14.9.1), but the divider gives "
+            "1.47 V when the battery is connected and the board is off. The FET passes it only while +3V3 is on.")
+    d.add("Q", "Transistor_FET:DMG1012T", "DMG1012T", "SOT523", {1: "+3V3", 2: "VBAT_SENSE", 3: "VBAT_DIV"},
+          tag="Q_VS", mpn="Diodes DMG1012T-7", lcsc="C20512",
+          note="VGS(th) 1 V max. The gate is at least 1.8 V above the source at 8.4 V. Its body diode blocks current from the "
+          "divider to the ADC pin when off")
     return d

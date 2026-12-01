@@ -103,7 +103,7 @@ def test_servo_gpios_are_contiguous_runs_in_channel_order(by_tag, pin_names):
 def test_servo_headers_are_gvs_with_a_series_resistor_at_the_header(design, by_tag):
     for c in range(1, 21):
         j = by_tag[f"J_S{c}"]
-        assert (j.pins["1"], j.pins["2"], j.pins["3"]) == ("GND", "VSERVO", f"SERVO{c}_OUT"), (j.tag, j.pins)
+        assert (j.pins["1"], j.pins["2"], j.pins["3"]) == ("GND", "VSERVO_L" if c <= 10 else "VSERVO_R", f"SERVO{c}_OUT"), (j.tag, j.pins)
         out = sorted(p.tag for p in on_net(design, f"SERVO{c}_OUT"))
         assert out == sorted([j.tag, f"R_S{c}"]), out
         r = by_tag[f"R_S{c}"]
@@ -140,25 +140,28 @@ def test_series_resistors_sit_at_their_headers(placed):
 
 def test_usb_never_powers_the_servos_and_the_servo_supply_never_reaches_usb(design, by_tag):
     """The only paths between the two sources are the two OR diodes, both pointing into VSYS."""
-    for tag, src in (("D_USB", "VBUS"), ("D_SERVO", "VSERVO")):
+    for tag, src in (("D_USB", "VBUS"), ("D_SERVO", "VBAT")):
         d = by_tag[tag]
         assert d.lib == "Device:D_Schottky" and (d.pins["2"], d.pins["1"]) == (src, "VSYS"), (tag, d.pins)
-    bridges = sorted(p.tag for p in design.parts if len({"VBUS", "VSERVO", "VSYS"} & set(p.pins.values())) >= 2)
+    bridges = sorted(p.tag for p in design.parts if len({"VBUS", "VBAT", "VSYS"} & set(p.pins.values())) >= 2)
     assert bridges == ["D_SERVO", "D_USB"], bridges
 
 
 def test_servo_current_does_not_pass_a_diode(design):
-    """XT60 straight to the headers: only connectors, capacitors, the TVS, the OR diode's anode and the sense divider
-    are on VSERVO."""
-    for p in on_net(design, "VSERVO"):
-        assert p.tag.startswith(("J_", "C_BULK", "D_TVS", "D_SERVO", "R_VS_TOP")), p.tag
+    """Only the links reach the servo rails, and D_SERVO feeds only the logic."""
+    for s in "LR":
+        for p in on_net(design, f"VSERVO_{s}"):
+            assert p.tag.startswith(("J_S", "JP_")), p.tag
+    for p in on_net(design, "VBAT"):
+        assert p.tag.startswith(("J_PWR", "C_BULK", "D_TVS", "D_SERVO", "R_VS_TOP", "U_REG", "C_REG_HF", "C_REG_IN",
+                                 "JP_BAT")), p.tag
 
 
 def test_buck_runs_from_usb_alone(by_tag):
     vsys = VBUS_MIN - SCHOTTKY_VF_MAX
     assert vsys >= BUCK_VIN_MIN, f"VSYS on USB alone {vsys:.2f} V, LMR33620 needs {BUCK_VIN_MIN} V"
     u = by_tag["U_BUCK"].pins
-    assert u["2"] == u["3"] == "VSYS", "VIN and EN on VSYS (always on)"
+    assert (u["2"], u["3"]) == ("VSYS", "BUCK_EN")
 
 
 def test_buck_follows_ti_table_9_2_for_3v3_at_2_1_mhz(by_tag):
@@ -175,17 +178,17 @@ def test_buck_follows_ti_table_9_2_for_3v3_at_2_1_mhz(by_tag):
 
 def test_parts_on_the_servo_supply_are_rated_for_it(design, by_tag):
     for p in design.parts:
-        if p.lib.startswith("Device:C") and {"VSERVO", "VSYS"} & set(p.pins.values()):
+        if p.lib.startswith("Device:C") and {"VBAT", "VSYS"} & set(p.pins.values()):
             v = volts(p.value)
             assert v is not None and v >= 1.5 * SERVO_V_MAX, f"{p.tag} {p.value}: rate it for {1.5 * SERVO_V_MAX} V"
     standoff = float(re.search(r"SMBJ([\d.]+)", by_tag["D_TVS"].value).group(1))
     assert standoff >= SERVO_V_MAX, f"TVS standoff {standoff} V below the {SERVO_V_MAX} V supply"
     t = by_tag["D_TVS"]
-    assert (t.pins["1"], t.pins["2"]) == ("VSERVO", "GND"), "TVS cathode on the supply"
+    assert (t.pins["1"], t.pins["2"]) == ("VBAT", "GND"), "TVS cathode on the supply"
 
 
 def test_servo_sense_stays_inside_the_adc_range(by_tag, pin_names):
-    assert "ADC" in pin_names[mcu_pin(by_tag, "VSERVO_SENSE")]
+    assert "ADC" in pin_names[mcu_pin(by_tag, "VBAT_SENSE")]
     rt, rb = ohms(by_tag["R_VS_TOP"].value), ohms(by_tag["R_VS_BOT"].value)
     assert TVS_CLAMP_V * rb / (rt + rb) < ADC_FULL_SCALE
 
@@ -205,7 +208,7 @@ def test_xt60_at_the_bottom_edge_with_bulk_capacitors_beside_it(board, placed):
     tvs = placed["D_TVS"]
     assert tvs["side"] == "F", "TVS on the top side (owner's request, 2026-11-24)"
     assert tvs["box"][1] < j["box"][3] and tvs["box"][3] > j["box"][1], "TVS is not beside the XT60"
-    plus = next(q for q in j["pads"] if q[1] == "VSERVO")
+    plus = next(q for q in j["pads"] if q[1] == "VBAT")
     bulk = placed["C_BULK1" if plus[2] < j["x"] else "C_BULK2"]["box"]
     lo, hi = (bulk[2], j["box"][0]) if plus[2] < j["x"] else (j["box"][2], bulk[0])
     assert lo <= tvs["box"][0] and tvs["box"][2] <= hi, "TVS is not in the gap beside the XT60's + pin"
@@ -213,8 +216,8 @@ def test_xt60_at_the_bottom_edge_with_bulk_capacitors_beside_it(board, placed):
 
 def test_xt60_plus_is_the_pin_its_silkscreen_marks(by_tag):
     """The stock footprint marks pad 2 '+' and pad 1 '-'. The owner confirmed the marks (2026-11-24); pin 1 had been
-    wired to VSERVO."""
-    assert by_tag["J_PWR"].pins["2"] == "VSERVO" and by_tag["J_PWR"].pins["1"] == "GND"
+    wired to the positive supply."""
+    assert by_tag["J_PWR"].pins["2"] == "VBAT" and by_tag["J_PWR"].pins["1"] == "GND"
 
 
 # ---- receiver, USB, debug ---------------------------------------------------------------------------------------
@@ -224,7 +227,7 @@ def test_sbus_on_uart0_rx_with_tx_kept_free(by_tag, pin_names, design):
     tx = next(n for n, v in pin_names.items() if v == "GPIO0")
     assert tx not in by_tag["U_MCU"].pins, "GPIO0 (UART0 TX) is kept free for telemetry"
     j = by_tag["J_SBUS"].pins
-    assert (j["1"], j["2"], j["3"]) == ("GND", "VSERVO", "SBUS_IN"), j   # receiver on the servo supply (2026-11-25)
+    assert (j["1"], j["2"], j["3"]) == ("GND", "VSERVO_L", "SBUS_IN"), j   # receiver on the left rail (owner, 2026-11-30)
     assert by_tag["R_SBUS"].value == "1k"
 
 
@@ -304,7 +307,7 @@ def test_four_mounting_holes_in_the_corners(board, placed):
 def test_every_part_has_a_jlc_number_and_through_hole_parts_are_dnp(design):
     missing = [p.tag for p in design.parts if p.in_bom and not (p.lcsc and p.mpn)]
     assert not missing, missing
-    want = {"J_PWR", "J_SBUS"} | {f"J_S{c}" for c in range(1, 21)}
+    want = {"J_PWR", "J_SBUS", "JP_BAT_L", "JP_BAT_R", "JP_LR"} | {f"J_S{c}" for c in range(1, 21)}
     assert {p.tag for p in design.parts if p.dnp} == want       # as rc_usb: JLC fits SMD, the rest is soldered by hand
 
 
@@ -324,14 +327,130 @@ def test_status_led_current(by_tag):
 
 def test_polarity_marks_line_up_with_the_pads(board, report, placed):
     """Each G, + and S, and the XT60's + and -, is beside pads of the right net."""
-    net = {"G": "GND", "+": "VSERVO", "-": "GND"}
+    net = {"G": ("GND",), "+": ("VBAT", "VSERVO_L", "VSERVO_R"), "-": ("GND",)}
     marks = [t for t in board.placement["texts"] if t["text"] in ("G", "+", "S", "-")]
     assert len(marks) == 11
     for t in marks:
         near = min((q for p in placed.values() if p["tag"].startswith("J_") and p["tag"] != "J_USB" for q in p["pads"]
                     if q[1]), key=lambda q: (q[2] - t["x"]) ** 2 + (q[3] - t["z"]) ** 2)
-        ok = near[1] == net[t["text"]] if t["text"] in net else near[1].endswith(("_OUT", "SBUS_IN"))
+        ok = near[1] in net[t["text"]] if t["text"] in net else near[1].endswith(("_OUT", "SBUS_IN"))
         assert ok, (t, near[1])
+
+
+# ---- 5 V servo regulators, links and power switch (2026-11-30) -----------------------------------------
+
+SOURCES = ("VBAT", "+5V_L", "+5V_R")
+LINKS = {"JP_REG_L": ("+5V_L", "VSERVO_L"), "JP_BAT_L": ("VBAT", "VSERVO_L"), "JP_REG_R": ("+5V_R", "VSERVO_R"),
+         "JP_BAT_R": ("VBAT", "VSERVO_R"), "JP_LR": ("VSERVO_L", "VSERVO_R")}
+HUB = {"VSERVO_L": ("JP_REG_L", "JP_BAT_L"), "VSERVO_R": ("JP_REG_R", "JP_BAT_R", "JP_LR")}
+EN_OFF_MIN, EN_ON_MAX, EN_ABS_MAX = 1.0, 1.26, 6.0        # TPS56837 5.1, 5.5
+E9_LEAK = 120e-6                                          # RP2350-E9, about
+EN_PULLUP = 4e-6                                          # 1 uA pull-up + 3 uA hysteresis, typical
+VALLEY_LIMIT_MAX = 11.1                                   # TPS56837 5.5, RMODE 30.1k
+IOVDD_OFF_PIN_MAX, FT_OFF_PIN_MAX = 0.5, 3.63             # RP2350 DS-4 14.9.1 with IOVDD at 0 V
+
+
+def test_links_are_the_five_intended_ones_and_only_the_regulators_are_fitted(design, by_tag):
+    links = {p.tag: tuple(p.pins.values()) for p in design.parts if p.tag.startswith("JP_")}
+    assert links == LINKS
+    assert {t for t in LINKS if not by_tag[t].dnp} == {"JP_REG_L", "JP_REG_R"}
+
+
+def test_links_of_one_side_share_one_pad_so_only_one_fits(placed):
+    """The interlock: every link of a side ends on the same pad centre, so a fitted link leaves no pad for another."""
+    for rail, tags in HUB.items():
+        ends = [next(q for q in placed[t]["pads"] if q[1] == rail) for t in tags]
+        for e in ends[1:]:
+            assert abs(e[2] - ends[0][2]) < 0.011 and abs(e[3] - ends[0][3]) < 0.011, (rail, tags, ends)
+
+
+def test_no_allowed_set_of_links_joins_two_sources():
+    """Every choice of at most one link per shared pad, including none."""
+    import itertools
+    for choice in itertools.product(*[(None, *tags) for tags in HUB.values()]):
+        group = {n: n for n in (*SOURCES, *HUB)}
+
+        def root(n):
+            while group[n] != n:
+                n = group[n]
+            return n
+        for tag in filter(None, choice):
+            a, b = LINKS[tag]
+            group[root(a)] = root(b)
+        assert len({root(s) for s in SOURCES}) == len(SOURCES), choice
+
+
+@pytest.mark.parametrize("s", "LR")
+def test_regulator_is_off_until_the_mcu_turns_it_on(design, by_tag, s):
+    u = by_tag[f"U_REG_{s}"]
+    en = u.pins["1"]
+    pd = by_tag[f"R_REG_PD_{s}"]
+    rs = by_tag[f"R_REG_EN_{s}"]
+    assert set(pd.pins.values()) == {en, "GND"} and set(rs.pins.values()) == {en, f"SERVO_EN_{s}"}
+    assert sorted(p.tag for p in on_net(design, en)) == sorted([u.tag, pd.tag, rs.tag])
+    low = (E9_LEAK + EN_PULLUP) * ohms(pd.value)
+    high = 3.3 * ohms(pd.value) / (ohms(pd.value) + ohms(rs.value))
+    assert low < EN_OFF_MIN, f"EN floats at up to {low:.2f} V"
+    assert EN_ON_MAX < high < EN_ABS_MAX, f"EN driven to {high:.2f} V"
+
+
+@pytest.mark.parametrize("s", "LR")
+def test_regulator_follows_ti_table_7_2_for_5v_at_500_khz(design, by_tag, s):
+    u = by_tag[f"U_REG_{s}"]
+    out = f"+5V_{s}"
+    assert (u.value, u.pins["8"], u.pins["9"], u.pins["3"]) == ("TPS56837RPAR", "VBAT", "GND", "GND")
+    rt, rb = by_tag[f"R_REG_FBT_{s}"], by_tag[f"R_REG_FBB_{s}"]
+    assert (rt.value, rb.value) == ("73.2k", "10k") and set(rt.pins.values()) == {out, u.pins["2"]}
+    assert 4.95 < 0.6 * (1 + ohms(rt.value) / ohms(rb.value)) < 5.05
+    assert by_tag[f"R_REG_MODE_{s}"].value == "30.1k" and by_tag[f"C_REG_FF_{s}"].value == "150pF"
+    ind = by_tag[f"L_REG_{s}"]
+    assert ind.value == "3.3uH" and set(ind.pins.values()) == {u.pins["6"], out}
+    caps = [p for p in design.parts if p.lib.startswith("Device:C") and set(p.pins.values()) == {out, "GND"}]
+    assert all(p.lib == "Device:C" and p.value.startswith("22uF") for p in caps), [p.tag for p in caps]
+    assert 2 <= len(caps) <= 10, len(caps)
+    assert not [p.tag for p in on_net(design, f"VSERVO_{s}") if p.lib.startswith("Device:C")]
+
+
+@pytest.mark.parametrize("s", "LR")
+def test_regulator_inductor_stays_above_the_current_limit(by_tag, s):
+    isat = float(re.search(r"([\d.]+) A saturation", by_tag[f"L_REG_{s}"].note).group(1))
+    ripple = 5.0 * (SERVO_V_MAX - 5.0) / (SERVO_V_MAX * 3.3e-6 * 500e3)
+    assert isat >= VALLEY_LIMIT_MAX + ripple, (isat, VALLEY_LIMIT_MAX + ripple)
+
+
+@pytest.mark.parametrize("s", "LR")
+def test_5v_tvs_is_on_the_regulator_side_of_the_link(by_tag, s):
+    """On the servo rail, it would short the battery when that side is linked to it."""
+    d = by_tag[f"D_REG_{s}"]
+    assert (d.pins["1"], d.pins["2"]) == (f"+5V_{s}", "GND") and d.value == "SMBJ5.0A"
+
+
+def test_power_switch_turns_the_buck_off_and_its_marks_match(board, design, by_tag, placed):
+    sw = by_tag["SW_PWR"].pins
+    assert (sw["1"], sw["2"], sw["3"]) == ("GND", "BUCK_EN", "NC")
+    r = by_tag["R_EN"]
+    assert set(r.pins.values()) == {"VSYS", "BUCK_EN"} and r.value == "100k"
+    assert sorted(p.tag for p in on_net(design, "BUCK_EN")) == ["R_EN", "SW_PWR", "U_BUCK"]
+    text = {t["text"]: t["x"] for t in board.placement["texts"]}
+    pad = {q[0]: q[2] for q in placed["SW_PWR"]["pads"]}
+    assert text["OFF"] < placed["SW_PWR"]["x"] < text["ON"] and pad["1"] < pad["2"] < pad["3"]
+    q = next(q for q in placed["R_EN"]["pads"] if q[1] == "BUCK_EN")
+    p3 = next(q for q in placed["U_BUCK"]["pads"] if q[0] == "3")
+    d = ((q[2] - p3[2]) ** 2 + (q[3] - p3[3]) ** 2) ** 0.5
+    assert d <= 3.0, f"EN pull-up {d:.2f} mm from pin 3"
+
+
+def test_no_mcu_pin_is_overdriven_when_the_power_switch_is_off(design, by_tag):
+    """The battery or USB can be present while the MCU has no power."""
+    rt, rb = ohms(by_tag["R_VS_TOP"].value), ohms(by_tag["R_VS_BOT"].value)
+    assert SERVO_V_MAX * rb / (rt + rb) > IOVDD_OFF_PIN_MAX, "the isolation FET would no longer be needed"
+    q = by_tag["Q_VS"].pins
+    assert (q["1"], q["2"], q["3"]) == ("+3V3", "VBAT_SENSE", "VBAT_DIV")
+    assert sorted(p.tag for p in on_net(design, "VBAT_SENSE")) == ["Q_VS", "U_MCU"]
+    rt, rb = ohms(by_tag["R_VBUS_TOP"].value), ohms(by_tag["R_VBUS_BOT"].value)
+    assert 5.25 * rb / (rt + rb) <= FT_OFF_PIN_MAX
+    for s in "LR":                              # power-good is pulled up to the MCU's own supply
+        assert set(by_tag[f"R_REG_PG_{s}"].pins.values()) == {"+3V3", f"SERVO_PG_{s}"}
 
 
 # ---- the routed board -------------------------------------------------------------------------------------------
@@ -389,7 +508,8 @@ def test_routed_board_has_no_opens_and_only_the_accepted_findings(board):
         kind = re.match(r"\[([a-z_]+)\]", block)[1]
         refs = set(re.findall(r"(?:Footprint|Segment of) (\w+)", block)) - {"on"}
         headers = {f"J{n}" for n in range(3, 24)}
-        if kind in ("courtyards_overlap", "silk_overlap") and refs and refs <= headers:
+        links = {f"JP{n}" for n in range(1, 6)}
+        if kind in ("courtyards_overlap", "silk_overlap") and refs and (refs <= headers or refs <= links):
             continue
         if kind == "silk_edge_clearance" and refs and refs <= {"J1", "J2"}:
             continue
@@ -431,16 +551,85 @@ def test_servo_current_has_copper_on_every_layer_it_needs(board, pcb, zones, pla
     for n in ("1", "2"):
         assert "(zone_connect 2)" in pads[n].split("\n\t\t)", 1)[0], f"XT60 pad {n} is not solid"
     ox, oy = board.outline["kicad_origin"]
-    for net, layers in (("GND", ("F.Cu", "In1.Cu", "B.Cu")), ("VSERVO", ("F.Cu", "In2.Cu"))):
+    for net, layers in (("GND", ("F.Cu", "In1.Cu", "B.Cu")), ("VBAT", ("F.Cu", "In2.Cu"))):
         q = next(q for q in placed["J_PWR"]["pads"] if q[1] == net)
         x, y = ox + q[2], oy - q[3]
         for la in layers:
             near = [filled(zones, net, la, x + dx, y + dy) for dx, dy in ((2.3, 0), (-2.3, 0), (0, 2.3), (0, -2.3))]
             assert sum(near) >= 3, (net, la, near)
+    for net in ("GND", "VSERVO_L", "VSERVO_R"):
         for p in placed.values():                 # and the column copper reaches each header
-            if re.fullmatch(r"J_S\d+", p["tag"]):
+            if re.fullmatch(r"J_S\d+", p["tag"]) and any(q[1] == net for q in p["pads"]):
                 h = next(q for q in p["pads"] if q[1] == net)
                 hx, hy = ox + h[2], oy - h[3]
                 la = "B.Cu" if net == "GND" else "F.Cu"
                 assert any(filled(zones, net, la, hx + dx, hy + dy) for dx in (-1.25, 1.25) for dy in (-0.9, 0.9)), \
                     (p["tag"], net, la)
+
+
+# ---- the two-regulator copper (2026-11-30) -----------------------------------------------------------------------
+
+@pytest.mark.parametrize("s", "LR")
+def test_regulator_power_pads_join_their_copper_solidly(pcb, by_tag, s):
+    want = {f"U_REG_{s}": ("8", "9"), "JP_LR": ("1", "2")}
+    want.update({f"{k}_{s}": ("1", "2") for k in ("L_REG", "JP_REG", "JP_BAT", "D_REG", "C_REG_IN1", "C_REG_IN2",
+                                                  "C_REG_OUT1", "C_REG_OUT2", "C_REG_OUT3", "C_REG_OUT4")})
+    for tag, nums in want.items():
+        ref = by_tag[tag].ref
+        fp = next(b for b in pcb.split("\n\t(footprint ")[1:] if f'(property "Reference" "{ref}"' in b)
+        seen = 0
+        for part in fp.split("\n\t\t(pad ")[1:]:
+            if part.split('"')[1] in nums:
+                seen += 1
+                assert "(zone_connect 2)" in part.split("\n\t\t)", 1)[0], (tag, part.split('"')[1])
+        assert seen >= len(nums), (tag, seen)
+
+
+@pytest.mark.parametrize("s", "LR")
+def test_no_via_in_a_regulator_pad(board, pcb, placed, s):
+    """An open via in a pad would draw the solder away from this leadless part."""
+    ox, oy = board.outline["kicad_origin"]
+    vias = [tuple(map(float, re.search(r"\(at ([-\d.]+) ([-\d.]+)\)", b).groups())) for b in _blocks(pcb, "via")]
+    assert len(vias) > 100
+    for q in placed[f"U_REG_{s}"]["pads"]:
+        x, y = ox + q[2], oy - q[3]
+        for vx, vy in vias:
+            assert abs(vx - x) > q[4] / 2 + 0.1 or abs(vy - y) > q[5] / 2 + 0.1, (s, q[0], vx, vy)
+
+
+def test_switching_and_boot_nodes_stay_on_the_front(pcb, zones):
+    for kind in ("segment", "via"):
+        for b in _blocks(pcb, kind):
+            n = re.search(r'\(net "([^"]*)"\)', b)[1]
+            assert not n.startswith("REG_SW_"), n
+            assert not (n.startswith("REG_BOOT_") and (kind == "via" or '"B.Cu"' in b)), n
+    for s in "LR":
+        assert [la for n, la, _, f in zones if n == f"REG_SW_{s}" and f] == ["F.Cu"], s
+
+
+def test_link_marks_are_beside_the_links_they_name(board, placed, pcb):
+    """BAT, 5V and L-R, each on the same side of the board as its link, and nearest to a link of that kind. The routed
+    board has the same five texts."""
+    kind = {"BAT": ("JP_BAT_L", "JP_BAT_R"), "5V": ("JP_REG_L", "JP_REG_R"), "L-R": ("JP_LR",)}
+    marks = [m for m in board.placement["texts"] if m["text"] in kind]
+    assert sorted(m["text"] for m in marks) == ["5V", "5V", "BAT", "BAT", "L-R"]
+    ox, oy = board.outline["kicad_origin"]
+    drawn = [(b.split('"')[1], *map(float, re.search(r"\(at ([-\d.]+) ([-\d.]+)", b).groups()))
+             for b in pcb.split("\n\t(gr_text ")[1:] for b in [b.split("\n\t)", 1)[0]]]
+    used = set()
+    for m in marks:
+        def gap(tag):
+            x0, z0, x1, z1 = placed[tag]["box"]
+            dx, dz = max(x0 - m["x"], 0, m["x"] - x1), max(z0 - m["z"], 0, m["z"] - z1)
+            return (dx * dx + dz * dz) ** 0.5
+        best = min((t for t in kind[m["text"]] if placed[t]["x"] * m["x"] > 0), key=gap)
+        assert best not in used and gap(best) < 2.5, (m, best, gap(best))
+        used.add(best)
+        assert any(s == m["text"] and abs(x - ox - m["x"]) < 0.6 and abs(oy - y - m["z"]) < 0.6 for s, x, y in drawn), m
+    assert used == {"JP_BAT_L", "JP_BAT_R", "JP_REG_L", "JP_REG_R", "JP_LR"}
+
+
+def test_board_size_and_hole_pattern(board, placed):
+    assert (board.outline["w"], board.outline["h"]) == (54.0, 80.0)          # owner, 2026-11-30
+    assert abs(placed["H_NE"]["x"] - placed["H_NW"]["x"] - 47.0) < 0.01
+    assert abs(placed["H_NW"]["z"] - placed["H_SW"]["z"] - 73.0) < 0.01

@@ -41,9 +41,11 @@ SIGNALS = {
     "IMU_INT1": _s("in", light=True), "IMU_INT2": _s("in", light=True),
     # VBUS (5 V) through 10k / 15k: keep it on a 5 V tolerant pin.
     "VBUS_SENSE": _s("in", light=True, hv=True),
-    # Servo supply through 47k / 10k. Every RP2350 ADC input is outside the 5 V tolerant set, so hv cannot be asked
+    # Battery through 47k / 10k and Q1. Every RP2350 ADC input is outside the 5 V tolerant set, so hv cannot be asked
     # for here: the divider is what protects the pin.
-    "VSERVO_SENSE": _s("adc", light=True),
+    "VBAT_SENSE": _s("adc", light=True),
+    **{f"SERVO_EN_{s}": _s("out", light=True) for s in "LR"},
+    **{f"SERVO_PG_{s}": _s("in", light=True) for s in "LR"},
     "STATUS_LED": _s("out"),
 }
 # group -> (peripheral family, instances it may use)

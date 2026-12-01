@@ -10,7 +10,8 @@ from kicad_builder.schematic import U, mv
 
 SHEETS = {"power": ["input", "usb", "buck", "sense", "flags"],
           "mcu": ["mcu", "vreg", "buttons", "led", "imu", "debug", "mounting", "flags"],
-          "io": ["sbus", "servo_left", "servo_right"]}
+          "io": ["sbus", "servo_left", "servo_right", "flags"],
+          "servo5": ["reg_l", "reg_r", "links", "power_sw", "sense_iso", "flags"]}
 
 
 # ---------------------------------------------------------------------------------------
@@ -20,11 +21,11 @@ def input(c):                                                     # noqa: A001 (
     """XT60 to the servo rail: TVS and bulk capacitors across it, in the order the current meets them."""
     j = c.ic("J_PWR", orient=(180, None))                         # pins facing right, the + pin (2) on top
     c.gnd(c.w(j.pn("GND"), mv(j.pn("GND"), "R", 1)))
-    t = Trunk(c, j.pn("VSERVO")).go(4)
-    t.drop("VSERVO", "GND")                                       # D_TVS, cathode on the rail
-    t.drop("VSERVO", "GND")
-    t.drop("VSERVO", "GND")
-    t.rail("VSERVO")
+    t = Trunk(c, j.pn("VBAT")).go(4)
+    t.drop("VBAT", "GND")                                       # D_TVS, cathode on the rail
+    t.drop("VBAT", "GND")
+    t.drop("VBAT", "GND")
+    t.rail("VBAT")
 
 
 def usb(c):
@@ -77,18 +78,17 @@ def usb(c):
 
 
 def buck(c):
-    """D_SERVO onto VSYS, input capacitors (the 220 nF nearest the IC), the LMR33620 with EN tied to VIN, CVCC on the
+    """D_SERVO onto VSYS, input capacitors (the 220 nF nearest the IC), the LMR33620 with EN on the power switch, CVCC on the
     left; CBOOT across BOOT and SW above the switch node, the inductor, the feedback divider wired back to FB, and the
     output capacitors."""
-    c.rail("VSERVO", (0.0, 0.0))
-    t = Trunk(c, (0.0, 0.0)).go(1).ser("VSERVO", "VSYS")          # D_SERVO
+    c.rail("VBAT", (0.0, 0.0))
+    t = Trunk(c, (0.0, 0.0)).go(1).ser("VBAT", "VSYS")          # D_SERVO
     t.rail("VSYS")
     t.drop("VSYS", "GND")                                         # C_BUCK_IN
     t.drop("VSYS", "GND")                                         # C_BUCK_HF
     t.go(4)
     u = c.ic("U_BUCK", at=t.node(), anchor=2, face={2: "L"})
-    k = mv(u.p(3), "L", 2)                                        # EN tied to VIN: always on
-    c.w(u.p(3), k, (k[0], t.p[1]))
+    c.lab("BUCK_EN", c.w(u.p(3), mv(u.p(3), "L", 1)), "L")        # EN: the power switch
     k = c.w(u.p(6), mv(u.p(6), "L", 4))                           # CVCC
     drop(c, k, "BUCK_VCC", "GND")
     c.anon("BUCK_VCC", k, "L")
@@ -115,8 +115,8 @@ def buck(c):
 
 
 def sense(c):
-    c.rail("VSERVO", (0.0, 0.0))
-    divider(c, (0.0, 0.0), "VSERVO", "VSERVO_SENSE")
+    c.rail("VBAT", (0.0, 0.0))
+    divider(c, (0.0, 0.0), "VBAT", "VBAT_DIV")
 
 
 def flags(c):
@@ -245,17 +245,113 @@ def header(tag, out, rail):
 
 
 def sbus(c):
-    header("J_SBUS", "SBUS", "VSERVO")(c)
+    header("J_SBUS", "SBUS", "VSERVO_L")(c)
 
 
 def servos(first):
     """Ten channels, two rows of five in channel order."""
     def draw(c):
         rows = [range(first, first + 5), range(first + 5, first + 10)]
-        c.grid([[header(f"J_S{ch}", f"SERVO{ch}", "VSERVO") for ch in row] for row in rows], gx=4, gy=3)
+        c.grid([[header(f"J_S{ch}", f"SERVO{ch}", "VSERVO_L" if first == 1 else "VSERVO_R") for ch in row] for row in rows], gx=4, gy=3)
     return draw
 
 
-BLOCKS = {"input": input, "usb": usb, "buck": buck, "sense": sense, "flags": flags,
+# ---------------------------------------------------------------------------------------
+# 5 V servo regulators, links, power switch
+# ---------------------------------------------------------------------------------------
+def regulator(s):
+    """VBAT and its capacitors into VIN; EN network, MODE and SS on the left; BOOT capacitor over the switch node, the
+    inductor, the TVS and output capacitors, and the feedback divider with its feedforward capacitor wired back to FB."""
+    n = lambda name: f"{name}_{s}"                                                        # noqa: E731
+
+    def draw(c):
+        c.rail("VBAT", (0.0, 0.0))
+        t = Trunk(c, (0.0, 0.0)).go(1)
+        for _ in range(3):
+            t.drop("VBAT", "GND")
+        t.go(42)
+        u = c.ic(n("U_REG"), at=t.node(), anchor=8, face={8: "L"})
+        k = c.w(u.p(5), mv(u.p(5), "L", 2))                       # soft start
+        drop(c, k, n("REG_SS"), "GND")
+        c.anon(n("REG_SS"), k, "L", 1)
+        k = c.w(u.p(10), mv(u.p(10), "L", 11))                    # MODE
+        drop(c, k, n("REG_MODE"), "GND")
+        c.anon(n("REG_MODE"), k, "L", 1)
+        k = c.w(u.p(1), mv(u.p(1), "L", 21))                     # EN: pull-down, then 1k to the MCU
+        drop(c, k, n("REG_EN"), "GND")
+        c.anon(n("REG_EN"), k, "U", 1, "R")
+        e = c.two(n("REG_EN"), n("SERVO_EN"), c.w(k, mv(k, "L", 2)), "L")
+        c.lab(n("SERVO_EN"), c.w(e, mv(e, "L", 1)), "L")
+
+        w = Trunk(c, u.p(6)).go(4)
+        node = w.node()
+        corner = c.w(u.p(7), mv(u.p(7), "R", 1), mv(mv(u.p(7), "R", 1), "U", 2))
+        e = c.two(n("REG_BOOT"), n("REG_SW"), corner, "R", f="T")
+        c.w(e, (max(e[0], node[0]), e[1]), (max(e[0], node[0]), node[1]))
+        c.anon(n("REG_BOOT"), corner, "U", 1, "U")
+        w.go(5)
+        c.anon(n("REG_SW"), w.node(), "U", 1, "U")
+        w.ser(n("REG_SW"), n("+5V"))                              # L_REG
+        w.go(3)
+        top = w.node()
+        fb = w.drop(n("+5V"), n("REG_FB"))                        # RFBT; CFF beside it
+        f = u.p(2)
+        c.w(f, (fb[0] - 3 * U, f[1]), (fb[0] - 3 * U, fb[1]), fb)
+        drop(c, fb, n("REG_FB"), "GND")                           # RFBB
+        w.go(0)
+        ff = w.drop(n("+5V"), n("REG_FB"))
+        c.w(fb, ff)
+        c.anon(n("REG_FB"), ff, "R", 1)
+        w.pend = max(w.pend, 7)
+        w.drop(n("+5V"), "GND")                                   # output capacitors and the TVS, in design order
+        for _ in range(4):
+            w.drop(n("+5V"), "GND")
+        w.rail(n("+5V"))
+
+        pg = c.w(u.p(4), mv(u.p(4), "R", 3))                      # power-good, pulled up beside the IC
+        c.lab(n("SERVO_PG"), c.w(pg, mv(pg, "D", 5), mv(mv(pg, "D", 5), "R", 4)), "R")
+        q = mv(pg, "D", 5)
+        e = c.two(n("SERVO_PG"), "+3V3", c.w(q, mv(q, "D", 1)), "D")
+        return top, e
+    return draw
+
+
+def links(c):
+    """Each link between its source and the side it feeds."""
+    def one(tag):
+        def draw(c):
+            part = c.part(tag)
+            a, b = part.pins["1"], part.pins["2"]
+            c.rail(a, (0.0, 0.0))
+            e = c.two(a, b, c.w((0.0, 0.0), (3 * U, 0.0)), "R", part=part)
+            c.rail(b, c.w(e, mv(e, "R", 3)))
+        return draw
+    c.grid([[one("JP_REG_L"), one("JP_BAT_L")], [one("JP_REG_R"), one("JP_BAT_R"), one("JP_LR")]], gx=8, gy=5)
+
+
+def power_sw(c):
+    """VSYS through the pull-up to EN; the switch takes it to ground when OFF."""
+    c.rail("VSYS", (0.0, 0.0))
+    t = Trunk(c, (0.0, 0.0)).go(1).ser("VSYS", "BUCK_EN")
+    t.go(4)
+    k = t.node()
+    c.lab("BUCK_EN", c.w(k, mv(k, "U", 3)), "L")
+    sw = c.ic("SW_PWR", at=c.w(k, mv(k, "R", 2)), anchor=2, face={2: "L"})
+    g = c.w(sw.p(1), mv(sw.p(1), "R", 2))
+    c.gnd(g)
+
+
+def sense_iso(c):
+    """The FET in series between the divider and the ADC pin, its gate on +3V3."""
+    q = c.ic("Q_VS", face={1: "D", 3: "L"})
+    c.lab("VBAT_DIV", c.w(q.p(3), mv(q.p(3), "L", 1)), "L")
+    c.lab("VBAT_SENSE", c.w(q.p(2), mv(q.p(2), "R", 1)), "R")
+    g = c.w(q.p(1), mv(q.p(1), "D", 1), mv(mv(q.p(1), "D", 1), "L", 5))
+    c.rail("+3V3", g)
+
+
+BLOCKS = {"reg_l": regulator("L"), "reg_r": regulator("R"), "links": links, "power_sw": power_sw,
+          "sense_iso": sense_iso,
+          "input": input, "usb": usb, "buck": buck, "sense": sense, "flags": flags,
           "mcu": mcu, "vreg": vreg, "buttons": buttons, "led": led, "imu": imu, "debug": debug, "mounting": mounting,
           "sbus": sbus, "servo_left": servos(1), "servo_right": servos(11)}

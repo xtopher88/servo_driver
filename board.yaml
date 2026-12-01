@@ -6,15 +6,17 @@ title: Servo driver
 revision: A
 date: "2026-11-24"
 
-# 54 x 60 mm (50 wide until 2026-11-24, widened by the owner's leave for labels: each servo column keeps its
-# position and gains a 2 mm strip on the edge side for its header labels), near the 52 x 58 mm of bob_servo_control. 1.6 mm for the XT60 and the servo headers: see
+# 54 x 80 mm: 20 mm taller at the bottom since 2026-11-30, for the two 5 V servo regulators (owner). kicad_origin moved
+# down 10 mm with the board centre, so the hand-routed upper part keeps its KiCad coordinates, and z values here are
+# 10 mm more than before. Width: 54 mm (50 until 2026-11-24, widened by the owner's leave for labels: each servo column keeps its
+# position and gains a 2 mm strip on the edge side for its header labels). 1.6 mm for the XT60 and the servo headers: see
 # checks.thickness_accepted for the USB-C receptacle.
-outline: {w: 54.0, h: 60.0, r: 2.0, kicad_origin: [100.0, 100.0], thickness_mm: 1.6}
+outline: {w: 54.0, h: 80.0, r: 2.0, kicad_origin: [100.0, 110.0], thickness_mm: 1.6}
 
 nets:
   ground: GND
-  rails: ["+3V3", "+1V1", "VBUS", "VSYS", "VSERVO"]
-  planes: [GND, VSERVO, "+3V3"]
+  rails: ["+3V3", "+1V1", "VBUS", "VSYS", "VBAT", "VSERVO_L", "VSERVO_R", "+5V_L", "+5V_R"]
+  planes: [GND, VBAT, VSERVO_L, VSERVO_R, "+5V_L", "+5V_R", "+3V3"]
 
 mcu: {tag: U_MCU}
 
@@ -29,21 +31,29 @@ placement:
       "SW_BOOT": "BOOT"         # words, not SW1 and SW2: the references themselves stay (2026-11-29)
       "SW_RST": "RESET"
       "J_SBUS": "SBUS"
-  # Which way round the plugs go, on the back beside the pins (2026-11-29). G = ground, + = VSERVO, S = signal.
+  # Which way round the plugs go, on the back beside the pins (2026-11-29). G = ground, + = power, S = signal.
   # tests compare each mark with the pads' nets.
   texts:
-    - {text: "G", side: B, x: -22.54, z: -4.7, size: 1.2}
-    - {text: "+", side: B, x: -20.0, z: -4.7, size: 1.2}
-    - {text: "S", side: B, x: -17.46, z: -4.7, size: 1.2}
-    - {text: "S", side: B, x: 17.46, z: -4.7, size: 1.2}
-    - {text: "+", side: B, x: 20.0, z: -4.7, size: 1.2}
-    - {text: "G", side: B, x: 22.54, z: -4.7, size: 1.2}
-    - {text: "G", side: B, x: -11.9, z: 27.8, size: 1.2}      # S.BUS header
-    - {text: "+", side: B, x: -11.9, z: 25.26, size: 1.2}
-    - {text: "S", side: B, x: -11.9, z: 22.72, size: 1.2}
-    - {text: "+", side: B, x: -3.6, z: -17.2, size: 1.6, thickness: 0.3}    # XT60
-    - {text: "-", side: B, x: 3.6, z: -17.2, size: 1.6, thickness: 0.3}
-    - {text: "8.4V MAX", side: B, x: 0.0, z: -23.5, size: 1.5}
+    - {text: "G", side: B, x: -22.54, z: 5.3, size: 1.2}
+    - {text: "+", side: B, x: -20.0, z: 5.3, size: 1.2}
+    - {text: "S", side: B, x: -17.46, z: 5.3, size: 1.2}
+    - {text: "S", side: B, x: 17.46, z: 5.3, size: 1.2}
+    - {text: "+", side: B, x: 20.0, z: 5.3, size: 1.2}
+    - {text: "G", side: B, x: 22.54, z: 5.3, size: 1.2}
+    - {text: "G", side: B, x: -11.9, z: 37.8, size: 1.2}      # S.BUS header
+    - {text: "+", side: B, x: -11.9, z: 35.26, size: 1.2}
+    - {text: "S", side: B, x: -11.9, z: 32.72, size: 1.2}
+    - {text: "+", side: B, x: -3.6, z: -27.2, size: 1.6, thickness: 0.3}    # XT60
+    - {text: "-", side: B, x: 3.6, z: -27.2, size: 1.6, thickness: 0.3}
+    - {text: "BAT", side: F, x: -21.8, z: 0.8, size: 1.0}     # links: battery, 5 V regulator, left to right
+    - {text: "5V", side: F, x: -15.9, z: 0.8, size: 1.0}
+    - {text: "5V", side: F, x: 14.6, z: 0.8, size: 1.0}
+    - {text: "BAT", side: F, x: 23.0, z: 0.7, size: 1.0}
+    - {text: "L-R", side: F, x: 15.2, z: -1.0, size: 1.0}
+    - {text: "POWER", side: F, x: 14.15, z: -33.35, size: 1.0}
+    - {text: "OFF", side: F, x: 10.9, z: -34.7, size: 1.0}     # slider toward pin 1
+    - {text: "ON", side: F, x: 17.4, z: -34.7, size: 1.0}      # slider toward pin 3
+    - {text: "8.4V MAX", side: B, x: 0.0, z: -33.5, size: 1.5}
 
   # MCU pin search (kicad_builder pinmap). Score weights and search settings as kiln_controller_v2; the --where grid
   # step is scaled to this board.
@@ -60,7 +70,7 @@ placement:
     reserved_pins: []
 
   anchors:
-    U_MCU:   {side: F, x: 0.0, z: 11.5, mode: origin}
+    U_MCU:   {side: F, x: 0.0, z: 21.5, mode: origin}
     # Core regulator: offsets from the VREG_LX pad, copied from the Raspberry Pi minimal board, as rc_usb.
     L_VREG:  {side: F, x: 0.0, z: 3.75, rot: 0, mode: origin, rel_pad: [U_MCU, VREG_LX]}
     C_VIN:   {side: F, x: 0.0, z: 1.16, rot: 0, mode: origin, rel_pad: [U_MCU, VREG_LX]}
@@ -71,95 +81,126 @@ placement:
     R_DM:     {side: F, x: -2.1, z: 3.95, rot: 270, mode: origin, rel_pad: [U_MCU, VREG_LX]}
     C_USBVDD: {side: F, x: -4.1, z: 3.95, rot: 90, mode: origin, rel_pad: [U_MCU, VREG_LX]}
     # USB-C and its ESD array where rc_usb has them relative to the MCU (connector 15.12 mm above it, array 9.35 mm).
-    J_USB:   {side: F, x: -1.0, z: 26.62, rot: 180, mode: origin}
-    U_ESD:   {side: F, x: -2.95, z: 20.85, rot: 90, mode: center}
+    J_USB:   {side: F, x: -1.0, z: 36.62, rot: 180, mode: origin}
+    U_ESD:   {side: F, x: -2.95, z: 30.85, rot: 90, mode: center}
 
     # Servo power: XT60 at the bottom edge, mating face flush with the edge, body centred on the board.
-    J_PWR:   {side: F, x: 3.6, z: -13.54, rot: 180, mode: origin}
+    J_PWR:   {side: F, x: 3.6, z: -23.54, rot: 180, mode: origin}
     # Bulk capacitors either side of the XT60 (not product anchors: the placer found no room for 10 mm cans).
     # At +-18.8 they leave room for D_TVS on the top side beside the XT60's + pin, 0.67 mm inside the edge.
-    C_BULK1: {side: F, x: -18.8, z: -15.5, rot: 90, mode: center}
-    C_BULK2: {side: F, x: 18.8, z: -15.5, rot: 90, mode: center}
+    C_BULK1: {side: F, x: -18.8, z: -25.5, rot: 90, mode: center}
+    C_BULK2: {side: F, x: 18.8, z: -25.5, rot: 90, mode: center}
     # TVS on the top in the 5 mm gap between the XT60 (x -8.28) and C_BULK1 (x -13.28), beside the + pin (pin 2,
     # x -3.6): the legal
     # centres span only 0.04 mm, finer than the placer's grid, so it is anchored.
-    D_TVS:   {side: F, x: -10.78, z: -16.6, rot: 90, mode: center}
+    D_TVS:   {side: F, x: -10.78, z: -26.6, rot: 90, mode: center}
 
     # RFBT beside the buck, its +3V3 pad toward the output track (the owner moved and turned it by hand, 2026-11-25).
-    R_FBT:   {side: F, x: 10.0, z: -6.0, rot: 270, mode: origin}
+    R_FBT:   {side: F, x: 10.0, z: 4.0, rot: 270, mode: origin}
 
     # Status LED and its resistor where the hand-routed board has them: the 0805 LED (2026-11-29) would otherwise move
     # them and four of their neighbours.
-    D_LED:   {side: F, x: -10.45, z: 18.55, rot: 270, mode: origin}
-    R_LED:   {side: F, x: -8.5, z: 17.75, rot: 180, mode: origin}
-    R_SBUS:  {side: F, x: -11.05, z: 22.7, rot: 0, mode: origin}
-    R_VBUS_TOP: {side: F, x: -4.8, z: 20.05, rot: 270, mode: origin}
-    R_VBUS_BOT: {side: F, x: -6.0, z: 20.05, rot: 90, mode: origin}
-    D_USB:   {side: F, x: -8.05, z: 23.3, rot: 0, mode: origin}
+    D_LED:   {side: F, x: -10.45, z: 28.55, rot: 270, mode: origin}
+    R_LED:   {side: F, x: -8.5, z: 27.75, rot: 180, mode: origin}
+    R_SBUS:  {side: F, x: -11.05, z: 32.7, rot: 0, mode: origin}
+    R_VBUS_TOP: {side: F, x: -4.8, z: 30.05, rot: 270, mode: origin}
+    R_VBUS_BOT: {side: F, x: -6.0, z: 30.05, rot: 90, mode: origin}
+    D_USB:   {side: F, x: -8.05, z: 33.3, rot: 0, mode: origin}
 
     # IMU where the LIS3DH was (2026-11-29). At 270 degrees, INT1, MISO, MOSI and SCK face the hand-routed tracks that
     # reach them from the MCU. Each capacitor is at the supply pin it serves (pins 5 and 8).
-    U_IMU:       {side: F, x: -9.25, z: -1.0, rot: 270, mode: origin}
-    C_IMU_VDDIO: {side: F, x: -11.5, z: -0.02, rot: 90, mode: origin}
-    C_IMU_VDD:   {side: F, x: -10.48, z: -3.5, rot: 180, mode: origin}
+    U_IMU:       {side: F, x: -9.25, z: 9.0, rot: 270, mode: origin}
+    C_IMU_VDDIO: {side: F, x: -11.5, z: 9.98, rot: 90, mode: origin}
+    C_IMU_VDD:   {side: F, x: -10.48, z: 6.5, rot: 180, mode: origin}
 
     # SWD and supply test pads on the back, one column at 2.5 mm pitch (owner's placement, 2026-11-25).
-    TP_SWCLK: {side: B, x: 7.0, z: 7.5, rot: 180, mode: origin}
-    TP_SWDIO: {side: B, x: 7.0, z: 5.0, rot: 180, mode: origin}
-    TP_GND:   {side: B, x: 7.0, z: 2.5, rot: 180, mode: origin}
-    TP_3V3:   {side: B, x: 7.0, z: 0.0, rot: 180, mode: origin}
+    TP_SWCLK: {side: B, x: 7.0, z: 17.5, rot: 180, mode: origin}
+    TP_SWDIO: {side: B, x: 7.0, z: 15.0, rot: 180, mode: origin}
+    TP_GND:   {side: B, x: 7.0, z: 12.5, rot: 180, mode: origin}
+    TP_3V3:   {side: B, x: 7.0, z: 10.0, rot: 180, mode: origin}
 
     # Servo headers, G-V-S from the edge inward. Pitch 2.54 mm. Left column CH1 at the top; right column numbered on
     # round the board, CH11 at the bottom.
-    J_S1:  {side: F, x: -20.0, z: 20.43, rot: 90, mode: pads}
-    J_S2:  {side: F, x: -20.0, z: 17.89, rot: 90, mode: pads}
-    J_S3:  {side: F, x: -20.0, z: 15.35, rot: 90, mode: pads}
-    J_S4:  {side: F, x: -20.0, z: 12.81, rot: 90, mode: pads}
-    J_S5:  {side: F, x: -20.0, z: 10.27, rot: 90, mode: pads}
-    J_S6:  {side: F, x: -20.0, z: 7.73, rot: 90, mode: pads}
-    J_S7:  {side: F, x: -20.0, z: 5.19, rot: 90, mode: pads}
-    J_S8:  {side: F, x: -20.0, z: 2.65, rot: 90, mode: pads}
-    J_S9:  {side: F, x: -20.0, z: 0.11, rot: 90, mode: pads}
-    J_S10: {side: F, x: -20.0, z: -2.43, rot: 90, mode: pads}
-    J_S11: {side: F, x: 20.0, z: -2.43, rot: 270, mode: pads}
-    J_S12: {side: F, x: 20.0, z: 0.11, rot: 270, mode: pads}
-    J_S13: {side: F, x: 20.0, z: 2.65, rot: 270, mode: pads}
-    J_S14: {side: F, x: 20.0, z: 5.19, rot: 270, mode: pads}
-    J_S15: {side: F, x: 20.0, z: 7.73, rot: 270, mode: pads}
-    J_S16: {side: F, x: 20.0, z: 10.27, rot: 270, mode: pads}
-    J_S17: {side: F, x: 20.0, z: 12.81, rot: 270, mode: pads}
-    J_S18: {side: F, x: 20.0, z: 15.35, rot: 270, mode: pads}
-    J_S19: {side: F, x: 20.0, z: 17.89, rot: 270, mode: pads}
-    J_S20: {side: F, x: 20.0, z: 20.43, rot: 270, mode: pads}
+    J_S1:  {side: F, x: -20.0, z: 30.43, rot: 90, mode: pads}
+    J_S2:  {side: F, x: -20.0, z: 27.89, rot: 90, mode: pads}
+    J_S3:  {side: F, x: -20.0, z: 25.35, rot: 90, mode: pads}
+    J_S4:  {side: F, x: -20.0, z: 22.81, rot: 90, mode: pads}
+    J_S5:  {side: F, x: -20.0, z: 20.27, rot: 90, mode: pads}
+    J_S6:  {side: F, x: -20.0, z: 17.73, rot: 90, mode: pads}
+    J_S7:  {side: F, x: -20.0, z: 15.19, rot: 90, mode: pads}
+    J_S8:  {side: F, x: -20.0, z: 12.65, rot: 90, mode: pads}
+    J_S9:  {side: F, x: -20.0, z: 10.11, rot: 90, mode: pads}
+    J_S10: {side: F, x: -20.0, z: 7.57, rot: 90, mode: pads}
+    J_S11: {side: F, x: 20.0, z: 7.57, rot: 270, mode: pads}
+    J_S12: {side: F, x: 20.0, z: 10.11, rot: 270, mode: pads}
+    J_S13: {side: F, x: 20.0, z: 12.65, rot: 270, mode: pads}
+    J_S14: {side: F, x: 20.0, z: 15.19, rot: 270, mode: pads}
+    J_S15: {side: F, x: 20.0, z: 17.73, rot: 270, mode: pads}
+    J_S16: {side: F, x: 20.0, z: 20.27, rot: 270, mode: pads}
+    J_S17: {side: F, x: 20.0, z: 22.81, rot: 270, mode: pads}
+    J_S18: {side: F, x: 20.0, z: 25.35, rot: 270, mode: pads}
+    J_S19: {side: F, x: 20.0, z: 27.89, rot: 270, mode: pads}
+    J_S20: {side: F, x: 20.0, z: 30.43, rot: 270, mode: pads}
 
     # S.BUS header at the top edge, over the MCU's UART0 corner: ground at the edge, signal inward.
-    J_SBUS:  {side: F, x: -14.0, z: 25.26, rot: 0, mode: pads}
-    SW_BOOT: {side: F, x: 8.5, z: 27.0, rot: 0, mode: center}
-    SW_RST:  {side: F, x: 13.5, z: 27.0, rot: 0, mode: center}
+    J_SBUS:  {side: F, x: -14.0, z: 35.26, rot: 0, mode: pads}
+    SW_BOOT: {side: F, x: 8.5, z: 37.0, rot: 0, mode: center}
+    SW_RST:  {side: F, x: 13.5, z: 37.0, rot: 0, mode: center}
 
-    H_NW: {side: F, x: -23.5, z: 26.5, mode: origin}
-    H_NE: {side: F, x: 23.5, z: 26.5, mode: origin}
-    H_SW: {side: F, x: -23.5, z: -26.5, mode: origin}
-    H_SE: {side: F, x: 23.5, z: -26.5, mode: origin}
+    # Battery sense parts where the hand-routed board has them.
+    R_VS_TOP: {side: F, x: 9.5, z: 24.0, rot: 270, mode: origin}
+    R_VS_BOT: {side: F, x: 8.3, z: 24.0, rot: 90, mode: origin}
+    C_VS:     {side: F, x: 10.7, z: 24.0, rot: 90, mode: origin}
+
+    # Q1 in a gap between the hand-routed tracks (tools/find_spot.py): the placer does not see tracks.
+    Q_VS:     {side: F, x: 8.8, z: 21.7, rot: 270, mode: origin}
+
+    # Servo power links (2026-11-30). Each side's links end on one shared pad: link centres are exactly one pad spacing (2.9625 mm)
+    # from the shared pad's centre at (+-18.9, 3.7), so their end pads coincide and only one can be fitted.
+    JP_REG_L: {side: F, x: -15.9375, z: 3.7, rot: 180, mode: origin}
+    JP_BAT_L: {side: F, x: -21.8625, z: 3.7, rot: 0, mode: origin}
+    JP_REG_R: {side: F, x: 15.9375, z: 3.7, rot: 0, mode: origin}
+    JP_BAT_R: {side: F, x: 21.8625, z: 3.7, rot: 180, mode: origin}
+    JP_LR:    {side: F, x: 18.9, z: 0.7375, rot: 90, mode: origin}
+    # Power switch on the bottom edge, right of the XT60. Slider out over the edge; body 0.4 mm inside it.
+    SW_PWR:   {side: F, x: 14.15, z: -38.2, rot: 0, mode: origin}
+
+    H_NW: {side: F, x: -23.5, z: 36.5, mode: origin}
+    H_NE: {side: F, x: 23.5, z: 36.5, mode: origin}
+    H_SW: {side: F, x: -23.5, z: -36.5, mode: origin}
+    H_SE: {side: F, x: 23.5, z: -36.5, mode: origin}
 
   regions:
-    usb:         [F, -7.0, 4.0, 17.3, 24.0]
-    mcu:         [F, -9.0, 9.0, 2.0, 19.0]
-    buttons:     [F, 4.5, 16.0, 22.0, 29.4]
-    led:         [F, -13.0, -7.5, 17.0, 23.0]
-    sbus:        [F, -16.0, -8.0, 19.0, 24.0]
-    imu:         [F, -13.5, -6.5, -10.0, 1.0]
-    sense:       [F, 7.5, 13.0, 13.0, 21.0]
-    debug:       [B, -6.0, 6.0, -8.0, 2.0]
-    servo_left:  [F, -25.0, -14.0, -6.0, 23.0]
-    servo_right: [F, 14.0, 25.0, -6.0, 23.0]
-    buck:        [F, -6.0, 9.5, -10.8, -1.0]       # between the MCU and the XT60
-    input:       [F, -13.2, -8.3, -23.0, -12.5]    # TVS on the top, between the XT60 and C_BULK1
+    usb:         [F, -7.0, 4.0, 27.3, 34.0]
+    mcu:         [F, -9.0, 9.0, 12.0, 29.0]
+    buttons:     [F, 4.5, 16.0, 32.0, 39.4]
+    led:         [F, -13.0, -7.5, 27.0, 33.0]
+    sbus:        [F, -16.0, -8.0, 29.0, 34.0]
+    imu:         [F, -13.5, -6.5, 0.0, 11.0]
+    sense:       [F, 7.5, 13.0, 23.0, 31.0]
+    debug:       [B, -6.0, 6.0, 2.0, 12.0]
+    servo_left:  [F, -25.0, -14.0, 4.0, 33.0]
+    servo_right: [F, 14.0, 25.0, 4.0, 33.0]
+    buck:        [F, -6.0, 9.5, -0.8, 9.0]       # between the MCU and the XT60
+    input:       [F, -13.2, -8.3, -33.0, -22.5]    # TVS on the top, between the XT60 and C_BULK1
+
+    # 5 V servo regulators, links and power switch (2026-11-30)
+    reg_l:    [F, -26.0, 0.0, -18.0, 1.5]
+    reg_r:    [F, 0.0, 26.0, -20.5, 1.5]
+    links:    [F, -26.0, 26.0, -1.0, 5.5]
+    power_sw: [F, -4.0, 9.0, -1.5, 4.0]
+    sense_iso: [F, 7.5, 13.0, 18.0, 31.0]
 
   blocks:                       # drawn in pcb_blocks.py
+    reg_L: {x: -8.6, z: -14.6, l_z: -11.3, l_gap: 0.3, out_z: -2.2}
+    reg_R: {x: 8.6, z: -13.0, l_z: -10.4, l_gap: 0.3, out_z: -2.2}
+    out_pitch_mm: 2.45
+    r_pitch_mm: 1.5
+    r_gap_mm: 0.9
+    r_row_gap_mm: 0.15
     gap_mm: 0.05
     nudge_mm: 1.0
-    buck: {x: 2.5, z: -8.0}     # LMR33620 origin: between the crystal and the XT60
+    buck: {x: 2.5, z: 2.0}     # LMR33620 origin: between the crystal and the XT60
 
   auto:
     grid_mm: 0.05
@@ -168,7 +209,7 @@ placement:
     local_net_max_pads: 6
     attach_reach_mm: [2.5, 5.0, 10.0, 30.0]
     refine_sweeps: 4
-    critical_nets: ["XIN", "XOUT", "XTAL_OUT", "MCU_DP", "MCU_DM", "BUCK_SW", "BUCK_BOOT", "BUCK_FB", "BUCK_VCC"]
+    critical_nets: ["REG_SW_[LR]", "REG_BOOT_[LR]", "REG_FB_[LR]", "XIN", "XOUT", "XTAL_OUT", "MCU_DP", "MCU_DM", "BUCK_SW", "BUCK_BOOT", "BUCK_FB", "BUCK_VCC"]
     region_grow_mm: [1.0, 3.0, 6.0]
     weights: {host: 3.0, decoupling_return: 0.5, signal: 1.0, bus: 0.4, plane: 0.15, gnd: 0.02,
               align: 0.6, compact: 0.05, reading_order: 0.001}
@@ -214,7 +255,8 @@ rules:
 
 # What JLC's own parts need in the placement file (kicad_builder docs/jlc.md). These two were found in JLC's preview for
 # rc_usb, which uses the same parts and footprints. EasyEDA refused automated requests (HTTP 403, 2026-11-29), so no other
-# footprint has been compared: U2, U4, Y1, L1, L2, D1, C1 and C2 have never been in a preview. See
+# footprint has been compared: U2, U4, Y1, L1, L2, D1, C1 and C2 have never been in a preview, and neither have
+# U5, U6, L3, L4, D5, D6, Q1, SW3, JP1 and JP3 (2026-11-30). See
 # docs/STATUS.md.
 export:
   jlc_corrections:
@@ -226,11 +268,11 @@ export:
 
 checks:
   release: false
-  overhang_allowed: [J_USB, J_PWR]   # plug openings at the board edge
+  overhang_allowed: [J_USB, J_PWR, SW_PWR]   # plug openings at the board edge
   # The regulator block is a copy of the Raspberry Pi layout, whose capacitors sit closer than generic courtyards allow.
   # The servo headers stand at 2.54 mm pitch, each column one 3 x 10 strip as on any servo board: a 1x03 courtyard is
   # 3.54 mm wide, so neighbours overlap by design.
-  courtyard_overlap_allowed: [U_MCU, C_VIN, C_VOUT, C_AVDD, R_AVDD, L_VREG,
+  courtyard_overlap_allowed: [JP_REG_L, JP_BAT_L, JP_REG_R, JP_BAT_R, JP_LR, U_MCU, C_VIN, C_VOUT, C_AVDD, R_AVDD, L_VREG,
                               J_S1, J_S2, J_S3, J_S4, J_S5, J_S6, J_S7, J_S8, J_S9, J_S10,
                               J_S11, J_S12, J_S13, J_S14, J_S15, J_S16, J_S17, J_S18, J_S19, J_S20]
   thickness_accepted:
@@ -254,20 +296,21 @@ checks:
 
 route:
   copper_layers: 4
-  planes: {In1.Cu: GND, In2.Cu: VSERVO}
-  # Logic supplies as islands in the VSERVO plane (owner's request, 2026-11-25). +3V3 covers the MCU, IMU, buck output
-  # and core regulator; VSERVO keeps the band below it (XT60 to both columns, z < -6) and the strips to the header
-  # columns (V pins at x +-20). +1V1 lies under the MCU body, between the exposed pad and the pin ring: the core pins
-  # (10, 32, 51, 65) drop vias inward to it. R_VS_TOP's VSERVO pad stays outside the +3V3 island and takes a VSERVO
+  planes: {In1.Cu: GND, In2.Cu: VBAT}
+  # Logic supplies as islands in the In2 power plane (owner's request, 2026-11-25). +3V3 covers the MCU, IMU, buck output
+  # and core regulator. On the real board, In2 is VBAT below it and in a strip up to R9, and VSERVO_L and VSERVO_R round
+  # the header columns (tools/update_5v.py). +1V1 lies under the MCU body, between the exposed pad and the pin ring: the core pins
+  # (10, 32, 51, 65) drop vias inward to it. R_VS_TOP's VBAT pad stays outside the +3V3 island and takes a VBAT
   # via. R_FBT's +3V3 sense pad (beside the XT60) is outside it too and needs a sense track from the output
   # capacitors: Freerouting left it open in all four island trials (i1-i4).
   islands:
-    - {layer: In2.Cu, net: "+3V3", rect: [-13.5, 8.0, -5.5, 22.0]}
-    - {layer: In2.Cu, net: "+1V1", rect: [-4.3, 4.3, 7.2, 15.8]}
-  # These rectangles are for trial routes. The real board's copper is tools/update_board.py's (2026-11-29): +1V1 also
+    - {layer: In2.Cu, net: "+3V3", rect: [-13.5, 8.0, 4.5, 32.0]}
+    - {layer: In2.Cu, net: "+1V1", rect: [-4.3, 4.3, 17.2, 25.8]}
+  # These rectangles are for trial routes. The real board's copper is tools/update_board.py's (2026-11-29) and
+  # tools/update_5v.py's (2026-11-30): +1V1 also
   # has a strip up to the core regulator and a notch for its +3V3 feed. Never re-create it from a trial route.
   # Trial routing only; the power classes are in rules.net_classes and reach the router through the project.
   net_classes:
     Plane:                      # skipped by Freerouting; prep joins each surface pad to its inner plane with a via
       width: 0.25
-      nets: [GND, VSERVO]
+      nets: [GND, VBAT]

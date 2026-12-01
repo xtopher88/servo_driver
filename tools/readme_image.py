@@ -4,8 +4,10 @@ Run from the project folder with kicad_builder's Python (it has Pillow):
     C:\\Projects\\AI_Design\\kicad_builder\\.venv\\Scripts\\python.exe -B -m tools.readme_image
 
 It renders a temporary copy of the board and never changes the board itself. In that copy:
-- the DNP parts (the XT60 and the headers) are shown, because they are soldered on by hand
-- STAND_INS replaces 3D models that KiCad does not have. Any other model that cannot be found is an error.
+- the DNP connectors (the XT60 and the headers) are shown, because they are soldered on by hand. The DNP links
+  stay hidden: they share their pads with the fitted ones, so they cannot be fitted as well
+- STAND_INS replaces 3D models that KiCad does not have, and NO_MODEL lists those with no stand-in, whose parts show only
+  their pads. Any other model that cannot be found is an error. U5 and U6 have no model at all.
 
 The numbers are the README's section numbers, so change both together. Part positions come from the board file, so labels
 follow parts that move. Each label lists its references and the value they must have, so a renumbered part is an error.
@@ -39,6 +41,9 @@ STAND_INS = {
     "kicad-embed://generic_capc1005x50.step": f"{MODELS}/Capacitor_SMD.3dshapes/C_0402_1005Metric.step",
 }
 
+NO_MODEL = {f"{MODELS}/Button_Switch_SMD.3dshapes/SW_SPDT_Shouhan_MSK12C02.step",      # SW3
+            f"{MODELS}/Package_TO_SOT_SMD.3dshapes/SOT-523.step"}                           # Q1
+
 # (section number, name, detail, references, value, side of the picture). The line starts at the middle of the
 # references' pads, or at one pad ("J1.2" is J1's pin 2). A header column (more than 3 headers) gets a box, and its line
 # starts at the box.
@@ -55,18 +60,25 @@ FRONT = [
     (10, "MCU", "U3: RP2354B", ["U3"], "RP2354B", "left"),
     (4, "SERVOS 1 TO 10", "J4 to J13: CH1 at the top", LEFT_COLUMN, "SERVO", "left"),
     (15, "MOTION SENSOR", "U4: BMI270", ["U4"], "BMI270", "left"),
-    (7, "POWER DIODE", "D3: from the servo supply", ["D3"], "PMEG4010CEJ", "left"),
+    (7, "POWER DIODE", "D3: from the battery", ["D3"], "PMEG4010CEJ", "left"),
+    (19, "LEFT JUMPERS", "JP1 (5V), JP2 (BAT)", ["JP1", "JP2"], "0R 100A", "left"),
+    (18, "LEFT 5 V INDUCTOR", "L3: servos 1 to 10", ["L3"], "3.3uH", "left"),
+    (18, "LEFT 5 V REGULATOR", "U5: TPS56837", ["U5"], "TPS56837RPAR", "left"),
     (2, "CAPACITOR", "C1: 1000 uF", ["C1"], "1000uF 16V", "left"),
     (11, "CORE INDUCTOR", "L2: 1.1 V supply", ["L2"], "3.3uH", "right"),
-    (9, "SERVO VOLTAGE", "R9, R10, C9: sensing", ["R9", "R10", "C9"], "", "right"),
+    (9, "BATTERY VOLTAGE", "R9, R10, C9, Q1: sensing", ["R9", "R10", "C9"], "", "right"),
     (4, "SERVOS 11 TO 20", "J14 to J23: CH11 at the bottom", RIGHT_COLUMN, "SERVO", "right"),
     (12, "CRYSTAL", "Y1: 12 MHz", ["Y1"], "12MHz", "right"),
     (8, "BUCK INDUCTOR", "L1: 3.3 V supply", ["L1"], "1.2uH", "right"),
     (8, "3.3 V BUCK", "U2: LMR33620C", ["U2"], "LMR33620CDDAR", "right"),
+    (19, "RIGHT JUMPERS", "JP3 (5V), JP4 (BAT), JP5 (L-R)", ["JP3", "JP4"], "0R 100A", "right"),
+    (18, "RIGHT 5 V INDUCTOR", "L4: servos 11 to 20", ["L4"], "3.3uH", "right"),
+    (18, "RIGHT 5 V REGULATOR", "U6: TPS56837", ["U6"], "TPS56837RPAR", "right"),
     (2, "CAPACITOR", "C2: 1000 uF", ["C2"], "1000uF 16V", "right"),
     (17, "MOUNTING", "H1 to H4: M3 holes", ["H4"], "M3", "right"),
     (3, "TVS", "D1: limits voltage spikes", ["D1"], "SMBJ9.0A", "bottom"),
-    (1, "XT60", "J1: servo power in", ["J1"], "XT60PW-M", "bottom"),
+    (1, "XT60", "J1: battery in", ["J1"], "XT60PW-M", "bottom"),
+    (20, "POWER SWITCH", "SW3: left is OFF", ["SW3"], "POWER", "bottom"),
 ]
 BACK = [
     (5, "S.BUS", "J3: G at the board edge", ["J3.1"], "SBUS", "top"),
@@ -78,7 +90,7 @@ BACK = [
     (16, "3V3", "TP4: 3.3 V supply", ["TP4"], "3V3", "left"),
     (17, "MOUNTING", "H1 to H4: M3 holes", ["H3"], "M3", "right"),
     (1, "XT60 -", "J1 pin 1: ground", ["J1.1"], "XT60PW-M", "left"),
-    (1, "XT60 +", "J1 pin 2: servo supply", ["J1.2"], "XT60PW-M", "right"),
+    (1, "XT60 +", "J1 pin 2: battery +", ["J1.2"], "XT60PW-M", "right"),
 ]
 
 SCALE = 20                                   # picture pixels per mm
@@ -106,9 +118,17 @@ def picture_copy(text):
     for missing, stand_in in STAND_INS.items():
         assert f'"{missing}"' in text, f"{missing} is not on the board any more: remove its stand-in"
         text = text.replace(f'"{missing}"', f'"{stand_in}"')
-    text, shown = re.subn(r"(\n\t\t\(attr [^)]*?) dnp\)", r"\1)", text)
-    assert shown, "found no DNP parts to show"
+    head, *parts = text.split("\n\t(footprint ")
+    shown = 0
+    for i, part in enumerate(parts):
+        if re.search(r'\(property "Reference" "J\d+"', part):
+            parts[i], n = re.subn(r"(\n\t\t\(attr [^)]*?) dnp\)", r"\1)", part, count=1)
+            shown += n
+    assert shown == 22, f"expected the XT60 and 21 headers, found {shown} DNP connectors"
+    text = "\n\t(footprint ".join([head, *parts])
     for model in sorted(set(re.findall(r'\(model "([^"]*)"', text))):
+        if model in NO_MODEL:
+            continue
         path = model.replace(MODELS, str(KICAD / "share/kicad/3dmodels")).replace("${KICAD_PARTS_DIR}", str(PARTS))
         assert Path(path).is_file(), f"no 3D model at {path}: add a stand-in"
     return text

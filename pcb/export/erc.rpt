@@ -1,4 +1,4 @@
-ERC report (2026-11-29T15:42:48, Encoding UTF8)
+ERC report (2026-11-30T21:09:28, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
@@ -8,6 +8,8 @@ Report includes: Errors, Warnings, Exclusions
 ***** Sheet /RP2354B/
 
 ***** Sheet /Receiver and servo outputs/
+
+***** Sheet /5 V servo regulators, servo power links and the power switch/
 
  ** ERC messages: 0  Errors 0  Warnings 0
 
