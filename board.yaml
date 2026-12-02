@@ -293,7 +293,7 @@ checks:
                                 # parts packed round the MCU, USB, buck, IMU, regulators and ESP32 header, four links and SW3.
                                 # They are on F.Fab. The links and SW3 have their own board text.
   schematic:
-    label_joins_max: 2          # USB_DP, USB_DM: the ESD array's two pins per line sit either side of its body
+    label_joins_max: 0          # was 2 (USB_DP, USB_DM) until the ESD array was drawn flow-through (2026-12-02)
   # Raised on 2026-12-01 (owner) to match the hand-routed board with the 5 V regulators and ESP32 header. The old limits were
   # set for the first 60 mm board. The airwire limits estimate how hard a board is to route, and this one is fully routed.
   # Each limit is at its measured value or just above it, so it still catches a placement that gets worse.

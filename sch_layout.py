@@ -50,17 +50,17 @@ def usb(c):
         c.anon("CC1", cc1, "L", 1)
 
         # Device side: the two plug orientations joined, through the ESD array, then the series resistors to the MCU.
-        # The array's two pins per line are separate symbol pins on either side of its body, so each line continues
-        # from the far pin under the same name (two label joins, accepted in board.yaml).
+        # Flow-through: each line goes in at one pin of the array and out at the opposite one, on its own net. USB-C feeds
+        # pins 6 and 4 (design.py says why), so the symbol is mirrored to put them on the connector's side.
         for top, bottom in (("A6", "B6"), ("A7", "B7")):
             c.w(j.p(top), mv(j.p(top), "R", 1), mv(j.p(bottom), "R", 1), j.p(bottom))
         dp, dm = mv(j.p("B6"), "R", 1), mv(j.p("A7"), "R", 1)
-        esd = c.ic("U_ESD", at=mv(dp, "R", 7), anchor=1, face={1: "L"}, f="TA")
-        c.w(dp, esd.p(1))
-        c.w(dm, esd.p(3))
+        esd = c.ic("U_ESD", at=mv(dp, "R", 7), anchor=6, face={6: "L"}, f="TA")
+        c.w(dp, esd.p(6))
+        c.w(dm, esd.p(4))
         c.anon("USB_DP", mv(dp, "R", 2), "U", 2, "U")
         c.anon("USB_DM", mv(dm, "R", 3), "D", 2, "D")
-        for pin, net, mcu_net, d in ((6, "USB_DP", "MCU_DP", "U"), (4, "USB_DM", "MCU_DM", "D")):
+        for pin, net, mcu_net, d in ((1, "ESD_DP", "MCU_DP", "U"), (3, "ESD_DM", "MCU_DM", "D")):
             k = mv(esd.p(pin), "R", 5)
             r = c.w(esd.p(pin), k, mv(k, d, 3))
             c.anon(net, r, d, 1, d)

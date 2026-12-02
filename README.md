@@ -203,7 +203,8 @@ which limits the current into it.
 USB-C provides full-speed USB 2.0 (12 Mbit/s) for data and programming. It also powers the control circuits, and an ESP32
 on the [ESP32 header](#21-esp32-header), through diode D2. **USB never powers the servos or receiver.**
 
-- **ESD protection:** U1 helps protect the USB data lines and 5 V line from static electricity.
+- **ESD protection:** U1 helps protect the USB data lines and 5 V line from static electricity. Each data line passes
+  through U1 on its way from USB-C to R3 or R4, so a static discharge reaches U1 before anything else.
 - **USB-C setup:** 5.1k resistors R1 and R2 identify the board as a USB device. R3 and R4 are 27 ohm resistors in the
   data lines.
 - **Detecting USB power:** R5 (10k) and R6 (15k) reduce the USB voltage to 60 % for **GPIO2**. Firmware should turn on

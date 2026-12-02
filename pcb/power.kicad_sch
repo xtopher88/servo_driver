@@ -4673,6 +4673,7 @@
 	(symbol
 		(lib_id "servo_driver:USBLC6-2P6")
 		(at 193.04 55.88 0)
+		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4695,7 +4696,7 @@
 				)
 			)
 		)
-		(property "Footprint" "servo_driver:SOT-666"
+		(property "Footprint" "servo_driver:ST_USBLC6-2P6_SOT-666"
 			(at 193.04 55.88 0)
 			(hide yes)
 			(effects
@@ -4827,7 +4828,7 @@
 			)
 		)
 	)
-	(global_label "USB_DP"
+	(global_label "ESD_DP"
 		(shape passive)
 		(at 210.82 45.72 90)
 		(fields_autoplaced yes)
@@ -4972,7 +4973,7 @@
 			)
 		)
 	)
-	(global_label "USB_DM"
+	(global_label "ESD_DM"
 		(shape passive)
 		(at 210.82 68.58 270)
 		(fields_autoplaced yes)

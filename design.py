@@ -161,7 +161,6 @@ class Design(BaseDesign):
           "XTAL3225": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
           "B3U": "Button_Switch_SMD:SW_SPST_B3U-1000P",
           "HDR3": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
-          "SOT666": "Package_TO_SOT_SMD:SOT-666",
           "SOD323F": "Diode_SMD:D_SOD-323F",
           "TPD1": "TestPoint:TestPoint_Pad_D1.0mm",
           "XT60": "parts:AMASS_XT60PW-M",
@@ -175,7 +174,7 @@ class Design(BaseDesign):
           "SH4": "Connector_JST:JST_SH_BM04B-SRSS-TB_1x04-1MP_P1.00mm_Vertical",
           "HOLE_M3": "MountingHole:MountingHole_3.2mm_M3_Pad"}
     HEIGHT = {**BaseDesign.HEIGHT, "USBC": 3.3, "L2016": 1.0, "C0402W": 0.55, "QFN80": 0.9, "XTAL3225": 0.8,
-              "B3U": 1.6, "HDR3": 8.6, "SOT666": 0.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "A768MS": 10.5,
+              "B3U": 1.6, "HDR3": 8.6, "SOD323F": 0.8, "TPD1": 0.0, "XT60": 8.4, "A768MS": 10.5,
               "HSOP8": 1.7, "FNR4020": 2.0, "LGA14": 0.87, "HOLE_M3": 0.0, "RPA10": 1.0, "FXL1040": 4.0, "R2512": 1.0, "SOT523": 0.9,
               "MSK12C02": 1.5, "SH4": 4.9}
     NO_BOM = (*BaseDesign.NO_BOM, "TPD1", "HOLE_M3")
@@ -257,13 +256,18 @@ def build():
           {"A4/B9": "VBUS", "B4/A9": "VBUS", "A5": "CC1", "B5": "CC2", "A1/B12": "GND", "B1/A12": "GND",
            "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DM", "B7": "USB_DM", "S": "GND"},
           tag="J_USB", mpn="Molex 217179-0001", lcsc="C3197684")
-    d.add("U", "Power_Protection:USBLC6-2P6", "USBLC6-2P6", "SOT666",
-          {1: "USB_DP", 6: "USB_DP", 3: "USB_DM", 4: "USB_DM", 5: "VBUS", 2: "GND"},
+    # Flow-through, with ST's land pattern (kicad_builder Design.usb_esd; ST DS4260 rev 7, Figures 15 and 17): each line
+    # comes in from USB-C at one pin and leaves for its series resistor at the opposite one, on its own net. The part joins
+    # pins 1-6 and 3-4 inside, so the two ends of a line are interchangeable. Here USB-C feeds pins 6 and 4, the mirror of
+    # usb_esd's 1 and 3: with VBUS (pin 5) in the row facing USB-C, VBUS leaves between the pad rows to R_VBUS_TOP's side
+    # and GND drops to its own via, which this corner has room for only that way round (2026-12-02).
+    d.add("U", "Power_Protection:USBLC6-2P6", "USBLC6-2P6", "USBLC6_P6",
+          {6: "USB_DP", 1: "ESD_DP", 4: "USB_DM", 3: "ESD_DM", 5: "VBUS", 2: "GND"},
           tag="U_ESD", mpn="ST USBLC6-2P6", lcsc="C15999", note="Place at the connector, before the series resistors")
     d.R("CC1", "GND", "5.1k", "R0402")
     d.R("CC2", "GND", "5.1k", "R0402")
-    d.R("USB_DP", "MCU_DP", "27", "R0402", tag="R_DP", note="Place at the MCU")
-    d.R("USB_DM", "MCU_DM", "27", "R0402", tag="R_DM", note="Place at the MCU")
+    d.R("ESD_DP", "MCU_DP", "27", "R0402", tag="R_DP", note="Place at the MCU")
+    d.R("ESD_DM", "MCU_DM", "27", "R0402", tag="R_DM", note="Place at the MCU")
     d.R("VBUS", "VBUS_SENSE", "10k", "R0402", tag="R_VBUS_TOP",
         note="USB attached: 5.25 V reads 3.15 V. A self-powered device connects its D+ pull-up only while VBUS is present")
     d.R("VBUS_SENSE", "GND", "15k", "R0402", tag="R_VBUS_BOT")

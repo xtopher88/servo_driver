@@ -257,13 +257,22 @@ def test_imu_supply_pins_have_their_own_100nf(by_tag, placed, pad, cap):
 
 
 def test_usb_port_is_the_rc_usb_one(design, by_tag):
-    assert by_tag["J_USB"].fp == "parts:2171790001_MOL" and by_tag["U_ESD"].lib == "Power_Protection:USBLC6-2P6"
+    """rc_usb's port, with the ESD array drawn flow-through (2026-12-02): each line runs USB-C -> array -> series
+    resistor, entering the array at one pin of an internal pair (1-6 or 3-4) and leaving at the other, on its own net."""
+    from kicad_builder.design import PASS_THROUGH
+    esd = by_tag["U_ESD"]
+    assert by_tag["J_USB"].fp == "parts:2171790001_MOL" and esd.lib == "Power_Protection:USBLC6-2P6"
+    assert esd.fp == "parts:ST_USBLC6-2P6_SOT-666", "ST's land pattern (Figure 20), not KiCad's SOT-666"
     for cc in ("CC1", "CC2"):
         hits = [p for p in design.parts if set(p.pins.values()) == {cc, "GND"}]
         assert len(hits) == 1 and hits[0].value == "5.1k", cc
-    for net in ("USB_DP", "USB_DM"):
-        tags = sorted(p.tag for p in on_net(design, net))
-        assert tags == sorted(["J_USB", "U_ESD", "R_DP" if net == "USB_DP" else "R_DM"]), (net, tags)
+    pairs = {frozenset(p) for p in PASS_THROUGH[esd.lib]}
+    for line, res in (("DP", "R_DP"), ("DM", "R_DM")):
+        conn, prot = f"USB_{line}", f"ESD_{line}"
+        assert sorted(p.tag for p in on_net(design, conn)) == ["J_USB", "U_ESD"], conn
+        assert sorted(p.tag for p in on_net(design, prot)) == [res, "U_ESD"], prot
+        pins = frozenset(n for n, v in esd.pins.items() if v in (conn, prot))
+        assert pins in pairs, f"{line}: U_ESD pins {sorted(pins)} are not one of its internal pairs"
 
 
 def test_esd_array_sits_at_the_usb_connector(placed):

@@ -343,7 +343,71 @@ four signal nets. **Do not run it again:** it is kept as a record, and stops if 
 U2's temperature and 3.3 V dips during Wi-Fi bursts, running from a USB port with Wi-Fi on, the fit of a JST plug, whether BOOT and RESET can be
 reached with the cable plugged in, and the ESP32's effect on the motion sensor and S.BUS.
 
+## The USB ESD array
+
+On 2026-12-02 the owner asked to bring the board up to kicad_builder's newest rule: draw the USBLC6-2 flow-through
+(`Design.usb_esd`, kicad_builder commit 0f22d8f). kicad_builder's `checks/test_design_rules.py` now fails an array whose in and out pins
+share a net. The owner then asked to reroute, moving or turning U1 as needed.
+
+**Before,** U1 hung to the side of the data lines on KiCad's SOT-666 pads. D+ ran from USB-C's A6 straight to R3, and reached U1
+from B6 over the back (2 vias), with pin 1 a dead end. D- reached R4 from B7, with U1 on a loop through the back (2 vias). ST's land
+pattern did not fit that copper: a ground via sat between the pad rows and a VBUS via touched pin 1 (6 DRC errors in a trial).
+
+### Circuit
+
+Each line now runs USB-C → U1 → its 27 ohm resistor, with a separate net on each side of U1:
+
+| U1 pin | Net | Goes to |
+|---:|---|---|
+| 6 | USB_DP | USB-C A6 and B6 |
+| 1 | ESD_DP | R3, then MCU_DP |
+| 4 | USB_DM | USB-C A7 and B7 |
+| 3 | ESD_DM | R4, then MCU_DM |
+| 5 | VBUS | R5 and a via to the VBUS track |
+| 2 | GND | its own via |
+
+- **USB-C feeds pins 6 and 4, the mirror of ST's figure and of `usb_esd`** (pins 1 and 3). The part joins 1-6 and 3-4 inside, so
+  the two ends of a line are interchangeable. The reason is the layout: see below. `design.py` adds the part directly, with a comment,
+  because `usb_esd` always puts USB-C on 1 and 3.
+- **Footprint:** `parts:ST_USBLC6-2P6_SOT-666`, ST's Figure 20 pads, as on nerf_board. KiCad's pads covered only about half of each lead.
+- `checks/test_servo_driver.py` now requires USB-C → U1 → resistor, with both ends of each line on one of U1's internal pairs and ST's footprint.
+  The schematic draws the array in line, so `schematic.label_joins_max` is back to 0.
+
+### Layout
+
+Made **in place** on the hand-routed board committed at d9b517a, with the scripts in `build/esd_scripts` (`prep.py`, then `route.py`,
+which drives `tools/route_small.py` unchanged, then `tidy.py`). **Do not run them again:** they are kept as a record.
+
+- **U1 did not move.** Only its footprint changed, at the same place and angle (97.05, 79.15, 90 degrees), so its anchor and its
+  JLC placement line are unchanged. It has almost no room: R3, R4 and C19 sit at Raspberry Pi's reference offsets (checked), J2 is
+  an anchor, and ST's 3.1 x 2.2 mm courtyard must fit between J2, R2, R5, C17 and C19. That leaves about 0.5 mm of travel
+  and only this angle. C17 cannot give way: its courtyard is 0.05 mm from the MCU's.
+- **USB-C to U1 on the front, with no vias.** D+ leaves B6 under the connector's pins into pin 6. D- leaves A7 into pin 4. The
+  A7-B7 join runs just below the pins, and the D+ join stays behind them.
+- **U1 to R3 and R4 on the back, through a via beside each output pin and one above each resistor:** 4 vias, as before, but now all
+  after the array. The 1.6 mm strip between USB-C and the resistors cannot carry both inputs, both outputs and C19's ground via.
+  The back-side tracks run over the In2 +3V3 plane, with In1 ground below the front.
+- **Ground and VBUS:** pin 2 drops straight to its own via, the shortest return for the clamp. Pin 5 faces USB-C, where both
+  inputs pass above it, so VBUS leaves through the gap between the pad rows to a new via beside R5, and on to R5. On the back, that
+  via joins the VBUS track that R5 used before. This is why USB-C feeds 6 and 4: with 1 and 3 toward USB-C, ground would be the
+  boxed-in middle pin, and the via above it would not fit.
+- **Also moved:** CC2's via (now just above R2) and CC1's dip under USB-C (now straight).
+- **Track:** all of D+'s copper up to R3 (both nets, with the join behind USB-C's pins) is 9.7 mm, down from 13.8. D-'s is 6.6 mm,
+  down from 10.2.
+- **55 tracks and vias removed and 43 added, all round U1. The other 1,226 are unchanged.** All 25 zones keep their outlines.
+  No other part moved, and only U1, R3 and R4 changed nets. U1's reference label keeps its old place on F.Fab.
+- The old board is in git (d9b517a) and `build/before_esd`, with the old placement report.
+
+### Not tested
+
+- U1's JLC rotation correction (180 degrees) was found in rc_usb's preview with KiCad's footprint. ST's footprint has pin 1 in the
+  same corner and the same origin, but **check U1 in JLC's preview.**
+
 ## State
+
+Checked on 2026-12-02, with the flow-through ESD array installed:
+- **ERC:** 0 findings. **DRC:** the same 138 expected findings as on 2026-12-01, 0 open connections and 0 parity issues.
+- **Checks: 90 passed, 3 skipped and none failed** (one more than before: kicad_builder's flow-through check).
 
 Checked on 2026-12-01, with the ESP32 header installed:
 - **ERC:** 0 findings. **DRC:** 0 open connections, 0 parity issues, and no clearance errors or shorts. The 138 findings are all expected:
@@ -382,7 +446,7 @@ Checked on 2026-12-01, with the ESP32 header installed:
 1. Review the routed board, especially the 5 V regulators.
 2. Check L3 and L4's saturation rating, and choose the board's current rating.
 3. Check the DNP choice and the part changes above.
-4. Check the stock, starting with U2. Then check **every part** in JLC's placement preview, especially D5, D6, U5, U6 and J24.
+4. Check the stock, starting with U2. Then check **every part** in JLC's placement preview, especially D5, D6, U5, U6, J24 and U1.
 5. Set `checks.release: true`. **It will fail** until two shared footprints have been compared with drawings:
    `abracon_aota-b201610s3r3-101-t` (L2) and `generic_capc1005x50_wide` (C25, C26).
 6. Decide whether to accept the USB-C on a 1.6 mm board (decision 1).
@@ -390,9 +454,6 @@ Checked on 2026-12-01, with the ESP32 header installed:
 
 ## Not done
 
-- **The USB ESD array still sits to the side of the data lines.** rc_usb has it in line between the connector and the resistors.
-  Doing that here would move USB-C about 3.4 mm away from the MCU and need a taller board, or parts moved down. It would also
-  undo much of the hand routing. Freerouting's short 0.15 mm pieces of USB_DM and CC1 are still there.
 - **The existing signals' pins have not changed.** `pinmap --optimize` found one with fewer crossings on the unrouted board. Using it would mean
   firmware changes and rerouting.
 - Not read yet: the PMEG4010CEJ's forward voltage curve. Its 0.57 V at 1 A is JLC's figure.
