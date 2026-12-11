@@ -1,6 +1,8 @@
 # servo_driver firmware plan
 
-Status: **phase 0, the plan is up for review (started 2026-12-04). No code yet.** The owner's decisions go in section 14.
+Status: **phase 0, the plan is up for review (started 2026-12-04).** The owner's decisions go in section 14. Bring-up code for
+the first board (USB console, BMI270, S.BUS / i-BUS input from rc_usb) was added on 2026-12-10, ahead of the phases below: see
+[README.md](README.md).
 The hardware is described in [../README.md](../README.md) and [../docs/STATUS.md](../docs/STATUS.md). This plan follows
 rc_usb's firmware (`C:\Projects\AI_Design\rc_usb\firmware`, PLAN.md) wherever the two boards overlap: the platform, the
 console protocol, the web page over Web Serial and the test approach.

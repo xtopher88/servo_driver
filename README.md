@@ -24,8 +24,9 @@ straight from the battery instead. The control circuits run from the battery or 
 
 > **⚠️ This board has not been tested and is not ready to order.** It is fully routed, but the latest layout and part
 > changes have not been reviewed, and **it has no current rating yet**. Figures here come from datasheets and
-> calculations, not measurements. **This repository does not include firmware**, so features that need it are described
-> as what the hardware supports. See [engineering notes and status](docs/STATUS.md).
+> calculations, not measurements. **The firmware is only at bring-up** ([firmware/README.md](firmware/README.md)): it
+> tests the motion sensor and the receiver input, but does not drive servos. Features that need firmware are described as
+> what the hardware supports. See [engineering notes and status](docs/STATUS.md).
 
 > **⚠️ Before connecting power:**
 >
