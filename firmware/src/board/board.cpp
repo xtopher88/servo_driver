@@ -24,8 +24,8 @@ uint16_t adc_read_input(unsigned input) {
 }  // namespace
 
 void init() {
-    // Both 5 V regulators off. The board pulls the enables down too; drive them low as well, so nothing here can
-    // turn a regulator on without a battery (STATUS.md "The 5 V regulators / Firmware").
+    // Both 5 V regulators off. The board pulls the enables down too; drive them low as well. Only `reg` turns them
+    // on, and only with a battery (STATUS.md "The 5 V regulators / Firmware").
     for (unsigned en : {pins::kServoEnLeft, pins::kServoEnRight}) {
         gpio_init(en);
         gpio_put(en, false);
@@ -46,6 +46,10 @@ void init() {
 }
 
 void led_set(bool on) { gpio_put(pins::kStatusLed, on); }
+
+static unsigned en_pin(Side side) { return side == Side::Left ? pins::kServoEnLeft : pins::kServoEnRight; }
+void servo_reg_set(Side side, bool on) { gpio_put(en_pin(side), on); }
+bool servo_reg_on(Side side) { return gpio_get_out_level(en_pin(side)); }
 
 bool vbus() { return gpio_get(pins::kVbusSense); }
 bool power_good_left() { return gpio_get(pins::kServoPgLeft); }

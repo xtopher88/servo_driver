@@ -12,11 +12,18 @@ enum class Reset : uint8_t { None, Bootsel, Reboot };
 
 constexpr uint32_t kLossTimeoutMs = 100;   // no good frame for this long, or the failsafe flag: link lost
 
+// 5 V regulator battery rules for bench testing (STATUS.md "The 5 V regulators / Firmware"): `reg ... on` needs at
+// least kRegMinV at the XT60, and the main loop turns both off after kRegCutoffMs below it.
+constexpr float kRegMinV = 6.0f;
+constexpr uint32_t kRegCutoffMs = 100;
+
 struct State {
     LedMode led_mode = LedMode::Auto;
     Reset reset = Reset::None;         // done by the main loop once the reply has gone out
     uint32_t loop_max_us = 0;          // longest main-loop pass since `status` last read it
     bool loop_max_clear = false;
+
+    bool reg_cutoff = false;           // the battery guard turned the 5 V regulators off (cleared by `reg ... on`)
 
     rc::Receiver rx;                   // auto-detect and the S-BUS / i-bus decoders; the main loop feeds it
 

@@ -1,16 +1,18 @@
 # servo_driver firmware: bring-up
 
 **Status (2026-12-10): bring-up firmware, not the product firmware.** [PLAN.md](PLAN.md) describes the full firmware, and it is still
-under review. This version checks the board's motion sensor and its receiver input from a USB console. **It never drives the
-servo outputs and keeps both 5 V regulators off,** so it is safe with only USB connected.
+under review. This version checks the board's motion sensor, its receiver input and its power supplies from a USB console.
+**It never drives the servo outputs. Both 5 V regulators stay off unless the `reg` command turns them on,** and `reg` refuses
+without at least 6.0 V at the XT60, so it is safe with only USB connected.
 
 | Part | State |
 |---|---|
 | USB console (CDC), picotool reset | Works |
 | BMI270 motion sensor (U4) on SPI0 | Works: every check in `imu test` passes on the first board |
 | S.BUS / i-BUS input on J3 (GPIO1), with auto-detect | Unit tests pass on the board. The loopback test (`rxtest`) is still to run |
-| Battery voltage, VBUS, power-good | Read in `status` |
-| Servo outputs, 5 V regulators, ESP32 link, storage | Not started (PLAN.md phases 2 to 9) |
+| Battery voltage, VBUS, power-good | Read in `status`. Battery reading checked from 1 to 8.4 V (see [Power](#power-battery-sense-and-5-v-regulators)) |
+| 5 V regulators (U5, U6) | Bench `reg` command with a 6.0 V battery guard. Both start and hold power-good with no load |
+| Servo outputs, ESP32 link, storage | Not started (PLAN.md phases 2 to 9) |
 
 ## Build and load (Windows)
 
@@ -52,6 +54,8 @@ python tools\servodrv.py status "imu test" rxtest
 | `rxtest` | Loopback test of all three receiver settings (needs the wire) |
 | `probe` | Time the S.BUS pin's high pulses for 100 ms: what is wired to J3? |
 | `test [filter]` | rc_usb's unit tests (console, S.BUS, i-BUS, auto-detect) |
+| `gpio <n>` | One pin as it really is: function (5 = SIO), direction, driven level, the pad's own reading, and the pad settings including RP2350 isolation |
+| `reg [left\|right] [on\|off]` | 5 V regulators: state, or on/off. `on` needs 6.0 V at the XT60, does the left first and waits up to 50 ms for each power-good |
 | `led auto\|on\|off`, `echo`, `version`, `bootsel`, `reboot` | |
 
 **Status LED (auto):**
@@ -97,6 +101,36 @@ python tools\servodrv.py status "imu test" rxtest
 
 Bosch's `bmi2_map_data_int()` only **adds** a pin to a mapping, so moving data-ready from INT1 to INT2 left it on both.
 `imu::map_data_ready()` clears both pins first.
+
+## Power: battery sense and 5 V regulators
+
+**`reg` is a bench command,** not the product's power control (PLAN.md section 7). Its rules:
+- `reg ... on` is refused below **6.0 V** at the XT60, so the regulators never start on USB alone, where power-good can read high.
+- `reg on` turns on the left regulator, waits for its power-good, then turns on the right. With no power-good in 50 ms, that side is
+  turned off again and the command fails.
+- **Battery guard:** while either regulator is on, the main loop reads the battery every 10 ms and turns both off after 100 ms
+  below 6.0 V. `status` and `reg` then show `reg_cutoff=1` until the next `reg ... on`. The 6.6 V / 1 s rule and the 7.4 V
+  restart level from STATUS.md are not in this version.
+
+**Results, first board (2026-12-11):** DP100 bench supply into the XT60, limited to 100 mA, USB connected, nothing on the servo
+headers.
+
+| Check | Result |
+|---|---|
+| Battery reading, 1 to 8.4 V | Linear. Reads **1.6 % low**: 6.55 V at 6.59 V, 8.32 V at 8.39 V. A fit of `V = 4.668 mV x raw - 63 mV` (the firmware assumes 4.593 mV and no offset) is within 5 mV from 2 to 8.4 V. With nothing connected, `vbat_raw` is 18 (0.08 V) |
+| Power-good, regulators off | High below 2 V input, low from 2 V up: as TI's Table 6-2 |
+| `reg on` with no battery, and at 5.8 V | Refused |
+| Left, then right on at 7.4 V | Power-good after 14 ms each (10 ms soft start) |
+| Both on, 6.2 to 8.4 V | Power-good held on both |
+| Battery guard | Dropping to 5.8 V turned both off within about 0.2 s (not timed more closely), with `reg_cutoff=1` |
+| Input current | **0 mA on the DP100's display throughout**, even with both regulators on. See below |
+
+**Not yet checked:**
+- The 5 V output voltages: power-good only says each is within its window. Measure the **+** pins with a meter.
+- **Diode D3:** above about 5.3 V at the XT60, the logic should run from the XT60 instead of USB and draw about 10 mA there. The DP100
+  read 0 mA, so either it can't resolve that little current or D3 isn't conducting. Unplugging USB with the XT60 at 7.4 V settles it:
+  the board should keep running.
+- Any load, and heating.
 
 ## Receiver input (S.BUS and i-BUS)
 

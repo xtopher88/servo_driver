@@ -1,5 +1,6 @@
 // servo_driver firmware, bring-up stage (README.md): USB console, the BMI270, and the S-BUS / i-bus receiver input
-// with rc_usb's auto-detect. The servo outputs and the 5 V regulators are not driven: both regulators stay off.
+// with rc_usb's auto-detect. The servo outputs are not driven. The 5 V regulators stay off unless the `reg` command
+// turns them on, and the battery guard below turns them off again.
 #include "app.h"
 #include "board/board.h"
 #include "board/serial_in.h"
@@ -68,6 +69,33 @@ void update_led(uint32_t now_ms) {
     board::led_set(on);
 }
 
+// While either 5 V regulator is on, check the battery every 10 ms; below app::kRegMinV for app::kRegCutoffMs, turn
+// both off. No servo signals to set low first: this firmware does not drive them.
+void poll_reg_guard(uint32_t now_ms) {
+    static uint32_t last_check = 0;
+    static uint32_t low_since = 0;
+    static bool low = false;
+    if (!board::servo_reg_on(board::Side::Left) && !board::servo_reg_on(board::Side::Right)) {
+        low = false;
+        return;
+    }
+    if (now_ms - last_check < 10) return;
+    last_check = now_ms;
+    if (board::vbat_volts() >= app::kRegMinV) {
+        low = false;
+        return;
+    }
+    if (!low) {
+        low = true;
+        low_since = now_ms;
+    } else if (now_ms - low_since >= app::kRegCutoffMs) {
+        board::servo_reg_set(board::Side::Right, false);
+        board::servo_reg_set(board::Side::Left, false);
+        app::g.reg_cutoff = true;
+        low = false;
+    }
+}
+
 void do_reset_if_asked() {
     if (app::g.reset == app::Reset::None) return;
     g_out.flush();
@@ -87,6 +115,7 @@ void app::background() {
     rc_gen::poll(now);
     poll_receiver(now);
     imu::poll();
+    poll_reg_guard(now);
     update_led(now);
 }
 

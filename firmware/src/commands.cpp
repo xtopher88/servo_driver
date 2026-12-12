@@ -10,6 +10,7 @@
 #include "board/board.h"
 #include "board/serial_in.h"
 #include "hardware/gpio.h"
+#include "hardware/structs/pads_bank0.h"
 #include "hw/imu.h"
 #include "hw/rc_gen.h"
 #include "hw/usb_console.h"
@@ -88,15 +89,110 @@ const char* cmd_status(const Args&, Out& out) {
     char id[2 * PICO_UNIQUE_BOARD_ID_SIZE_BYTES + 1];
     pico_get_unique_board_id_string(id, sizeof id);
     out.printf("uptime_ms=%lu id=%s\r\n", static_cast<unsigned long>(app::now_ms()), id);
-    out.printf("vbus=%d vbat_v=%.2f vbat_raw=%u pg_left=%d pg_right=%d chip_temp_c=%.1f\r\n", board::vbus(),
-               d(board::vbat_volts()), board::vbat_raw(), board::power_good_left(), board::power_good_right(),
-               d(board::chip_temp_c()));
+    out.printf("vbus=%d vbat_v=%.2f vbat_raw=%u pg_left=%d pg_right=%d chip_temp_c=%.1f en_left=%d en_right=%d "
+               "reg_cutoff=%d\r\n",
+               board::vbus(), d(board::vbat_volts()), board::vbat_raw(), board::power_good_left(),
+               board::power_good_right(), d(board::chip_temp_c()), board::servo_reg_on(board::Side::Left),
+               board::servo_reg_on(board::Side::Right), app::g.reg_cutoff);
     print_imu_line(out);
     print_detect(out);
     out.printf("generator=%s%s frames_sent=%lu\r\n", rc_gen::mode_name(rc_gen::mode()),
                rc_gen::failsafe() ? " failsafe" : "", static_cast<unsigned long>(rc_gen::frames_sent()));
     out.printf("loop_max_us=%lu\r\n", static_cast<unsigned long>(app::g.loop_max_us));
     app::g.loop_max_clear = true;
+    return nullptr;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 5 V servo regulators (bench testing; the product firmware's output stage owns them, PLAN.md section 7)
+
+constexpr uint32_t kPowerGoodTimeoutUs = 50000;   // soft start is 10 ms (STATUS.md)
+
+bool power_good(board::Side s) { return s == board::Side::Left ? board::power_good_left() : board::power_good_right(); }
+const char* side_name(board::Side s) { return s == board::Side::Left ? "left" : "right"; }
+
+void print_reg(Out& out) {
+    out.printf("en_left=%d pg_left=%d en_right=%d pg_right=%d vbat_v=%.2f reg_cutoff=%d\r\n",
+               board::servo_reg_on(board::Side::Left), board::power_good_left(),
+               board::servo_reg_on(board::Side::Right), board::power_good_right(), d(board::vbat_volts()),
+               app::g.reg_cutoff);
+}
+
+// One regulator on, then wait for power-good. None within kPowerGoodTimeoutUs: off again.
+const char* reg_on(board::Side s, Out& out) {
+    if (board::servo_reg_on(s)) return nullptr;
+    board::servo_reg_set(s, true);
+    const uint64_t t0 = time_us_64();
+    while (!power_good(s)) {
+        if (time_us_64() - t0 > kPowerGoodTimeoutUs) {
+            board::servo_reg_set(s, false);
+            out.printf("%s: no power-good in %lu ms, turned off again\r\n", side_name(s),
+                       static_cast<unsigned long>(kPowerGoodTimeoutUs / 1000));
+            return "no power-good";
+        }
+        app::background();
+    }
+    out.printf("%s: power-good after %lu us\r\n", side_name(s), static_cast<unsigned long>(time_us_64() - t0));
+    return nullptr;
+}
+
+// reg | reg on|off | reg left|right on|off. "on" needs app::kRegMinV at the XT60, and with both sides it turns
+// the left on and waits for its power-good before the right (STATUS.md: one regulator at a time).
+const char* cmd_reg(const Args& a, Out& out) {
+    constexpr const char* kUsage = "usage: reg [left|right] [on|off]";
+    using board::Side;
+    if (a.argc == 1) {
+        print_reg(out);
+        return nullptr;
+    }
+    bool left = true;
+    bool right = true;
+    int i = 1;
+    if (is(a.argv[1], "left")) {
+        right = false;
+        i = 2;
+    } else if (is(a.argv[1], "right")) {
+        left = false;
+        i = 2;
+    }
+    if (a.argc != i + 1) return kUsage;
+    const char* what = a.argv[i];
+    if (is(what, "off")) {
+        if (right) board::servo_reg_set(Side::Right, false);
+        if (left) board::servo_reg_set(Side::Left, false);
+        print_reg(out);
+        return nullptr;
+    }
+    if (!is(what, "on")) return kUsage;
+    const float v = board::vbat_volts();
+    if (v < app::kRegMinV) {
+        out.printf("vbat_v=%.2f, needs %.1f V or more\r\n", d(v), d(app::kRegMinV));
+        return "battery too low";
+    }
+    app::g.reg_cutoff = false;
+    const char* err = nullptr;
+    if (left) err = reg_on(Side::Left, out);
+    if (err == nullptr && right) err = reg_on(Side::Right, out);
+    print_reg(out);
+    return err;
+}
+
+// gpio <n>: what the pin is really doing. out is what SIO drives; in is the pad's own reading of the pin.
+// func 5 is SIO. iso=1 would hold the pad at its last state whatever the MCU drives (RP2350 pad isolation).
+const char* cmd_gpio(const Args& a, Out& out) {
+    if (a.argc != 2) return "usage: gpio <n>";
+    char* end = nullptr;
+    const long n = strtol(a.argv[1], &end, 10);
+    if (*end != '\0' || n < 0 || n >= static_cast<long>(pins::kGpioCount)) return "no such GPIO";
+    const unsigned g = static_cast<unsigned>(n);
+    const uint32_t pad = pads_bank0_hw->io[g];
+    auto bit = [pad](uint32_t mask) { return (pad & mask) ? 1 : 0; };
+    out.printf("gpio%u func=%u oe=%d out=%d in=%d pad=0x%03lx iso=%d od=%d ie=%d drive=%lu pue=%d pde=%d\r\n", g,
+               static_cast<unsigned>(gpio_get_function(g)), gpio_get_dir(g) ? 1 : 0, gpio_get_out_level(g) ? 1 : 0,
+               gpio_get(g) ? 1 : 0, static_cast<unsigned long>(pad), bit(PADS_BANK0_GPIO0_ISO_BITS),
+               bit(PADS_BANK0_GPIO0_OD_BITS), bit(PADS_BANK0_GPIO0_IE_BITS),
+               static_cast<unsigned long>((pad & PADS_BANK0_GPIO0_DRIVE_BITS) >> PADS_BANK0_GPIO0_DRIVE_LSB),
+               bit(PADS_BANK0_GPIO0_PUE_BITS), bit(PADS_BANK0_GPIO0_PDE_BITS));
     return nullptr;
 }
 
@@ -502,6 +598,8 @@ const rc::Command kCommands[] = {
     {"gen", "[off|ibus|sbus-inverted|sbus] [failsafe]", "test signal on J24 pin 3 (wire it to J3 pin 3)", cmd_gen},
     {"rxtest", "", "receiver loopback test of all three settings (needs the J24-J3 wire)", cmd_rxtest},
     {"probe", "", "time the S.BUS pin's high levels for 100 ms (what is wired to J3?)", cmd_probe},
+    {"reg", "[left|right] [on|off]", "5 V servo regulators: state, or on (needs 6 V battery) / off", cmd_reg},
+    {"gpio", "<n>", "one pin's function, direction, levels and pad settings", cmd_gpio},
     {"led", "auto|on|off", "status LED: auto shows the state", cmd_led},
     {"echo", "[on|off]", "echo typed characters (for terminals)", cmd_echo},
     {"test", "[filter]", "run the unit tests whose names contain filter", cmd_test},
